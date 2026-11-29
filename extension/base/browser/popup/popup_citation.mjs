@@ -69,7 +69,7 @@ async function saveCitation(citationObject) {
     //console.log('latestCitation is set to ' + citation);
   });
 
-  const isCollecting = checkIfCollectingCitations();
+  const isCollecting = await checkIfCollectingCitations();
 
   // if we are collecting citations save to the collected citations
   let message2 = "";
