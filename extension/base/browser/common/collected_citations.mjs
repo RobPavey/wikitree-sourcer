@@ -55,8 +55,12 @@ async function getPreviousCollectedCitations() {
   return await getCollectedCitationsByKey("previousCollectedCitations");
 }
 
-async function checkIfCollectingCitations() {
-  // if we are collecting citations save to the collected citations
+async function checkIfCollectingCitations(options) {
+  if (!options.citation_general_showCollectCitations) {
+    return false;
+  }
+
+  // check if there is a collected citations item in local storage
   let items = await chrome.storage.local.get(["collectedCitations"]);
   if (items && items.collectedCitations && items.collectedCitations.citations) {
     return true;

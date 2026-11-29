@@ -2679,7 +2679,7 @@ async function setupMergeEditSubmenu(data, tabId, backFunction) {
     setupMergeEditSubmenu(data, tabId, backFunction);
   };
 
-  let collectingCitations = await checkIfCollectingCitations();
+  let collectingCitations = await checkIfCollectingCitations(options);
   if (collectingCitations) {
     await addMergeEditFromCollectionMenuItem(menu, data, tabId, backFunction);
   } else {
@@ -3268,7 +3268,7 @@ async function buildMenu(data, tabId) {
 
   if (extractedData.pageType == "editFamily") {
     if (extractedData.editFamilyType != "steps" || extractedData.editFamilyTypeStep == "basicData") {
-      let collectingCitations = await checkIfCollectingCitations();
+      let collectingCitations = await checkIfCollectingCitations(options);
       if (collectingCitations) {
         addMenuDivider(menu);
         await addSetFieldsFromCollectionMenuItem(menu, data, tabId, backFunction);

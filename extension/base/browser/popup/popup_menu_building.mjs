@@ -1719,7 +1719,7 @@ async function addBuildCitationMenuItems(
     othersOnSubmenu = true;
   }
 
-  const isCollectingCitations = await checkIfCollectingCitations();
+  const isCollectingCitations = await checkIfCollectingCitations(options);
   let hideAddItems = false;
   if (isCollectingCitations) {
     const isInCollection = await isRecordInCollectedCitations(data.extractedData, data.generalizedData);
