@@ -326,17 +326,20 @@ function censusTablesMatch(census, relativeCensus, relative) {
     let relSourceReference = relativeCensus.parsedRefs[0].sourceReference;
 
     // sometimes the sourceReference only differs by line number or page number, line number
-    // should be ignored. Page number is OK to be different by one or two
+    // should be ignored. Page number (or Folio) is OK to be different by one or two
     let lineRegex = /;\s*Line\:\s+\d+/i;
     let pageRegex = /;\s*Page\:\s+\d+/i;
+    let folioRegex = /;\s*Folio\:\s+\d+/i;
     const trimStartRegex = /^[\s,\.\;]*/;
     const trimEndRegex = /[\s,\.\;]*$/;
     sourceReference = sourceReference.replace(lineRegex, "");
     sourceReference = sourceReference.replace(pageRegex, "");
+    sourceReference = sourceReference.replace(folioRegex, "");
     sourceReference = sourceReference.replace(trimStartRegex, "");
     sourceReference = sourceReference.replace(trimEndRegex, "");
     relSourceReference = relSourceReference.replace(lineRegex, "");
     relSourceReference = relSourceReference.replace(pageRegex, "");
+    relSourceReference = relSourceReference.replace(folioRegex, "");
     relSourceReference = relSourceReference.replace(trimStartRegex, "");
     relSourceReference = relSourceReference.replace(trimEndRegex, "");
 
