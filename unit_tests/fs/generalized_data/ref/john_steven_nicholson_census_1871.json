@@ -15,6 +15,12 @@
     "dateString": "1871",
     "yearString": "1871"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Warrington, Lancashire, England, United Kingdom",
+      "Warrington, Lancashire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Warrington, Lancashire, England, United Kingdom"
   },

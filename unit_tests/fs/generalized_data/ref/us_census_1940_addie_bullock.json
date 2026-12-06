@@ -19,6 +19,12 @@
     "dateString": "1940",
     "yearString": "1940"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Pearl, Rankin, Mississippi, United States",
+      "Beat 2, Beat 2, East Jackson, Pearl, 61-8A, Rankin, Mississippi, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Pearl, Rankin, Mississippi, United States"
   },

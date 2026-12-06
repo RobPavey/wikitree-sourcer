@@ -16,6 +16,12 @@
     "dateString": "9 Feb 1903",
     "yearString": "1903"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Winthrop, Kennebec, Maine, United States",
+      "Winthrop, Maine, Maine, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Winthrop, Kennebec, Maine, United States"
   },

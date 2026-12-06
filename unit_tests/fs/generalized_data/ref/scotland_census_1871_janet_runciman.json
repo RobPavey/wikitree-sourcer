@@ -19,6 +19,12 @@
     "dateString": "1871",
     "yearString": "1871"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Dunbar, Dunbar, Haddingtonshire, Scotland, United Kingdom",
+      "Dunbar, Dunbar, Haddingtonshire (East Lothian), Scotland"
+    ]
+  },
   "eventPlace": {
     "placeString": "Dunbar, Dunbar, Haddingtonshire, Scotland, United Kingdom"
   },

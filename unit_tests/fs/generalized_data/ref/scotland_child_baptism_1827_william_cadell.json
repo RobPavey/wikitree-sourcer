@@ -21,6 +21,12 @@
     "dateString": "29 Sep 1827",
     "yearString": "1827"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Tranent, Haddingtonshire, Scotland, United Kingdom",
+      "Tranent, East Lothian, Scotland"
+    ]
+  },
   "eventPlace": {
     "placeString": "Tranent, Haddingtonshire, Scotland, United Kingdom"
   },

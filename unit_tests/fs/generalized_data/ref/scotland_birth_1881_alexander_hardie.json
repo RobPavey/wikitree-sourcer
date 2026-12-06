@@ -16,6 +16,12 @@
     "dateString": "10 Jan 1881",
     "yearString": "1881"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Saint George, Edinburgh, Edinburghshire, Scotland, United Kingdom",
+      "Edinburgh, St George, Scotland"
+    ]
+  },
   "eventPlace": {
     "placeString": "Saint George, Edinburgh, Edinburghshire, Scotland, United Kingdom"
   },

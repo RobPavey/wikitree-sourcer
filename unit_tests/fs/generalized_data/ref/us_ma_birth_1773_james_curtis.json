@@ -16,6 +16,12 @@
     "dateString": "25 Nov 1773",
     "yearString": "1773"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Plymouth, Plymouth, Massachusetts Bay Colony",
+      "Plymouth, Plymouth, Massachusetts"
+    ]
+  },
   "eventPlace": {
     "placeString": "Plymouth, Plymouth, Massachusetts Bay Colony"
   },

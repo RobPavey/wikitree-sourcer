@@ -1,13 +1,250 @@
 {
+  "attribution" : {
+    "changeMessageResource" : "http://familysearch.org/types/reasons/127657",
+    "contributor" : {
+      "resource" : "https://www.familysearch.org/platform/users/agents/cis.user.MMMM-7Y77",
+      "resourceId" : "cis.user.MMMM-7Y77"
+    },
+    "created" : 1525150987084,
+    "modified" : 1525150987084,
+    "qualifiers" : [ {
+      "name" : "http://familysearch.org/types/qualifiers/App",
+      "value" : "INGEST"
+    } ]
+  },
+  "description" : "#sd_p_104377322633",
+  "fields" : [ {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "46191914-a22d-4f9f-bc7c-30f374798f5c",
+    "type" : "http://familysearch.org/types/fields/IdxProjectId",
+    "values" : [ {
+      "id" : "d7588e66-7ab2-45e0-a7a0-29830c4fb33e",
+      "labelId" : "FS_IDX_PROJECT_ID",
+      "text" : "7e2d7584-0f9b-4de7-83f2-22d6e6c2fa47",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "17bb6529-87d2-411d-b64c-03e83b2545e6",
+    "type" : "http://familysearch.org/types/fields/FsModelVer",
+    "values" : [ {
+      "id" : "6fa2ef69-2ff1-43b4-841f-876b56726a6b",
+      "labelId" : "FS_MODEL_VER",
+      "text" : "1",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "20cb8cb1-0bc2-4703-86de-c1d2f5fa6461",
+    "type" : "http://familysearch.org/types/fields/UserModified",
+    "values" : [ {
+      "id" : "960d7322-3e8e-45c0-a2d7-f210a166a3c6",
+      "labelId" : "FS_USER_MODIFIED",
+      "text" : "false",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "81183c6c-7676-47bc-90f4-08121171bfb1",
+    "type" : "http://familysearch.org/types/fields/RecordGroup",
+    "values" : [ {
+      "id" : "03ff66ac-f9cb-48b1-b655-8435aab5f9ec",
+      "labelId" : "FS_RECORD_GROUP",
+      "text" : "18-0166; 2018-07-26T10:22:29-0600; fairchildbc; 3310; SB; IDX; Connecticut, Vital Records, Prior to 1850 - FSI",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "3547da6b-598b-4973-9776-402c99f913dc",
+    "type" : "http://familysearch.org/types/fields/PpqId",
+    "values" : [ {
+      "id" : "fc6ed75c-3f0d-4b1d-b1b7-a6c0f61cfc7f",
+      "labelId" : "FS_PPQ_ID",
+      "text" : "18-0166",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "cf1b6db3-d7f7-4b80-9e04-2e8b7eac43fc",
+    "type" : "http://familysearch.org/types/fields/CdsBatchId",
+    "values" : [ {
+      "id" : "ef59d406-66bd-4dec-9c79-24c410c6554a",
+      "labelId" : "FS_CDS_BATCH_ID",
+      "text" : "68015",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "dd0785d4-bf4c-4532-8e24-42a92fe961a3",
+    "type" : "http://familysearch.org/types/fields/SortKey",
+    "values" : [ {
+      "id" : "26dfc8bb-d7e9-43be-9111-c972d9f8b671",
+      "labelId" : "FS_SORT_KEY",
+      "text" : "0000000008272228_04969_00000_0000106206841435",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "6d273e81-6171-4e95-b9e1-1e1cd9ec0dad",
+    "type" : "http://familysearch.org/types/fields/ExtData",
+    "values" : [ {
+      "id" : "36f30211-2e10-4db5-b62a-a1c37b1e5dba",
+      "labelId" : "EXT_DATA_ORIG",
+      "text" : "{\"FS_COLLECTION_ID\":\"2843390\",\"IMAGE_ARK\":\"https://familysearch.org/ark:/61903/3:1:3Q9M-CS56-6WL1-6\"}",
+      "type" : "http://gedcomx.org/Original"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "baa7f3aa-9647-4365-a20d-c15ee844c013",
+    "type" : "http://familysearch.org/types/fields/VisStatus",
+    "values" : [ {
+      "id" : "ec8a0136-01c1-49f1-a809-994cb24732e8",
+      "labelId" : "FS_VIS_STATUS",
+      "text" : "VISIBLE",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "1751403e-dcb8-453c-95b1-b643776473e7",
+    "type" : "http://familysearch.org/types/fields/RecordNbr",
+    "values" : [ {
+      "id" : "e8650703-38f1-4d8e-9b5b-4c11d1d52fb9",
+      "labelId" : "FS_RECORD_NBR",
+      "text" : "0",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "d7c83c22-3195-4712-92c9-602db6d043ca",
+    "type" : "http://familysearch.org/types/fields/IdxTemplateId",
+    "values" : [ {
+      "id" : "1d56d3f1-adb8-450c-afef-053c54b8a27a",
+      "labelId" : "FS_IDX_TEMPLATE_ID",
+      "text" : "https://familysearch.org/indexing-service/template/templates/record.template.1643",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "ebb1af2e-6209-4ea0-8ce7-ad5b2bc7e56f",
+    "type" : "http://familysearch.org/types/fields/FsUnsupported",
+    "values" : [ {
+      "id" : "36ff25d3-a82a-4e7c-81e0-b197d4bcb588",
+      "labelId" : "FS_UNSUPPORTED",
+      "text" : "{\"FS_IMAGE_APID\":\"TH-909-76003-181783-98\",\"FS_IMAGE_NBR\":\"04969\"}",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "f381cf02-f18d-4fc5-8731-c6c4c79ac64e",
+    "type" : "http://familysearch.org/types/fields/BatchId",
+    "values" : [ {
+      "id" : "e003deed-5aea-43c3-a24a-7890220eb9bd",
+      "labelId" : "FS_BATCH_ID",
+      "text" : "b7cd37cf-50a9-4954-9735-9c6680881e7b",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "58d43004-698c-4075-aa5e-4a4ba9b41783",
+    "type" : "http://familysearch.org/types/fields/PublicationStatus",
+    "values" : [ {
+      "id" : "55b4cb1a-8def-4aa2-91f9-ea11c656d2a8",
+      "labelId" : "FS_PUB_STATUS",
+      "text" : "Production",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "9034c57a-830d-45a2-845a-fb6d38c95a2c",
+    "type" : "http://familysearch.org/types/fields/TravelerTitle",
+    "values" : [ {
+      "id" : "b78b7b62-ccb6-48c5-aecd-fd0d5b5f610e",
+      "labelId" : "FS_TRAVELER_TITLE",
+      "text" : "Connecticut, Vital Records, Prior to 1850 - FSI",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "d5a01761-39d9-4972-a9b5-00c80c821d82",
+    "type" : "http://familysearch.org/types/fields/RecordVersion",
+    "values" : [ {
+      "id" : "92961ba5-eda6-46f0-9def-6ac4d4d82812",
+      "labelId" : "FS_RECORD_VERSION",
+      "text" : "12",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "type" : "http://familysearch.org/types/fields/SystemOfRecord",
+    "values" : [ {
+      "labelId" : "FS_SYSTEM_OF_RECORD",
+      "text" : "SLS",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "type" : "http://familysearch.org/types/fields/DigitalFilmNbr",
+    "values" : [ {
+      "labelId" : "FS_DIGITAL_FILM_NBR",
+      "text" : "008272228",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  }, {
+    "type" : "http://familysearch.org/types/fields/ImageNbr",
+    "values" : [ {
+      "labelId" : "FS_IMAGE_NBR",
+      "text" : "4969",
+      "type" : "http://gedcomx.org/Interpreted"
+    } ]
+  } ],
   "id" : "r_106206841435",
   "lang" : "en",
-  "attribution" : {
-    "contributor" : {
-      "resource" : "cis.user.MMMM-7Y77"
-    },
-    "modified" : 1525150987084,
-    "changeMessageResource" : "http://familysearch.org/types/reasons/127657"
-  },
   "links" : {
     "next" : {
       "href" : "https://www.familysearch.org/ark:/61903/1:2:QR2K-NLJR?seek=next"
@@ -19,296 +256,473 @@
       "href" : "https://www.familysearch.org/ark:/61903/1:2:QR2K-NLJR"
     }
   },
-  "description" : "#sd_p_104377322633",
   "persons" : [ {
-    "id" : "p_104377322633",
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "display" : {
+      "birthDate" : "2 Oct 1768",
+      "birthPlace" : "Simsbury, Hartford, Connecticut Colony, British Colonial America"
+    },
     "extracted" : true,
-    "principal" : true,
-    "links" : {
-      "persona" : {
-        "href" : "https://api.familysearch.org/platform/records/personas/QP7Z-TGYP?flag=fsh"
-      },
-      "record" : {
-        "href" : "https://api.familysearch.org/platform/records/records/QR2K-NLJR?flag=fsh"
-      }
-    },
-    "sources" : [ {
-      "description" : "#sd2",
-      "descriptionId" : "sd2"
-    } ],
-    "identifiers" : {
-      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP" ]
-    },
     "facts" : [ {
-      "type" : "http://gedcomx.org/Birth",
+      "attribution" : {
+        "created" : 1697726264056,
+        "modified" : 1697726264056
+      },
       "date" : {
-        "original" : "2 Oct 1768",
-        "formal" : "+1768-10-02",
         "fields" : [ {
-          "type" : "http://gedcomx.org/Date",
-          "values" : [ {
-            "id" : "3657fb3d-cd98-4533-ad9e-1debfc9d8045",
-            "attribution" : {
-              "contributor" : {
-                "resource" : "http://treatment/StandardsDateTreatmentV2/ver/2"
-              },
-              "modified" : 1550679767789
-            },
-            "type" : "http://gedcomx.org/Original",
-            "labelId" : "EVENT_DATE_ORIG",
-            "text" : "2 Oct 1768"
-          }, {
-            "id" : "ddf32190-538d-4a59-b95f-ee1e63bdfbae",
-            "attribution" : {
-              "contributor" : {
-                "resource" : "http://treatment/StandardsDateTreatmentV2/ver/2"
-              },
-              "modified" : 1550679767789
-            },
-            "type" : "http://gedcomx.org/Interpreted",
-            "labelId" : "EVENT_DATE",
-            "text" : "2 Oct 1768",
-            "resource" : "+1768-10-02"
-          } ]
-        }, {
+          "attribution" : {
+            "created" : 1697726264056,
+            "modified" : 1697726264056
+          },
+          "id" : "eae71e51-880c-4584-94fe-01d5f67a3967",
           "type" : "http://gedcomx.org/Month",
           "values" : [ {
-            "id" : "68bc6556-8a58-4b2d-962b-e73d81df8be4",
-            "type" : "http://gedcomx.org/Original",
+            "id" : "36fdeb5c-9698-49be-9f55-0f02c0d013ef",
             "labelId" : "EVENT_MONTH_ORIG",
-            "text" : "Oct"
-          }, {
-            "id" : "e21bca5e-2941-4d0d-8b4b-dd98248a9bd2",
-            "attribution" : {
-              "contributor" : {
-                "resource" : "http://treatment/StandardsDateTreatmentV2/ver/2"
-              },
-              "modified" : 1550679767789
-            },
-            "type" : "http://gedcomx.org/Interpreted",
-            "labelId" : "EVENT_MONTH",
-            "text" : "10"
+            "text" : "Oct",
+            "type" : "http://gedcomx.org/Original"
           } ]
         }, {
-          "type" : "http://gedcomx.org/Day",
-          "values" : [ {
-            "id" : "81354b3d-8204-41db-a03d-0e2a7dcbf2f8",
-            "type" : "http://gedcomx.org/Original",
-            "labelId" : "EVENT_DAY_ORIG",
-            "text" : "2"
-          }, {
-            "id" : "d212d83b-0d53-4e0c-9b17-d1857e7411c0",
-            "attribution" : {
-              "contributor" : {
-                "resource" : "http://treatment/StandardsDateTreatmentV2/ver/2"
-              },
-              "modified" : 1550679767789
-            },
-            "type" : "http://gedcomx.org/Interpreted",
-            "labelId" : "EVENT_DAY",
-            "text" : "2"
-          } ]
-        }, {
+          "attribution" : {
+            "created" : 1697726264056,
+            "modified" : 1697726264056
+          },
+          "id" : "0fdf106a-f2fb-42a9-a46d-6714f475a571",
           "type" : "http://gedcomx.org/Year",
           "values" : [ {
-            "id" : "f3baf991-2166-4425-b087-29fc6a41ea3c",
-            "type" : "http://gedcomx.org/Original",
+            "id" : "c416dcf0-3365-46b8-8e88-a81803f9a6d0",
             "labelId" : "EVENT_YEAR_ORIG",
-            "text" : "1768"
-          }, {
-            "id" : "1ca29180-8ef2-4db8-84ac-5850568059d4",
+            "text" : "1768",
+            "type" : "http://gedcomx.org/Original"
+          } ]
+        }, {
+          "attribution" : {
+            "created" : 1697726264056,
+            "modified" : 1697726264056
+          },
+          "id" : "0238e220-b6de-4317-94c8-7a4f6743705b",
+          "type" : "http://gedcomx.org/Day",
+          "values" : [ {
+            "id" : "ca0300b1-7dad-4064-ab9f-65c21f69850a",
+            "labelId" : "EVENT_DAY_ORIG",
+            "text" : "2",
+            "type" : "http://gedcomx.org/Original"
+          } ]
+        }, {
+          "attribution" : {
+            "contributor" : {
+              "resource" : "http://familysearch.org/treatments/sls/Date?version=1.6.0.6"
+            },
+            "created" : 1550679767789,
+            "modified" : 1550679767789
+          },
+          "id" : "3953eae1-ea1a-4e6f-bccb-7447017f9fb0",
+          "type" : "http://gedcomx.org/Date",
+          "values" : [ {
             "attribution" : {
               "contributor" : {
                 "resource" : "http://treatment/StandardsDateTreatmentV2/ver/2"
               },
+              "created" : 1550679767789,
               "modified" : 1550679767789
             },
-            "type" : "http://gedcomx.org/Interpreted",
-            "labelId" : "EVENT_YEAR",
-            "text" : "1768"
-          } ]
-        } ]
-      },
-      "place" : {
-        "original" : "Simsbury, Hartford, Connecticut Colony, British Colonial America",
-        "description" : "#place_3779470",
-        "fields" : [ {
-          "type" : "http://gedcomx.org/Place",
-          "values" : [ {
-            "id" : "61e03b39-ee83-4c21-b511-0ee58db61175",
-            "attribution" : {
-              "contributor" : {
-                "resource" : "http://treatment/LocalityTreatment/ver/1"
-              },
-              "modified" : 1649989388189
-            },
-            "type" : "http://gedcomx.org/Original",
-            "labelId" : "EVENT_PLACE_ORIG",
-            "text" : "Simsbury, Connecticut"
+            "id" : "60226436-d7da-4117-98a6-723b49462c4b",
+            "labelId" : "EVENT_DATE_ORIG",
+            "text" : "2 Oct 1768",
+            "type" : "http://gedcomx.org/Original"
           }, {
-            "id" : "712950de-fd60-4322-8a91-4346f3c20acf",
-            "confidence" : "http://confidence/97",
             "attribution" : {
               "contributor" : {
-                "resource" : "http://treatment/LocalityTreatment/ver/1"
+                "resource" : "http://familysearch.org/treatments/sls/Date?version=1.6.0.6"
               },
-              "modified" : 1649989388208
+              "created" : 1550679767789,
+              "modified" : 1550679767789
             },
+            "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+            "id" : "60226436-d7da-4117-98a6-723b49462c4b",
+            "labelId" : "EVENT_DATE",
+            "resource" : "+1768-10-02",
+            "text" : "2 October 1768",
             "type" : "http://gedcomx.org/Interpreted",
-            "labelId" : "EVENT_PLACE",
-            "text" : "Simsbury, Hartford, Connecticut Colony, British Colonial America",
-            "resource" : "https://www.familysearch.org/platform/places/description/3779470",
             "qualifiers" : [ {
-              "value" : "913, 910",
-              "name" : "StdQualifier"
+              "name" : "StdQualifier",
+              "value" : "http://familysearch.org/types/proof?fieldScoringAnnotations=&fieldScorerVersion=1.0.0"
             } ]
-          } ]
-        }, {
-          "type" : "http://gedcomx.org/City",
-          "values" : [ {
-            "id" : "8cde5ac9-4e31-4e9e-8ab0-7bf46c9d1a6b",
-            "type" : "http://gedcomx.org/Original",
-            "labelId" : "EVENT_CITY_ORIG",
-            "text" : "Simsbury"
-          } ]
-        }, {
-          "type" : "http://gedcomx.org/State",
-          "values" : [ {
-            "id" : "7391b49c-024a-4d77-95b0-03fe84c6ea64",
-            "type" : "http://gedcomx.org/Original",
-            "labelId" : "EVENT_STATE_ORIG",
-            "text" : "Connecticut"
-          } ]
-        } ]
-      },
-      "primary" : true,
-      "fields" : [ {
-        "type" : "http://familysearch.org/types/fields/EventType",
-        "values" : [ {
-          "id" : "8f035134-a0cf-414b-adfa-6ae12da042ed",
-          "type" : "http://gedcomx.org/Original",
-          "labelId" : "EVENT_TYPE_ORIG",
-          "text" : "Birth"
-        }, {
-          "id" : "f8bc7ce2-f600-4109-adf3-c1fed3e3c83c",
-          "type" : "http://gedcomx.org/Interpreted",
-          "labelId" : "EVENT_TYPE",
-          "text" : "Birth"
-        } ]
-      } ]
-    } ]
-  }, {
-    "id" : "p_104377322632",
-    "extracted" : true,
-    "principal" : false,
-    "gender" : {
-      "type" : "http://gedcomx.org/Male",
-      "fields" : [ {
-        "type" : "http://gedcomx.org/Gender",
-        "values" : [ {
-          "type" : "http://gedcomx.org/Interpreted",
-          "resource" : "http://gedcomx.org/Male"
-        } ]
-      } ]
-    },
-    "links" : {
-      "persona" : {
-        "href" : "https://api.familysearch.org/platform/records/personas/QP7Z-TGYG?flag=fsh"
-      },
-      "record" : {
-        "href" : "https://api.familysearch.org/platform/records/records/QR2K-NLJR?flag=fsh"
-      }
-    },
-    "sources" : [ {
-      "description" : "#sd2",
-      "descriptionId" : "sd2"
-    } ],
-    "identifiers" : {
-      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG" ]
-    },
-    "names" : [ {
-      "type" : "http://gedcomx.org/BirthName",
-      "nameForms" : [ {
-        "fullText" : "Joel Cornish",
-        "parts" : [ {
-          "type" : "http://gedcomx.org/Given",
-          "value" : "Joel",
-          "fields" : [ {
-            "type" : "http://gedcomx.org/Given",
-            "values" : [ {
-              "id" : "0e5be2f0-2074-4741-88c2-0d1444d8f477",
-              "type" : "http://gedcomx.org/Original",
-              "labelId" : "PR_FTHR_NAME_GN_ORIG",
-              "text" : "Joel"
-            }, {
-              "id" : "992b5d5f-3db8-4a9f-bb0e-93b0293c3c3e",
-              "attribution" : {
-                "contributor" : {
-                  "resource" : "http://treatment/NameTreatment/ver/1"
-                },
-                "modified" : 1562944874985
+          }, {
+            "attribution" : {
+              "contributor" : {
+                "resource" : "http://treatment/StandardsDateTreatmentV2/ver/2"
               },
-              "type" : "http://gedcomx.org/Interpreted",
-              "labelId" : "PR_FTHR_NAME_GN",
-              "text" : "Joel"
-            } ]
-          } ]
-        }, {
-          "type" : "http://gedcomx.org/Surname",
-          "value" : "Cornish",
-          "fields" : [ {
-            "type" : "http://gedcomx.org/Surname",
-            "values" : [ {
-              "id" : "983db034-e868-41b1-be27-a9a4fd992794",
-              "type" : "http://gedcomx.org/Original",
-              "labelId" : "PR_FTHR_NAME_SURN_ORIG",
-              "text" : "Cornish"
-            }, {
-              "id" : "3ed808a4-041a-40e7-92c3-7f26e7f11e91",
-              "attribution" : {
-                "contributor" : {
-                  "resource" : "http://treatment/NameTreatment/ver/1"
-                },
-                "modified" : 1562944874985
-              },
-              "type" : "http://gedcomx.org/Interpreted",
-              "labelId" : "PR_FTHR_NAME_SURN",
-              "text" : "Cornish"
+              "created" : 1550679767789,
+              "modified" : 1550679767789
+            },
+            "id" : "60226436-d7da-4117-98a6-723b49462c4b",
+            "labelId" : "EVENT_DATE",
+            "resource" : "+1768-10-02",
+            "text" : "2 Oct 1768",
+            "type" : "http://gedcomx.org/Interpreted",
+            "qualifiers" : [ {
+              "name" : "http://familysearch.org/types/qualifiers/Preferred",
+              "value" : "true"
             } ]
           } ]
         } ],
+        "formal" : "+1768-10-02",
+        "id" : "c1ce82ae-8080-42c0-985c-cc487b4124c8",
+        "original" : "2 Oct 1768"
+      },
+      "fields" : [ {
+        "attribution" : {
+          "created" : 1697726264056,
+          "modified" : 1697726264056
+        },
+        "id" : "7f71779b-50f3-4ef9-b561-a8f758ff50e0",
+        "type" : "http://familysearch.org/types/fields/EventType",
+        "values" : [ {
+          "id" : "c6d31a1f-0d11-4991-b151-3042d3f590da",
+          "labelId" : "EVENT_TYPE_ORIG",
+          "resource" : "http://gedcomx.org/Birth",
+          "text" : "Birth",
+          "type" : "http://gedcomx.org/Original"
+        }, {
+          "id" : "c6d31a1f-0d11-4991-b151-3042d3f590da",
+          "labelId" : "EVENT_TYPE",
+          "resource" : "http://gedcomx.org/Birth",
+          "text" : "Birth",
+          "type" : "http://gedcomx.org/Interpreted"
+        } ]
+      } ],
+      "id" : "7f9e09c0-c398-4951-81b2-637ceb28ee78",
+      "place" : {
+        "confidence" : "http://confidence/97",
+        "description" : "#place_10717181",
         "fields" : [ {
+          "attribution" : {
+            "created" : 1697726264056,
+            "modified" : 1697726264056
+          },
+          "id" : "0fd65063-285a-4530-bb17-425645ed25ce",
+          "type" : "http://gedcomx.org/City",
+          "values" : [ {
+            "id" : "8cde5ac9-4e31-4e9e-8ab0-7bf46c9d1a6b",
+            "labelId" : "EVENT_CITY_ORIG",
+            "text" : "Simsbury",
+            "type" : "http://gedcomx.org/Original"
+          } ]
+        }, {
+          "attribution" : {
+            "created" : 1697726264056,
+            "modified" : 1697726264056
+          },
+          "id" : "1e1dbf5d-1aa9-484c-aa18-1c62f9d29ec1",
+          "type" : "http://gedcomx.org/Place",
+          "values" : [ {
+            "attribution" : {
+              "contributor" : {
+                "resource" : "http://treatment/LocalityTreatment/ver/1"
+              },
+              "created" : 1649989388189,
+              "modified" : 1649989388189
+            },
+            "id" : "c1fbd866-898d-4728-9a94-73c104b97a19",
+            "labelId" : "EVENT_PLACE_ORIG",
+            "text" : "Simsbury, Connecticut",
+            "type" : "http://gedcomx.org/Original"
+          }, {
+            "attribution" : {
+              "contributor" : {
+                "resource" : "http://familysearch.org/treatments/sls/Locality?version=1.7.1.4"
+              },
+              "created" : 1795291657403,
+              "modified" : 1795291657403
+            },
+            "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+            "id" : "c1fbd866-898d-4728-9a94-73c104b97a19",
+            "labelId" : "EVENT_PLACE",
+            "resource" : "https://www.familysearch.org/platform/places/description/10717181",
+            "text" : "Simsbury Cemetery, Simsbury, Hartford, Connecticut, United States",
+            "type" : "http://gedcomx.org/Interpreted",
+            "qualifiers" : [ {
+              "name" : "StdQualifier",
+              "value" : "http://familysearch.org/types/proof?fieldScoringAnnotations=DC&fieldScorerVersion=1.0.0"
+            } ]
+          }, {
+            "attribution" : {
+              "contributor" : {
+                "resource" : "http://familysearch.org/treatments/sls/Locality?version=1.7.1.4"
+              },
+              "created" : 1795291657403,
+              "modified" : 1795291657403
+            },
+            "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+            "id" : "c1fbd866-898d-4728-9a94-73c104b97a19",
+            "labelId" : "EVENT_PLACE",
+            "resource" : "https://www.familysearch.org/platform/places/description/10801108",
+            "text" : "Simsbury Cemetery, Stamford, Fairfield, Connecticut, United States",
+            "type" : "http://gedcomx.org/Interpreted",
+            "qualifiers" : [ {
+              "name" : "StdQualifier",
+              "value" : "http://familysearch.org/types/proof?fieldScoringAnnotations=DC&fieldScorerVersion=1.0.0"
+            } ]
+          }, {
+            "attribution" : {
+              "contributor" : {
+                "resource" : "http://treatment/LocalityTreatment/ver/1"
+              },
+              "created" : 1649989388208,
+              "modified" : 1649989388208
+            },
+            "confidence" : "http://confidence/97",
+            "id" : "c1fbd866-898d-4728-9a94-73c104b97a19",
+            "labelId" : "EVENT_PLACE",
+            "resource" : "https://www.familysearch.org/platform/places/description/3779470",
+            "text" : "Simsbury, Hartford, Connecticut Colony, British Colonial America",
+            "type" : "http://gedcomx.org/Interpreted",
+            "qualifiers" : [ {
+              "name" : "http://familysearch.org/types/qualifiers/Preferred",
+              "value" : "true"
+            }, {
+              "name" : "StdQualifier",
+              "value" : "913, 910"
+            } ]
+          } ]
+        }, {
+          "attribution" : {
+            "created" : 1697726264056,
+            "modified" : 1697726264056
+          },
+          "id" : "380bafba-477a-4203-a698-197024aa6777",
+          "type" : "http://gedcomx.org/State",
+          "values" : [ {
+            "id" : "7391b49c-024a-4d77-95b0-03fe84c6ea64",
+            "labelId" : "EVENT_STATE_ORIG",
+            "text" : "Connecticut",
+            "type" : "http://gedcomx.org/Original"
+          } ]
+        } ],
+        "id" : "cda29a33-322e-4784-af84-f8d0e5645ccd",
+        "original" : "Simsbury, Hartford, Connecticut Colony, British Colonial America"
+      },
+      "primary" : true,
+      "type" : "http://gedcomx.org/Birth"
+    } ],
+    "fields" : [ {
+      "attribution" : {
+        "created" : 1697726264056,
+        "modified" : 1697726264056
+      },
+      "id" : "30793ac0-9da9-4a35-b52b-c447decbf381",
+      "type" : "http://familysearch.org/types/fields/SortKey",
+      "values" : [ {
+        "id" : "f2241cb6-1c85-4536-a90c-dda1dc96b61e",
+        "labelId" : "FS_SORT_KEY",
+        "text" : "0000000008272228_04969_00000_0000106206841435_000",
+        "type" : "http://gedcomx.org/Interpreted"
+      } ]
+    } ],
+    "id" : "p_104377322633",
+    "identifiers" : {
+      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP" ]
+    },
+    "links" : {
+      "persona" : {
+        "href" : "https://www.familysearch.org/platform/records/personas/QP7Z-TGYP?flag=fsh"
+      },
+      "record" : {
+        "href" : "https://www.familysearch.org/platform/records/records/QR2K-NLJR?flag=fsh"
+      }
+    },
+    "principal" : true,
+    "sources" : [ {
+      "description" : "#sd_da1",
+      "descriptionId" : "sd_da1"
+    } ]
+  }, {
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "display" : {
+      "gender" : "Male",
+      "name" : "Joel Cornish"
+    },
+    "extracted" : true,
+    "fields" : [ {
+      "attribution" : {
+        "created" : 1697726264056,
+        "modified" : 1697726264056
+      },
+      "id" : "db4885bf-6fba-4d12-b854-bde84e865548",
+      "type" : "http://familysearch.org/types/fields/SortKey",
+      "values" : [ {
+        "id" : "5cf9fb72-5e07-43cf-b5e2-4e6ab540a690",
+        "labelId" : "FS_SORT_KEY",
+        "text" : "0000000008272228_04969_00000_0000106206841435_001",
+        "type" : "http://gedcomx.org/Interpreted"
+      } ]
+    } ],
+    "gender" : {
+      "fields" : [ {
+        "attribution" : {
+          "created" : 1697726264056,
+          "modified" : 1697726264056
+        },
+        "id" : "49afd61c-abf4-4f48-96b6-81c6b04808c6",
+        "type" : "http://gedcomx.org/Gender",
+        "values" : [ {
+          "attribution" : {
+            "contributor" : {
+              "resource" : "http://familysearch.org/cds/migration"
+            },
+            "created" : 1699563361366,
+            "modified" : 1699563361366
+          },
+          "id" : "cc34d30f-68f5-4802-b56f-679941388e74",
+          "labelId" : "PR_FTHR_SEX_CODE",
+          "resource" : "http://gedcomx.org/Male",
+          "type" : "http://gedcomx.org/Interpreted"
+        } ]
+      } ],
+      "type" : "http://gedcomx.org/Male"
+    },
+    "id" : "p_104377322632",
+    "identifiers" : {
+      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG" ]
+    },
+    "links" : {
+      "persona" : {
+        "href" : "https://www.familysearch.org/platform/records/personas/QP7Z-TGYG?flag=fsh"
+      },
+      "record" : {
+        "href" : "https://www.familysearch.org/platform/records/records/QR2K-NLJR?flag=fsh"
+      }
+    },
+    "names" : [ {
+      "attribution" : {
+        "created" : 1697726264056,
+        "modified" : 1697726264056
+      },
+      "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+      "id" : "20e4afe5-881d-4b8c-8397-37ea5760ff38",
+      "nameForms" : [ {
+        "fields" : [ {
+          "attribution" : {
+            "contributor" : {
+              "resource" : "http://familysearch.org/treatments/sls/NameTreatment?version=1.4.0.3"
+            }
+          },
+          "id" : "07aae0b5-965d-4676-ac70-bf1c91eea2bc",
           "type" : "http://gedcomx.org/Name",
           "values" : [ {
-            "id" : "0f5c7e5c-5a5e-48d5-90b1-d37365a957b6",
             "attribution" : {
               "contributor" : {
-                "resource" : "http://treatment/NameTreatment/ver/1"
-              },
-              "modified" : 1562944874958
+                "resource" : "http://familysearch.org/treatments/sls/NameTreatment?version=1.4.0.3"
+              }
             },
-            "type" : "http://gedcomx.org/Original",
-            "labelId" : "PR_FTHR_NAME_ORIG",
-            "text" : "Joel Cornish"
-          }, {
-            "id" : "4d5da07e-3e08-44aa-b501-ebe790f1999d",
-            "attribution" : {
-              "contributor" : {
-                "resource" : "http://treatment/NameTreatment/ver/1"
-              },
-              "modified" : 1562944874985
-            },
-            "type" : "http://gedcomx.org/Interpreted",
+            "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+            "id" : "2dcd9288-d109-4dc6-89c6-fa71b935e09b",
             "labelId" : "PR_FTHR_NAME",
-            "text" : "Joel Cornish"
+            "text" : "Joel Cornish",
+            "type" : "http://gedcomx.org/Interpreted",
+            "qualifiers" : [ {
+              "name" : "StdQualifier",
+              "value" : "http://familysearch.org/types/proof?fieldScoringAnnotations=NG:FL&fieldScorerVersion=1.0.0"
+            } ]
           } ]
+        } ],
+        "fullText" : "Joel Cornish",
+        "parts" : [ {
+          "fields" : [ {
+            "attribution" : {
+              "created" : 1697726264056,
+              "modified" : 1697726264056
+            },
+            "id" : "e0aaf75d-698f-4943-b3ac-0ead84f5743c",
+            "type" : "http://gedcomx.org/Given",
+            "values" : [ {
+              "id" : "d8107a18-5fe1-4a49-920a-05dfe05bf9fe",
+              "labelId" : "PR_FTHR_NAME_GN_ORIG",
+              "text" : "Joel",
+              "type" : "http://gedcomx.org/Original"
+            }, {
+              "attribution" : {
+                "contributor" : {
+                  "resource" : "http://familysearch.org/treatments/sls/NameTreatment?version=1.4.0.3"
+                }
+              },
+              "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+              "id" : "d8107a18-5fe1-4a49-920a-05dfe05bf9fe",
+              "labelId" : "PR_FTHR_NAME_GN",
+              "text" : "Joel",
+              "type" : "http://gedcomx.org/Interpreted",
+              "qualifiers" : [ {
+                "name" : "StdQualifier",
+                "value" : "http://familysearch.org/types/proof?fieldScoringAnnotations=NG:FL&fieldScorerVersion=1.0.0"
+              } ]
+            } ]
+          } ],
+          "id" : "e49bbd37-3aba-4ea9-a484-09f56ad9c5a0",
+          "type" : "http://gedcomx.org/Given",
+          "value" : "Joel"
+        }, {
+          "fields" : [ {
+            "attribution" : {
+              "created" : 1697726264056,
+              "modified" : 1697726264056
+            },
+            "id" : "2f3c2c32-ace4-4bdc-9345-fe3ff42453a6",
+            "type" : "http://gedcomx.org/Surname",
+            "values" : [ {
+              "id" : "0fc9be7c-1ae5-4311-b249-c912bdf8e0be",
+              "labelId" : "PR_FTHR_NAME_SURN_ORIG",
+              "text" : "Cornish",
+              "type" : "http://gedcomx.org/Original"
+            }, {
+              "attribution" : {
+                "contributor" : {
+                  "resource" : "http://familysearch.org/treatments/sls/NameTreatment?version=1.4.0.3"
+                }
+              },
+              "confidence" : "http://familysearch.org/types/confidenceLevels?fieldValueScore=100&fieldScorerVersion=1.0.0",
+              "id" : "0fc9be7c-1ae5-4311-b249-c912bdf8e0be",
+              "labelId" : "PR_FTHR_NAME_SURN",
+              "text" : "Cornish",
+              "type" : "http://gedcomx.org/Interpreted",
+              "qualifiers" : [ {
+                "name" : "StdQualifier",
+                "value" : "http://familysearch.org/types/proof?fieldScoringAnnotations=NG:FL&fieldScorerVersion=1.0.0"
+              } ]
+            } ]
+          } ],
+          "id" : "58ce442e-45a8-41a5-a1e0-70f06fad0996",
+          "type" : "http://gedcomx.org/Surname",
+          "value" : "Cornish"
         } ]
-      } ]
+      } ],
+      "preferred" : false,
+      "type" : "http://gedcomx.org/BirthName"
+    } ],
+    "principal" : false,
+    "sources" : [ {
+      "description" : "#sd_da1",
+      "descriptionId" : "sd_da1"
     } ]
   } ],
+  "places" : [ {
+    "id" : "place_10717181",
+    "identifiers" : {
+      "http://gedcomx.org/Primary" : [ "https://www.familysearch.org/platform/places/description/10717181" ]
+    }
+  } ],
   "relationships" : [ {
-    "id" : "MM9.1.6/PZ12-S5DK",
-    "type" : "http://gedcomx.org/ParentChild",
+    "attribution" : {
+      "created" : 1697726264056,
+      "modified" : 1697726264056
+    },
+    "id" : "80e11cec-5827-46ef-9baa-dcb5ef3c8268",
     "person1" : {
       "resource" : "#p_104377322632",
       "resourceId" : "p_104377322632"
@@ -316,295 +730,277 @@
     "person2" : {
       "resource" : "#p_104377322633",
       "resourceId" : "p_104377322633"
-    }
+    },
+    "type" : "http://gedcomx.org/ParentChild"
   } ],
   "sourceDescriptions" : [ {
-    "id" : "sd_c_2843390",
-    "about" : "https://api.familysearch.org/platform/records/collections/2843390",
-    "resourceType" : "http://gedcomx.org/Collection",
-    "created" : 1521148380243,
-    "modified" : 1658155185903,
-    "coverage" : [ {
-      "spatial" : {
-        "original" : "Connecticut, United States",
-        "description" : "#place_1-31"
-      },
-      "temporal" : {
-        "original" : "1710/1850",
-        "formal" : "1710/1850"
-      },
-      "recordType" : "http://gedcomx.org/Vital"
-    } ],
-    "titles" : [ {
-      "lang" : "en",
-      "value" : "Connecticut, Vital Records, Prior to 1850"
-    } ],
-    "identifiers" : {
-      "http://gedcomx.org/Primary" : [ "https://api.familysearch.org/platform/records/collections/2843390" ]
-    }
-  }, {
-    "id" : "src_r_106206841435",
-    "mediaType" : "image/jpeg",
     "about" : "https://www.familysearch.org/ark:/61903/1:2:QR2K-NLJR",
+    "citations" : [ {
+      "value" : "\"Connecticut, Vital Records, Prior to 1850\", <i>FamilySearch</i> (https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP : Sat Nov 21 20:07:37 UTC 2026), Entry for <Unknown> and Joel Cornish, 2 Oct 1768."
+    } ],
     "componentOf" : {
-      "description" : "#sd_c_2843390"
+      "description" : "#sd_c_2843390",
+      "descriptionId" : "sd_c_2843390"
     },
-    "resourceType" : "http://gedcomx.org/Record",
-    "created" : 1550676084477,
-    "modified" : 1658155185903,
     "coverage" : [ {
+      "recordType" : "http://gedcomx.org/Birth",
       "spatial" : {
+        "description" : "https://www.familysearch.org/platform/places/description/3779470",
         "original" : "Simsbury, Hartford, Connecticut Colony, British Colonial America"
       },
       "temporal" : {
+        "formal" : "+1768-10-02",
         "original" : "2 Oct 1768"
-      },
-      "recordType" : "http://gedcomx.org/Birth"
+      }
     } ],
-    "citations" : [ {
-      "value" : "\"Connecticut, Vital Records, Prior to 1850,\" database, <i>FamilySearch</i> (https://www.familysearch.org/ark:/61903/1:2:QR2K-NLJR : 15 April 2022), Entry for <Unknown>, 2 Oct 1768; citing Birth, Simsbury, Hartford, Connecticut Colony, British Colonial America, Compiled by Lucius A. and Lucius B. Barbour, housed at State Library, Hartford, Connecticut; FHL microfilm 008272228."
-    } ],
-    "sources" : [ {
-      "description" : "#sd2",
-      "descriptionId" : "sd2"
-    } ],
-    "titles" : [ {
-      "lang" : "en",
-      "value" : "Entry for <Unknown>, \"Connecticut, Vital Records, Prior to 1850\""
-    } ],
-    "rights" : [ "http://familysearch.org/records/recordPermissions/CdsPrmAnyone" ],
+    "created" : 1550676084477,
+    "descriptor" : {
+      "resource" : "https://www.familysearch.org/platform/records/collections/2843390?arkName=1:2:QR2K-NLJR"
+    },
+    "id" : "src_r_106206841435",
     "identifiers" : {
       "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:2:QR2K-NLJR" ]
     },
-    "descriptor" : {
-      "resource" : "https://www.familysearch.org/service/cds/recapi/collections/2843390?arkName=1:2:QR2K-NLJR"
-    }
+    "mediaType" : "image/jpeg",
+    "modified" : 1795291657477,
+    "resourceType" : "http://gedcomx.org/Record",
+    "rights" : [ "http://familysearch.org/records/recordPermissions/CdsPrmAnyone" ],
+    "sources" : [ {
+      "description" : "#sd_da1",
+      "descriptionId" : "sd_da1"
+    } ],
+    "statuses" : [ "http://gedcomx.org/Published" ],
+    "titles" : [ {
+      "lang" : "en",
+      "value" : "Entry for <Unknown>, \"Connecticut, Vital Records, Prior to 1850\""
+    } ]
   }, {
-    "id" : "sd_p_104377322633",
-    "about" : "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP",
+    "about" : "https://www.familysearch.org/platform/records/collections/2843390",
+    "coverage" : [ {
+      "recordType" : "http://gedcomx.org/Vital",
+      "spatial" : {
+        "description" : "https://www.familysearch.org/platform/places/description/346",
+        "original" : "Connecticut, United States"
+      },
+      "temporal" : {
+        "formal" : "+1710/+1850",
+        "original" : "1710/1850"
+      }
+    } ],
+    "created" : 1521148380243,
+    "id" : "sd_c_2843390",
+    "identifiers" : {
+      "http://gedcomx.org/Primary" : [ "https://www.familysearch.org/platform/records/collections/2843390" ]
+    },
+    "modified" : 1781162576301,
+    "resourceType" : "http://gedcomx.org/Collection",
+    "titles" : [ {
+      "lang" : "en",
+      "value" : "Connecticut, Vital Records, Prior to 1850"
+    }, {
+      "lang" : "zh",
+      "value" : "康乃狄克，重要紀錄，1850 年之前"
+    }, {
+      "lang" : "fr",
+      "value" : "Connecticut, état-civil, avant 1850"
+    }, {
+      "lang" : "ru",
+      "value" : "Коннектикут, записи актов гражданского состояния, до 1850 г."
+    }, {
+      "lang" : "no",
+      "value" : "Connecticut, Vitale regsitre, før 1850"
+    }, {
+      "lang" : "es",
+      "value" : "Connecticut, Registros Vitales, Antes de 1850"
+    }, {
+      "lang" : "mn",
+      "value" : "Коннектикут, чухал бүртгэл, 1850 оны өмнөх"
+    }, {
+      "lang" : "ko",
+      "value" : "코네티컷, 인구 동태 기록, 1850 이전"
+    }, {
+      "lang" : "ja",
+      "value" : "1850年以前のコネチカット州、バイタルレコード"
+    }, {
+      "lang" : "it",
+      "value" : "Connecticut,  Registri anagrafici, precedenti al 1850"
+    }, {
+      "lang" : "id",
+      "value" : "Connecticut, Catatan Vital, Sebelum 1850"
+    }, {
+      "lang" : "hu",
+      "value" : "Connecticut, Népességi nyilvántartások, 1850 előtt"
+    }, {
+      "lang" : "sk",
+      "value" : "Connecticut, matričné záznamy, pred rokom 1850"
+    }, {
+      "lang" : "th",
+      "value" : "คอนเนตทิคัต, บันทึกสําคัญ, ก่อนปี 1850"
+    }, {
+      "lang" : "to",
+      "value" : "Konetikati, Ngaahi Lekooti Mahuʻingá, Kimuʻa ʻi he 1850"
+    }, {
+      "lang" : "bg",
+      "value" : "Кънектикът, Архиви от жизнено значение, преди 1850 г."
+    }, {
+      "lang" : "km",
+      "value" : "ខុនណេកធីខាត់, កំណត់ត្រាអត្រានុកូលដ្ឋាន, មុនឆ្នាំ 1850"
+    }, {
+      "lang" : "pl",
+      "value" : "Connecticut, Akty stanu cywilnego, przed rokiem 1850"
+    }, {
+      "lang" : "ro",
+      "value" : "Connecticut, Registre de stare civilă, înainte de anul 1850"
+    }, {
+      "lang" : "sv",
+      "value" : "Connecticut, Kyrkoböcker, Före 1850"
+    }, {
+      "lang" : "sm",
+      "value" : "Connecticut, Hồ Sơ Dân Sự, Trước năm 1850"
+    }, {
+      "lang" : "vi",
+      "value" : "Connecticut, Hồ Sơ Dân Sự, Trước năm 1850"
+    }, {
+      "lang" : "sq",
+      "value" : "Konektikat, Regjistrime vitale, para vitit 1850"
+    }, {
+      "lang" : "pt",
+      "value" : "Connecticut, Registros Vitais, Antes de 1850"
+    }, {
+      "lang" : "de",
+      "value" : "Connecticut, Vital Records, vor 1850"
+    }, {
+      "lang" : "uk",
+      "value" : "Коннектикут, акти реєстрації цивільного стану, до 1850 р."
+    }, {
+      "lang" : "hr",
+      "value" : "Connecticut, vitalni zapisi, prije 1850. godine"
+    }, {
+      "lang" : "cs",
+      "value" : "Connecticut, Matriky, před rokem 1850"
+    }, {
+      "lang" : "da",
+      "value" : "Connecticut, Livsbegivenheder, før 1850"
+    }, {
+      "lang" : "nl",
+      "value" : "Connecticut, Vital Records, voorafgaand aan 1850"
+    }, {
+      "lang" : "et",
+      "value" : "Connecticut, olulised kirjed, enne 1850. aastat"
+    }, {
+      "lang" : "fi",
+      "value" : "Connecticut, henkilötiedot, ennen vuotta 1850"
+    }, {
+      "lang" : "tl",
+      "value" : "Connecticut, Mga Mahahalagang Record, Bago ang taon ng 1850"
+    }, {
+      "lang" : "mg",
+      "value" : "Connecticut, Firaketana Manan-danja, Talohan' ny 1850"
+    }, {
+      "lang" : "ceb",
+      "value" : "Connecticut, Hinungdanong mga Rekord, Sa wala pa ang 1850"
+    } ]
+  }, {
+    "about" : "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS56-6WL1-6",
     "componentOf" : {
-      "description" : "#src_r_106206841435"
+      "description" : "#sd_c_2843390",
+      "descriptionId" : "sd_c_2843390"
+    },
+    "coverage" : [ {
+      "recordType" : "http://familysearch.org/types/records/VitalIndex",
+      "spatial" : {
+        "description" : "https://www.familysearch.org/platform/places/description/346",
+        "original" : "title:United States, Connecticut"
+      },
+      "temporal" : {
+        "formal" : "+1949-01-01T00:00:00Z/+1949-12-31T23:59:59Z",
+        "original" : "1949"
+      }
+    } ],
+    "descriptor" : {
+      "resource" : "https://www.familysearch.org/platform/records/collections/2843390?arkName=3:1:3Q9M-CS56-6WL1-6"
+    },
+    "id" : "sd_da1",
+    "identifiers" : {
+      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS56-6WL1-6" ]
+    },
+    "mediaType" : "image/jpeg",
+    "resourceType" : "http://gedcomx.org/DigitalArtifact"
+  }, {
+    "about" : "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG",
+    "citations" : [ {
+      "value" : "\"Connecticut, Vital Records, Prior to 1850\", <i>FamilySearch</i> (https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG : Sat Nov 21 20:07:37 UTC 2026), Joel Cornish in entry for <Unknown>, 2 Oct 1768."
+    } ],
+    "componentOf" : {
+      "description" : "#src_r_106206841435",
+      "descriptionId" : "src_r_106206841435"
+    },
+    "descriptions" : [ {
+      "lang" : "en",
+      "value" : "Joel Cornish, \"Connecticut, Vital Records, Prior to 1850\""
+    } ],
+    "id" : "sd_p_104377322632",
+    "identifiers" : {
+      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG" ]
     },
     "resourceType" : "http://gedcomx.org/Person",
-    "citations" : [ {
-      "value" : "\"Connecticut, Vital Records, Prior to 1850,\" database, <i>FamilySearch</i> (https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP : 15 April 2022), MM9.1.1/QP7Z-TGYP:, 2 Oct 1768; citing Birth, Simsbury, Hartford, Connecticut Colony, British Colonial America, Compiled by Lucius A. and Lucius B. Barbour, housed at State Library, Hartford, Connecticut; FHL microfilm 008272228."
-    } ],
     "titles" : [ {
+      "lang" : "en",
+      "value" : "Joel Cornish, \"Connecticut, Vital Records, Prior to 1850\""
+    } ]
+  }, {
+    "about" : "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP",
+    "citations" : [ {
+      "value" : "\"Connecticut, Vital Records, Prior to 1850\", <i>FamilySearch</i> (https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP : Sat Nov 21 20:07:37 UTC 2026), <Unknown>, 2 Oct 1768."
+    } ],
+    "componentOf" : {
+      "description" : "#src_r_106206841435",
+      "descriptionId" : "src_r_106206841435"
+    },
+    "descriptions" : [ {
       "lang" : "en",
       "value" : "<Unknown>, \"Connecticut, Vital Records, Prior to 1850\""
     } ],
+    "id" : "sd_p_104377322633",
     "identifiers" : {
       "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYP" ]
-    }
-  }, {
-    "id" : "sd_p_104377322632",
-    "about" : "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG",
-    "componentOf" : {
-      "description" : "#src_r_106206841435"
     },
     "resourceType" : "http://gedcomx.org/Person",
-    "citations" : [ {
-      "value" : "\"Connecticut, Vital Records, Prior to 1850,\" database, <i>FamilySearch</i> (https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG : 15 April 2022), Joel Cornish in entry for MM9.1.1/QP7Z-TGYP:, 2 Oct 1768; citing Birth, Simsbury, Hartford, Connecticut Colony, British Colonial America, Compiled by Lucius A. and Lucius B. Barbour, housed at State Library, Hartford, Connecticut; FHL microfilm 008272228."
-    } ],
     "titles" : [ {
       "lang" : "en",
-      "value" : "Joel Cornish in entry for <Unknown>, \"Connecticut, Vital Records, Prior to 1850\""
+      "value" : "<Unknown>, \"Connecticut, Vital Records, Prior to 1850\""
+    } ]
+  }, {
+    "coverage" : [ {
+      "spatial" : {
+        "description" : "https://www.familysearch.org/platform/places/description/346"
+      },
+      "temporal" : {
+        "formal" : "+0018-01-01T00:00:00Z/+2862-12-31T23:59:59Z"
+      }
     } ],
+    "id" : "sd_auto_M9J1-7TN",
     "identifiers" : {
-      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/1:1:QP7Z-TGYG" ]
-    }
-  }, {
-    "id" : "sd2",
-    "mediaType" : "image/jpeg",
-    "about" : "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS56-6WL1-6?cc=2843390",
-    "resourceType" : "http://gedcomx.org/DigitalArtifact",
-    "repository" : {
-      "resourceId" : "#a1"
+      "http://gedcomx.org/Primary" : [ "http://group-service.rms.records.service.prod.us-east-1.prod.fslocal.org/group/M9J1-7TN" ]
     },
-    "identifiers" : {
-      "http://gedcomx.org/Persistent" : [ "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS56-6WL1-6?cc=2843390" ]
-    },
-    "descriptor" : {
-      "resource" : "https://www.familysearch.org/service/cds/recapi/collections/2843390?arkName=3:1:3Q9M-CS56-6WL1-6"
-    }
-  } ],
-  "agents" : [ {
-    "id" : "a1",
-    "identifiers" : {
-      "http://gedcomx.org/Persistent" : [ "www.familysearch.org" ]
-    }
-  } ],
-  "places" : [ {
-    "place" : {
-      "resource" : "https://www.familysearch.org/platform/places/description/3779470",
-      "resourceId" : "place_3779470"
-    }
-  }, {
-    "id" : "place_1-31",
-    "identifiers" : {
-      "http://gedcomx.org/Primary" : [ "https://api.familysearch.org/authorities/v1/place/31?context=1" ]
-    }
-  } ],
-  "fields" : [ {
-    "type" : "http://familysearch.org/types/fields/BatchId",
-    "values" : [ {
-      "id" : "e003deed-5aea-43c3-a24a-7890220eb9bd",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_BATCH_ID",
-      "text" : "b7cd37cf-50a9-4954-9735-9c6680881e7b"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/CollectionId",
-    "values" : [ {
-      "id" : "28278656-2df7-41fa-bbc2-6ead8faa6696",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_COLLECTION_ID",
-      "text" : "2843390"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/DigitalFilmNumber",
-    "values" : [ {
-      "id" : "6da5ec79-4b08-4239-b02e-9c06c4fd0af7",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_DIGITAL_FILM_NBR",
-      "text" : "008272228"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/IdxProjectId",
-    "values" : [ {
-      "id" : "d7588e66-7ab2-45e0-a7a0-29830c4fb33e",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_IDX_PROJECT_ID",
-      "text" : "7e2d7584-0f9b-4de7-83f2-22d6e6c2fa47"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/IdxTemplateId",
-    "values" : [ {
-      "id" : "1d56d3f1-adb8-450c-afef-053c54b8a27a",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_IDX_TEMPLATE_ID",
-      "text" : "https://familysearch.org/indexing-service/template/templates/record.template.1643"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/ImageApid",
-    "values" : [ {
-      "id" : "f3efea72-2fca-4961-9852-dc5b8a5fc74f",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_IMAGE_APID",
-      "text" : "TH-909-76003-181783-98"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/ImageNumber",
-    "values" : [ {
-      "id" : "67feedb1-e2c7-41de-9149-d809af613ae5",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_IMAGE_NBR",
-      "text" : "04969"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/ImageArk",
-    "values" : [ {
-      "id" : "f9458848-b8e7-4f1b-960f-6209fba4f271",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "IMAGE_ARK",
-      "text" : "https://familysearch.org/ark:/61903/3:1:3Q9M-CS56-6WL1-6"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/FsModelVer",
-    "values" : [ {
-      "id" : "6fa2ef69-2ff1-43b4-841f-876b56726a6b",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_MODEL_VER",
-      "text" : "1"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/PpqId",
-    "values" : [ {
-      "id" : "fc6ed75c-3f0d-4b1d-b1b7-a6c0f61cfc7f",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_PPQ_ID",
-      "text" : "18-0166"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/RecordGroup",
-    "values" : [ {
-      "id" : "03ff66ac-f9cb-48b1-b655-8435aab5f9ec",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_RECORD_GROUP",
-      "text" : "18-0166; 2018-07-26T10:22:29-0600; fairchildbc; 3310; SB; IDX; Connecticut, Vital Records, Prior to 1850 - FSI"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/RecordNumber",
-    "values" : [ {
-      "id" : "e8650703-38f1-4d8e-9b5b-4c11d1d52fb9",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_RECORD_NBR",
-      "text" : "0"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/SortKey",
-    "values" : [ {
-      "id" : "26dfc8bb-d7e9-43be-9111-c972d9f8b671",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_SORT_KEY",
-      "text" : "0000000008272228_04969_00000_0000106206841435"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/TravelerTitle",
-    "values" : [ {
-      "id" : "b78b7b62-ccb6-48c5-aecd-fd0d5b5f610e",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_TRAVELER_TITLE",
-      "text" : "Connecticut, Vital Records, Prior to 1850 - FSI"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/FsVisStatus",
-    "values" : [ {
-      "id" : "ec8a0136-01c1-49f1-a809-994cb24732e8",
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_VIS_STATUS",
-      "text" : "VISIBLE"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/RecordVersion",
-    "values" : [ {
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_RECORD_VERSION",
-      "text" : "12"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/UserModified",
-    "values" : [ {
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_USER_MODIFIED",
-      "text" : "false"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/CdsBatchId",
-    "values" : [ {
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_CDS_BATCH_ID",
-      "text" : "68015"
-    } ]
-  }, {
-    "type" : "http://familysearch.org/types/fields/PublicationStatus",
-    "values" : [ {
-      "type" : "http://gedcomx.org/Interpreted",
-      "labelId" : "FS_PUB_STATUS",
-      "text" : "Production"
+    "resourceType" : "http://familysearch.org/types/collection/auto",
+    "titles" : [ {
+      "value" : "United States, Connecticut, Births, from 0018 to 2862"
     } ]
   } ],
   "additionalAttribution" : [ {
+    "changeMessageResource" : "http://familysearch.org/types/reasons/127657",
     "contributor" : {
-      "resource" : "cis.user.MMM3-9KLH"
+      "resource" : "https://www.familysearch.org/platform/users/agents/cis.user.MMM9-GVLS"
     },
-    "modified" : 1525119970742,
-    "changeMessageResource" : "http://familysearch.org/types/reasons/127657"
+    "created" : 1522174812295,
+    "modified" : 1522174812295
   }, {
+    "changeMessageResource" : "http://familysearch.org/types/reasons/127657",
     "contributor" : {
-      "resource" : "cis.user.MMM9-GVLS"
+      "resource" : "https://www.familysearch.org/platform/users/agents/cis.user.MMM3-9KLH"
     },
-    "modified" : 1522174812295,
-    "changeMessageResource" : "http://familysearch.org/types/reasons/127657"
+    "created" : 1525119970742,
+    "modified" : 1525119970742
   } ]
 }

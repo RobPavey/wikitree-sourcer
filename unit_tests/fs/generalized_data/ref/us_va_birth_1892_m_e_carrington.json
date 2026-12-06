@@ -16,6 +16,12 @@
     "dateString": "Mar 1892",
     "yearString": "1892"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Smithville, Charlotte, Virginia, United States",
+      "Carrington"
+    ]
+  },
   "eventPlace": {
     "placeString": "Smithville, Charlotte, Virginia, United States"
   },

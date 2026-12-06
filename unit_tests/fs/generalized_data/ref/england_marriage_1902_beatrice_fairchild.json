@@ -16,6 +16,12 @@
     "dateString": "19 Feb 1902",
     "yearString": "1902"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Liverpool, Lancashire, England, United Kingdom",
+      "Saint Catherine, Liverpool, Lancashire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Liverpool, Lancashire, England, United Kingdom"
   },

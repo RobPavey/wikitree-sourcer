@@ -19,6 +19,12 @@
     "dateString": "1911",
     "yearString": "1911"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Islington, London, England, United Kingdom",
+      "Islington, Upper Holloway N, London, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Islington, London, England, United Kingdom"
   },

@@ -19,6 +19,12 @@
     "dateString": "1861",
     "yearString": "1861"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "St Pancras, Middlesex, England, United Kingdom",
+      "St Pancras, London, Middlesex, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "St Pancras, Middlesex, England, United Kingdom"
   },

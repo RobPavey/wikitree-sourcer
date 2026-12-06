@@ -15,6 +15,12 @@
     "dateString": "14 January 1861",
     "yearString": "1861"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Fareham, Hampshire, England, United Kingdom",
+      "SS Peter & Paul, Fareham, Hampshire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Fareham, Hampshire, England, United Kingdom"
   },

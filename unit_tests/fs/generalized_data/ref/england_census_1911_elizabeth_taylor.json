@@ -18,6 +18,12 @@
   "eventDate": {
     "dateString": "1911"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Luxborough, Somerset, England, United Kingdom",
+      "Luxborough, Luxborough Washford, Somersetshire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Luxborough, Somerset, England, United Kingdom"
   },

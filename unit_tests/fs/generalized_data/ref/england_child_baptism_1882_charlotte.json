@@ -20,6 +20,12 @@
     "dateString": "28 May 1882",
     "yearString": "1882"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Enfield, Middlesex, England, United Kingdom",
+      "St. Andrew, Enfield, Middlesex, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Enfield, Middlesex, England, United Kingdom"
   },

@@ -17,6 +17,12 @@
     "dateString": "1915",
     "yearString": "1915"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Hempstead, Nassau, New York, United States",
+      "Hempstead, A.D. 01, E.D. 30, Nassau, New York, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Hempstead, Nassau, New York, United States"
   },

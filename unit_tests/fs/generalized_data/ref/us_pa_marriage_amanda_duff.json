@@ -16,6 +16,12 @@
     "dateString": "02 Apr 1889",
     "yearString": "1889"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Allegheny City, Pittsburgh, Allegheny, Pennsylvania, United States",
+      "Allegheny, Pennsylvania, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Allegheny City, Pittsburgh, Allegheny, Pennsylvania, United States"
   },

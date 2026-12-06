@@ -17,6 +17,12 @@
     "dateString": "23 Jul 2002",
     "yearString": "2002"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Canterbury, Kent, England, United Kingdom",
+      "Canterbury, Kent, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Canterbury, Kent, England, United Kingdom"
   },

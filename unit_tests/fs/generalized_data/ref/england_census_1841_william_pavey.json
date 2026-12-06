@@ -18,6 +18,12 @@
   "eventDate": {
     "dateString": "1841"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "East Stonehouse, Devon, England, United Kingdom",
+      "East Stonehouse, East Stonehouse, Devonport, East Stonehouse, Devon, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "East Stonehouse, Devon, England, United Kingdom",
     "streetAddress": "Union St"

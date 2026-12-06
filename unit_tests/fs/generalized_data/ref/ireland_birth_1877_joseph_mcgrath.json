@@ -12,6 +12,12 @@
     "dateString": "14 Dec 1877",
     "yearString": "1877"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Omagh, County Tyrone, Ireland",
+      "Omagh"
+    ]
+  },
   "eventPlace": {
     "placeString": "Omagh, County Tyrone, Ireland"
   },

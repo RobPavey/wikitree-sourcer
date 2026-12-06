@@ -19,6 +19,12 @@
     "dateString": "1880",
     "yearString": "1880"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Madison Township, Tipton, Indiana, United States",
+      "Madison, ED 138, Tipton, IN, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Madison Township, Tipton, Indiana, United States"
   },

@@ -19,6 +19,12 @@
     "dateString": "1901",
     "yearString": "1901"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "North Leith, Midlothian, Scotland, United Kingdom",
+      "LEITH, NORTH LEITH, LEITH, NORTH LEITH, MIDLOTHIAN, 692, SCOTLAND"
+    ]
+  },
   "eventPlace": {
     "placeString": "North Leith, Midlothian, Scotland, United Kingdom"
   },

@@ -19,6 +19,12 @@
     "dateString": "1910",
     "yearString": "1910"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Howells Cove, Talladega, Alabama, United States",
+      "Howells Cove, Alabama"
+    ]
+  },
   "eventPlace": {
     "placeString": "Howells Cove, Talladega, Alabama, United States"
   },

@@ -7,8 +7,14 @@
     "yearString": "1768"
   },
   "eventDate": {
-    "dateString": "2 Oct 1768",
+    "dateString": "2 October 1768",
     "yearString": "1768"
+  },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Simsbury, Hartford, Connecticut Colony",
+      "Simsbury, Connecticut"
+    ]
   },
   "eventPlace": {
     "placeString": "Simsbury, Hartford, Connecticut Colony"

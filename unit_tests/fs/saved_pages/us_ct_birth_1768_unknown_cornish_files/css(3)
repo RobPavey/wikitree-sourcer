@@ -1,0 +1,322 @@
+@font-face{/*Basic Latin*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+0,u+9-d,u+20-7e;
+	src:url('../fnt/29g') format('woff2');
+}
+@font-face{/*Latin-1 Supplement*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+85,u+a0-ff;
+	src:url('../fnt/29h') format('woff2');
+}
+@font-face{/*Latin Extended-A*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+100-17f;
+	src:url('../fnt/29i') format('woff2');
+}
+@font-face{/*Latin Extended-B*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+180-24f;
+	src:url('../fnt/29j') format('woff2');
+}
+@font-face{/*IPA Extensions*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+250-2af;
+	src:url('../fnt/29k') format('woff2');
+}
+@font-face{/*Spacing Modifier Letters*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2b0-2ff;
+	src:url('../fnt/29l') format('woff2');
+}
+@font-face{/*Combining Diacritical Marks*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+300-36f;
+	src:url('../fnt/29m') format('woff2');
+}
+@font-face{/*Greek and Coptic*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+370-377,u+37a-37f,u+384-38a,u+38c,u+38e-3a1,u+3a3-3e1,u+3f0-3ff;
+	src:url('../fnt/29n') format('woff2');
+}
+@font-face{/*Cyrillic*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+400-4ff;
+	src:url('../fnt/29o') format('woff2');
+}
+@font-face{/*Cyrillic Supplement*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+500-52f;
+	src:url('../fnt/29p') format('woff2');
+}
+@font-face{/*Arabic*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+61c;
+	src:url('../fnt/29q') format('woff2');
+}
+@font-face{/*Khmer*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+17b4-17b5;
+	src:url('../fnt/29r') format('woff2');
+}
+@font-face{/*Mongolian*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+180b-180e;
+	src:url('../fnt/29s') format('woff2');
+}
+@font-face{/*Combining Diacritical Marks Extended*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1ab0-1ac0,u+1ac5,u+1ac7-1ace;
+	src:url('../fnt/29t') format('woff2');
+}
+@font-face{/*Cyrillic Extended-C*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1c80-1c88;
+	src:url('../fnt/29u') format('woff2');
+}
+@font-face{/*Phonetic Extensions*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1d00-1d7f;
+	src:url('../fnt/29v') format('woff2');
+}
+@font-face{/*Phonetic Extensions Supplement*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1d80-1dbf;
+	src:url('../fnt/29w') format('woff2');
+}
+@font-face{/*Combining Diacritical Marks Supplement*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1dc0-1df9,u+1dfb-1dff;
+	src:url('../fnt/29x') format('woff2');
+}
+@font-face{/*Latin Extended Additional*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1e00-1eff;
+	src:url('../fnt/29y') format('woff2');
+}
+@font-face{/*Greek Extended*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1f00-1f15,u+1f18-1f1d,u+1f20-1f45,u+1f48-1f4d,u+1f50-1f57,u+1f59,u+1f5b,u+1f5d,u+1f5f-1f7d,u+1f80-1fb4,u+1fb6-1fc4,u+1fc6-1fd3,u+1fd6-1fdb,u+1fdd-1fef,u+1ff2-1ff4,u+1ff6-1ffe;
+	src:url('../fnt/29z') format('woff2');
+}
+@font-face{/*General Punctuation*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2000-206f;
+	src:url('../fnt/2a0') format('woff2');
+}
+@font-face{/*Superscripts and Subscripts*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2070-2071,u+2074-208e,u+2090-209c;
+	src:url('../fnt/2a1') format('woff2');
+}
+@font-face{/*Currency Symbols*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+20a0-20bf;
+	src:url('../fnt/2a2') format('woff2');
+}
+@font-face{/*Combining Diacritical Marks for Symbols*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+20f0;
+	src:url('../fnt/2a3') format('woff2');
+}
+@font-face{/*Letterlike Symbols*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2100-214f;
+	src:url('../fnt/2a4') format('woff2');
+}
+@font-face{/*Number Forms*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2150-215f,u+2184,u+2189;
+	src:url('../fnt/2a5') format('woff2');
+}
+@font-face{/*Mathematical Operators*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2212;
+	src:url('../fnt/2a6') format('woff2');
+}
+@font-face{/*Geometric Shapes*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+25cc;
+	src:url('../fnt/2a7') format('woff2');
+}
+@font-face{/*Latin Extended-C*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2c60-2c7f;
+	src:url('../fnt/2a8') format('woff2');
+}
+@font-face{/*Cyrillic Extended-A*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2de0-2dff;
+	src:url('../fnt/2a9') format('woff2');
+}
+@font-face{/*Supplemental Punctuation*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+2e00-2e5d;
+	src:url('../fnt/2aa') format('woff2');
+}
+@font-face{/*Cyrillic Extended-B*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+a640-a69f;
+	src:url('../fnt/2ab') format('woff2');
+}
+@font-face{/*Modifier Tone Letters*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+a700-a71f;
+	src:url('../fnt/2ac') format('woff2');
+}
+@font-face{/*Latin Extended-D*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+a720-a7ca,u+a7d0-a7d1,u+a7d3,u+a7d5-a7d9,u+a7f2-a7ff;
+	src:url('../fnt/2ad') format('woff2');
+}
+@font-face{/*Kayah Li*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+a92e;
+	src:url('../fnt/2ae') format('woff2');
+}
+@font-face{/*Latin Extended-E*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+ab30-ab6b;
+	src:url('../fnt/2af') format('woff2');
+}
+@font-face{/*Alphabetic Presentation Forms*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+fb00-fb06;
+	src:url('../fnt/2ag') format('woff2');
+}
+@font-face{/*Variation Selectors*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+fe00-fe0f;
+	src:url('../fnt/2ah') format('woff2');
+}
+@font-face{/*Combining Half Marks*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+fe20-fe2f;
+	src:url('../fnt/2ai') format('woff2');
+}
+@font-face{/*Arabic Presentation Forms-B*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+feff;
+	src:url('../fnt/2aj') format('woff2');
+}
+@font-face{/*Specials*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+fff0-fff8,u+fffc-fffd;
+	src:url('../fnt/2ak') format('woff2');
+}
+@font-face{/*Latin Extended-F*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+10780-10785,u+10787-107b0,u+107b2-107ba;
+	src:url('../fnt/2al') format('woff2');
+}
+@font-face{/*Musical Symbols*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1d173-1d17a;
+	src:url('../fnt/2am') format('woff2');
+}
+@font-face{/*Latin Extended-G*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+1df00-1df1e;
+	src:url('../fnt/2an') format('woff2');
+}
+@font-face{/*Tags*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+e0000-e007f;
+	src:url('../fnt/2ao') format('woff2');
+}
+@font-face{/*Variation Selectors Supplement*/
+	font-family:'HeritageBody:Sans';
+	font-style:Italic;
+	font-weight:400;
+	unicode-range:u+e0100-e01ef;
+	src:url('../fnt/2ap') format('woff2');
+}

@@ -12,6 +12,12 @@
     "dateString": "22 Apr 1764",
     "yearString": "1764"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Applegarth Town, Dumfriesshire, Scotland",
+      "Applegarth, Dumfries, Scotland"
+    ]
+  },
   "eventPlace": {
     "placeString": "Applegarth Town, Dumfriesshire, Scotland"
   },

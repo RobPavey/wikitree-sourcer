@@ -11,6 +11,12 @@
     "dateString": "9 Dec 1810",
     "yearString": "1810"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Newborough, Staffordshire, England, United Kingdom",
+      "All Saints, Newborough, All Saints, Staffordshire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Newborough, Staffordshire, England, United Kingdom"
   },

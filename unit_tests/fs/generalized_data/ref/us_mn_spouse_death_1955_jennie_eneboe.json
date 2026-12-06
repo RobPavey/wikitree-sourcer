@@ -20,6 +20,12 @@
     "dateString": "20 May 1955",
     "yearString": "1955"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Rochester, Olmsted, Minnesota, United States",
+      "Rochester, Olmsted, Minnesota"
+    ]
+  },
   "eventPlace": {
     "placeString": "Rochester, Olmsted, Minnesota, United States"
   },

@@ -19,6 +19,12 @@
     "dateString": "1861",
     "yearString": "1861"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Govan, Lanarkshire, Scotland, United Kingdom",
+      "Govan, PARTICK, Partick, Lanarkshire, Scotland"
+    ]
+  },
   "eventPlace": {
     "placeString": "Govan, Lanarkshire, Scotland, United Kingdom"
   },

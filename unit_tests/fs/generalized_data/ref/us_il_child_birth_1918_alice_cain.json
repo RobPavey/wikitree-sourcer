@@ -28,6 +28,12 @@
     "dateString": "4 Jun 1918",
     "yearString": "1918"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Chicago, Cook, Illinois, United States",
+      "Chicago"
+    ]
+  },
   "eventPlace": {
     "placeString": "Chicago, Cook, Illinois, United States"
   },

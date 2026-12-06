@@ -19,6 +19,12 @@
     "dateString": "1911",
     "yearString": "1911"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Street, County Longford, Ireland",
+      "Perch Street (Court Ward, Antrim), Ireland"
+    ]
+  },
   "eventPlace": {
     "placeString": "Street, County Longford, Ireland"
   },

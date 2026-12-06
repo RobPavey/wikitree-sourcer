@@ -24,6 +24,12 @@
   "birthDate": {
     "dateString": "1880"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Cook, Illinois, United States",
+      "Cook, Illinois"
+    ]
+  },
   "eventPlace": {
     "placeString": "Cook, Illinois, United States"
   },

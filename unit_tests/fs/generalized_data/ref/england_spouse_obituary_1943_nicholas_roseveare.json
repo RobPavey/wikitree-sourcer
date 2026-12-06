@@ -20,6 +20,12 @@
     "dateString": "12 Dec 1943",
     "yearString": "1943"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Plymouth, Devon, England, United Kingdom",
+      "Plymouth, Devon, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Plymouth, Devon, England, United Kingdom"
   },

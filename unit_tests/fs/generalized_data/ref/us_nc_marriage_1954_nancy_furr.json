@@ -21,6 +21,12 @@
     "dateString": "13 Jun 1954",
     "yearString": "1954"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Charlotte, Mecklenburg, North Carolina, United States",
+      "Charlotte"
+    ]
+  },
   "eventPlace": {
     "placeString": "Charlotte, Mecklenburg, North Carolina, United States"
   },

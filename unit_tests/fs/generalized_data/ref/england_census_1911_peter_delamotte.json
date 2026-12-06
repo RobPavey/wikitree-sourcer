@@ -18,6 +18,12 @@
   "eventDate": {
     "dateString": "1911"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Staines, Middlesex, England, United Kingdom",
+      "Staines, Staines, Middlesex, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Staines, Middlesex, England, United Kingdom"
   },

@@ -21,6 +21,12 @@
     "dateString": "24 Sep 1852",
     "yearString": "1852"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Sturminster Newton, Dorset, England, United Kingdom",
+      "Sturminster-Newton, Sturminster-Newton, Sturminster-Newton, Dorset, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Sturminster Newton, Dorset, England, United Kingdom"
   },

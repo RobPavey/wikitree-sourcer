@@ -20,6 +20,12 @@
     "dateString": "1942",
     "yearString": "1942"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Mecklenburg, North Carolina, United States",
+      "Mallard Creek, Mecklenburg, North Carolina, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Mecklenburg, North Carolina, United States"
   },

@@ -7,6 +7,12 @@
     "lastName": "Smith",
     "forenames": "John Percy"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Clark, Nevada, United States",
+      "Clark, Nevada"
+    ]
+  },
   "eventPlace": {
     "placeString": "Clark, Nevada, United States"
   },

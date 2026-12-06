@@ -19,6 +19,12 @@
     "dateString": "13 Aug 1876",
     "yearString": "1876"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Manchester, Lancashire, England, United Kingdom",
+      "Manchester, Lancashire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Manchester, Lancashire, England, United Kingdom"
   },

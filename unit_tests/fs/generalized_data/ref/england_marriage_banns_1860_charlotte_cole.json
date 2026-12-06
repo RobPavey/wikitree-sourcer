@@ -13,6 +13,12 @@
     "dateString": "1860",
     "yearString": "1814-1911"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Cardinham, Cornwall, England, United Kingdom",
+      "Cardinham, Cornwall, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Cardinham, Cornwall, England, United Kingdom"
   },

@@ -18,6 +18,13 @@
   "eventDate": {
     "dateString": "1940"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Justice Precinct 1, San Saba, Texas, United States",
+      "Texas, San Saba, Justice Precinct 1",
+      "United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Justice Precinct 1, San Saba, Texas, United States"
   },

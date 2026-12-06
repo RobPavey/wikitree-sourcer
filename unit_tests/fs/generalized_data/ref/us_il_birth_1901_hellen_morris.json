@@ -19,6 +19,12 @@
     "dateString": "26 Jun 1925",
     "yearString": "1925"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Cook, Illinois, United States",
+      "Cook, Illinois"
+    ]
+  },
   "eventPlace": {
     "placeString": "Cook, Illinois, United States"
   },

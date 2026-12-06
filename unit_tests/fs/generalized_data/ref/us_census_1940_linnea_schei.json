@@ -18,6 +18,12 @@
   "eventDate": {
     "dateString": "1940"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Kingsford, Dickinson, Michigan, United States",
+      "Michigan, Dickinson, Breitung Township, Kingsford"
+    ]
+  },
   "eventPlace": {
     "placeString": "Kingsford, Dickinson, Michigan, United States"
   },

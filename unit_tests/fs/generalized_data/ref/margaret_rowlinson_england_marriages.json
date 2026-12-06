@@ -12,6 +12,12 @@
     "dateString": "28 Oct 1855",
     "yearString": "1855"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Padgate, Lancashire, England, United Kingdom",
+      "Christ Church, Warrington, Lancashire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Padgate, Lancashire, England, United Kingdom"
   },

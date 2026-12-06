@@ -24,6 +24,12 @@
     "dateString": "23 Apr 1938",
     "yearString": "1938"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Hillsborough, Florida, United States",
+      "W. Belmont Heights, Hillsborough, Florida"
+    ]
+  },
   "eventPlace": {
     "placeString": "Hillsborough, Florida, United States"
   },

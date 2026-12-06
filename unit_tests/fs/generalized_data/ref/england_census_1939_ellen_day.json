@@ -16,6 +16,12 @@
     "dateString": "29 Sep 1939",
     "yearString": "1939"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "West Ham, Essex, England, United Kingdom",
+      "West Ham C.B., Essex, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "West Ham, Essex, England, United Kingdom"
   },

@@ -11,6 +11,12 @@
     "dateString": "1861-1865",
     "yearString": "1861-1865"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Indiana, United States",
+      "Indiana"
+    ]
+  },
   "eventPlace": {
     "placeString": "Indiana, United States"
   },

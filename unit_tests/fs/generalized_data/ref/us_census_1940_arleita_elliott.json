@@ -18,6 +18,12 @@
   "eventDate": {
     "dateString": "1940"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Whitefield, Coos, New Hampshire, United States",
+      "Whitefield Town, Whitefield Town, Whitefield, 4-73, Coos, New Hampshire, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Whitefield, Coos, New Hampshire, United States"
   },

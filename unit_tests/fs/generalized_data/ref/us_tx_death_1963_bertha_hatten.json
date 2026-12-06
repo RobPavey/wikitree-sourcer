@@ -23,6 +23,12 @@
     "dateString": "18 July 1963",
     "yearString": "1963"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Bowie, Montague, Texas, United States",
+      "Bowie, Montague"
+    ]
+  },
   "eventPlace": {
     "placeString": "Bowie, Montague, Texas, United States"
   },

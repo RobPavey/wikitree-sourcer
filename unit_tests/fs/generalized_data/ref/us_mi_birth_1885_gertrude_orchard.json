@@ -16,6 +16,12 @@
     "dateString": "16 Oct 1885",
     "yearString": "1885"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Elk Township, Sanilac, Michigan, United States",
+      "Elk, Sanilac, Michigan, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Elk Township, Sanilac, Michigan, United States"
   },

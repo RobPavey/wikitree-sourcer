@@ -45,6 +45,7 @@ import {
   addStandardMenuEnd,
   addShowCitationAssistantMenuItem,
   buildMinimalMenuWithMessage,
+  addAlternateSelectorMenuItems,
 } from "/base/browser/popup/popup_menu_blocks.mjs";
 
 import { logDebug } from "/base/core/log_debug.mjs";
@@ -71,7 +72,11 @@ import { writeToClipboard, clearClipboard } from "/base/browser/popup/popup_clip
 import { initPopup } from "/base/browser/popup/popup_init.mjs";
 
 import { RT } from "/base/core/record_type.mjs";
-import { generalizeData, generalizeDataGivenRecordType } from "../core/fs_generalize_data.mjs";
+import {
+  generalizeData,
+  generalizeDataGivenRecordType,
+  regeneralizeDataWithAlternatesSelected,
+} from "../core/fs_generalize_data.mjs";
 import { buildCitation } from "../core/fs_build_citation.mjs";
 import { buildHouseholdTable } from "/base/core/table_builder.mjs";
 
@@ -812,6 +817,10 @@ async function setupFsPopupMenu(extractedData, tabId) {
   let menu = beginMainMenu();
 
   if (extractedData.pageType == "record") {
+    addAlternateSelectorMenuItems(menu, data.generalizedData, data, function () {
+      regeneralizeDataWithAlternatesSelected(data);
+    });
+
     await addSearchMenus(menu, data, backFunction, "fs");
     addMenuDivider(menu);
 

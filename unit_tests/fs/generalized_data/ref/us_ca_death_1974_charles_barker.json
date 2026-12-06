@@ -22,6 +22,12 @@
     "dateString": "24 May 1974",
     "yearString": "1974"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "San Diego, California, United States",
+      "SAN DIEGO"
+    ]
+  },
   "eventPlace": {
     "placeString": "San Diego, California, United States"
   },

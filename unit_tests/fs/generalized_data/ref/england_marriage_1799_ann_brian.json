@@ -11,6 +11,12 @@
     "dateString": "1799",
     "yearString": "1799"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Great Casterton with Pickworth, Rutland, England, United Kingdom",
+      "Great Casterton, Rutland, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Great Casterton with Pickworth, Rutland, England, United Kingdom"
   },

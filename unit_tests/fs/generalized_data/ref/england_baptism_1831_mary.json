@@ -20,6 +20,12 @@
     "dateString": "27 Mar 1831",
     "yearString": "1831"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Radcliffe, Lancashire, England, United Kingdom",
+      "St. Mary's, Radcliffe, Lancashire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Radcliffe, Lancashire, England, United Kingdom"
   },

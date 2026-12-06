@@ -18,6 +18,12 @@
   "eventDate": {
     "yearString": "1905"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Stewart Township, Tripp, South Dakota, United States",
+      "South Dakota, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Stewart Township, Tripp, South Dakota, United States"
   },

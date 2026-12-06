@@ -16,6 +16,12 @@
     "dateString": "6 Nov 1713",
     "yearString": "1713"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Charlestown, Boston, Suffolk, Massachusetts, United States",
+      "Charlestown, Suffolk, Massachusetts"
+    ]
+  },
   "eventPlace": {
     "placeString": "Charlestown, Boston, Suffolk, Massachusetts, United States"
   },

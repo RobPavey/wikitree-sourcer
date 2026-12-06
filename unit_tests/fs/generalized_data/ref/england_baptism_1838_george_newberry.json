@@ -21,6 +21,12 @@
     "dateString": "29 Jul 1838",
     "yearString": "1838"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Carisbrooke, Hampshire, England, United Kingdom",
+      "Carisbrooke, Southampton, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Carisbrooke, Hampshire, England, United Kingdom"
   },

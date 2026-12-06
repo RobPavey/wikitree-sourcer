@@ -23,6 +23,13 @@
     "dateString": "28 Jun 1950",
     "yearString": "1950"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Paarl, Cape Province, South Africa",
+      "Paarl",
+      "Cape Province, South Africa"
+    ]
+  },
   "eventPlace": {
     "placeString": "Paarl, Cape Province, South Africa"
   },

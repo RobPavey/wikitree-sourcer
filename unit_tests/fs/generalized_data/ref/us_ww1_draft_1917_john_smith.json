@@ -20,6 +20,12 @@
     "dateString": "1917-1918",
     "yearString": "1917-1918"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Surry, Virginia, United States",
+      "United States, Virginia, Surrey County"
+    ]
+  },
   "eventPlace": {
     "placeString": "Surry, Virginia, United States"
   },

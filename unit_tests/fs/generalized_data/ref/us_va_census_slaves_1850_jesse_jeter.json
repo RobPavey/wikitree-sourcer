@@ -11,6 +11,12 @@
     "dateString": "1850",
     "yearString": "1850"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Liberty, Bedford, Virginia, United States",
+      "Bedford county, Bedford, Virginia, United States"
+    ]
+  },
   "eventPlace": {
     "placeString": "Liberty, Bedford, Virginia, United States"
   },

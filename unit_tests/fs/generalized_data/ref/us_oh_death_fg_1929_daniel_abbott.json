@@ -15,6 +15,12 @@
     "dateString": "19 January 1929",
     "yearString": "1929"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Ridgelawn Cemetery, Elyria, Lorain, Ohio, United States",
+      "Collinsville, Tulsa, Oklahoma, United States of America"
+    ]
+  },
   "eventPlace": {
     "placeString": "Collinsville, Tulsa, Oklahoma, United States of America",
     "streetAddress": "Ridgelawn Cemetery"

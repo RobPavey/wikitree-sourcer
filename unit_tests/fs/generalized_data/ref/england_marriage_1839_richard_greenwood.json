@@ -12,6 +12,12 @@
     "yearString": "1839",
     "quarter": 3
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Huntingdon, Huntingdonshire, England",
+      "Huntingdonshire"
+    ]
+  },
   "eventPlace": {
     "placeString": "Huntingdon, Huntingdonshire, England"
   },

@@ -12,6 +12,12 @@
     "dateString": "23 Apr 1938",
     "yearString": "1938"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Baxter, Arkansas, United States",
+      "Baxter, Arkansas"
+    ]
+  },
   "eventPlace": {
     "placeString": "Baxter, Arkansas, United States"
   },

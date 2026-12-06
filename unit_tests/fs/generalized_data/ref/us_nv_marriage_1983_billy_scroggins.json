@@ -12,6 +12,12 @@
     "dateString": "6 Jun 0006",
     "yearString": "6"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Clark, Nevada, United States",
+      "Clark, Nevada"
+    ]
+  },
   "eventPlace": {
     "placeString": "Clark, Nevada, United States"
   },

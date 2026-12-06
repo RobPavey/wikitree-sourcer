@@ -19,6 +19,12 @@
     "dateString": "12 Apr 1950",
     "yearString": "1950"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Swisshome, Lane, Oregon, United States",
+      "Swisshome, Lane, Oregon"
+    ]
+  },
   "eventPlace": {
     "placeString": "Swisshome, Lane, Oregon, United States"
   },

@@ -20,6 +20,12 @@
     "yearString": "1913",
     "quarter": 1
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Middlesbrough, Yorkshire, England",
+      "Yorkshire"
+    ]
+  },
   "eventPlace": {
     "placeString": "Middlesbrough, Yorkshire, England"
   },

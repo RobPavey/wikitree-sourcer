@@ -12,6 +12,12 @@
     "dateString": "18 May 1834",
     "yearString": "1834"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Warrington, Lancashire, England, United Kingdom",
+      "Warrington, Lancashire, England"
+    ]
+  },
   "eventPlace": {
     "placeString": "Warrington, Lancashire, England, United Kingdom"
   },

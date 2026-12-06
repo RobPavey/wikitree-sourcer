@@ -19,6 +19,12 @@
     "dateString": "1901",
     "yearString": "1901"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Stevenston, Ayrshire, Scotland, United Kingdom",
+      "STEVENSTON, STEVENSTON, AYRSHIRE, SCOTLAND"
+    ]
+  },
   "eventPlace": {
     "placeString": "Stevenston, Ayrshire, Scotland, United Kingdom"
   },

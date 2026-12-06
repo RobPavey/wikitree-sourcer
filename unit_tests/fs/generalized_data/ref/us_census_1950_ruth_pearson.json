@@ -17,6 +17,12 @@
   "eventDate": {
     "dateString": "10 April 1950"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Chicago, Cook, Illinois, United States",
+      "Chicago, Cook, Illinois"
+    ]
+  },
   "eventPlace": {
     "placeString": "Chicago, Cook, Illinois, United States"
   },

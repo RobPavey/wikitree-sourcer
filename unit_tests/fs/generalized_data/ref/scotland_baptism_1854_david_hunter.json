@@ -16,6 +16,12 @@
     "dateString": "22 Nov 1854",
     "yearString": "1854"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "St Nicholas, Aberdeen, Aberdeenshire, Scotland, United Kingdom",
+      "Saint Nicholas, Aberdeen, Aberdeen, Scotland"
+    ]
+  },
   "eventPlace": {
     "placeString": "St Nicholas, Aberdeen, Aberdeenshire, Scotland, United Kingdom"
   },

@@ -11,6 +11,12 @@
     "dateString": "24 August 1902",
     "yearString": "1902"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Blean, Kent, England, United Kingdom",
+      "Blean, SS Cosmus & Damian, Kent"
+    ]
+  },
   "eventPlace": {
     "placeString": "Blean, Kent, England, United Kingdom"
   },

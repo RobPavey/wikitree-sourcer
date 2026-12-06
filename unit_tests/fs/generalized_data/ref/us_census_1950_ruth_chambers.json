@@ -18,6 +18,12 @@
   "eventDate": {
     "dateString": "10 April 1950"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Houston, Harris, Texas, United States",
+      "Houston, Harris, Texas"
+    ]
+  },
   "eventPlace": {
     "placeString": "Houston, Harris, Texas, United States"
   },
