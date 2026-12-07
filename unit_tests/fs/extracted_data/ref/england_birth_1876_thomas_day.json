@@ -16,6 +16,9 @@
   "eventDate": "13 Aug 1876",
   "eventYear": "1876",
   "eventPlaceOriginal": "Manchester, Lancashire, England",
+  "eventPlaceOriginalAlternates": [
+    "Manchester, Lancashire, England, United Kingdom"
+  ],
   "eventPlace": "Manchester, Lancashire, England, United Kingdom",
   "birthDateOriginal": "14 7 1876",
   "birthDate": "14 Jul 1876",

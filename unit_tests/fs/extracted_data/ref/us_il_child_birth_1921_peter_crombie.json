@@ -6,6 +6,9 @@
     "Age": "41"
   },
   "eventPlaceOriginal": "Cook, Illinois",
+  "eventPlaceOriginalAlternates": [
+    "Cook, Illinois, United States"
+  ],
   "eventPlace": "Cook, Illinois, United States",
   "fullName": "Peter Blyth Crombie",
   "givenName": "Peter Blyth",

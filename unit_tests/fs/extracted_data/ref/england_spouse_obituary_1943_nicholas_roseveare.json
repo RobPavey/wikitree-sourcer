@@ -9,6 +9,9 @@
   "eventDate": "12 Dec",
   "eventYear": "1943",
   "eventPlaceOriginal": "Plymouth, Devon, England",
+  "eventPlaceOriginalAlternates": [
+    "Plymouth, Devon, England, United Kingdom"
+  ],
   "eventPlace": "Plymouth, Devon, England, United Kingdom",
   "eventPlaceL2": "Devon",
   "eventPlaceL1": "England",

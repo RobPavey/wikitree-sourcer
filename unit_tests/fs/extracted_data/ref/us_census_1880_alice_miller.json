@@ -18,6 +18,9 @@
   "eventDate": "1880",
   "eventYear": "1880",
   "eventPlaceOriginal": "Madison, ED 138, Tipton, IN, United States",
+  "eventPlaceOriginalAlternates": [
+    "Madison Township, Tipton, Indiana, United States"
+  ],
   "eventPlace": "Madison Township, Tipton, Indiana, United States",
   "eventPlaceL2": "Tipton",
   "eventPlaceL1": "United States",

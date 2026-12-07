@@ -1628,6 +1628,16 @@ function getCleanPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, 
 function setFieldFromPlace(place, fieldTypeEnding, labelId, result, resultFieldName, docHints) {
   let value = getCleanPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, result);
   if (value) {
+    let existingValue = result[resultFieldName];
+    if (existingValue && existingValue != value) {
+      const alternateValuesKey = resultFieldName + "Alternates";
+      if (!result[alternateValuesKey]) {
+        result[alternateValuesKey] = [];
+      }
+      if (!result[alternateValuesKey].includes(existingValue)) {
+        result[alternateValuesKey].push(existingValue);
+      }
+    }
     result[resultFieldName] = value;
   }
 }

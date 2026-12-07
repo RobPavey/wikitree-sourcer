@@ -19,6 +19,9 @@
   "eventDate": "1861-1865",
   "eventYear": "1861-1865",
   "eventPlaceOriginal": "Indiana",
+  "eventPlaceOriginalAlternates": [
+    "Indiana, United States"
+  ],
   "eventPlace": "Indiana, United States",
   "referenceData": {
     "externalFilmNumber": "59",

@@ -20,6 +20,9 @@
   "gender": "male",
   "factType": "Residence",
   "eventPlaceOriginal": "South Dakota, United States",
+  "eventPlaceOriginalAlternates": [
+    "Stewart Township, Tripp, South Dakota, United States"
+  ],
   "eventPlace": "Stewart Township, Tripp, South Dakota, United States",
   "birthDateOriginal": "1842",
   "birthDate": "1842",

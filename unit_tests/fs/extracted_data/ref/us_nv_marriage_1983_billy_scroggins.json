@@ -18,6 +18,9 @@
   "eventDate": "6 Jun 0006",
   "eventYear": "6",
   "eventPlaceOriginal": "Clark, Nevada",
+  "eventPlaceOriginalAlternates": [
+    "Clark, Nevada, United States"
+  ],
   "eventPlace": "Clark, Nevada, United States",
   "eventPlaceL2": "Clark",
   "factType": "MarriageRegistration",

@@ -23,6 +23,9 @@
   "eventDateOriginal": "1940",
   "eventDate": "1940",
   "eventPlaceOriginal": "Texas, San Saba, Justice Precinct 1",
+  "eventPlaceOriginalAlternates": [
+    "Justice Precinct 1, San Saba, Texas, United States"
+  ],
   "eventPlace": "Justice Precinct 1, San Saba, Texas, United States",
   "eventPlaceL3": "Justice Precinct 1",
   "eventPlaceL2": "San Saba",

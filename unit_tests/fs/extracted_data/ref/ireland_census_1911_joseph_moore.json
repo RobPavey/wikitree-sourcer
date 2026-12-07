@@ -18,6 +18,9 @@
   "eventDate": "1911",
   "eventYear": "1911",
   "eventPlaceOriginal": "Perch Street (Court Ward, Antrim), Ireland",
+  "eventPlaceOriginalAlternates": [
+    "Street, County Longford, Ireland"
+  ],
   "eventPlace": "Street, County Longford, Ireland",
   "eventPlaceL1": "Ireland",
   "fullName": "Joseph Moore",

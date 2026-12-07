@@ -13,6 +13,9 @@
   "eventDate": "29 Sep 1939",
   "eventYear": "1939",
   "eventPlaceOriginal": "West Ham C.B., Essex, England",
+  "eventPlaceOriginalAlternates": [
+    "West Ham, Essex, England, United Kingdom"
+  ],
   "eventPlace": "West Ham, Essex, England, United Kingdom",
   "registrationDistrict": "West Ham C.B.",
   "eventPlaceL2": "Essex",

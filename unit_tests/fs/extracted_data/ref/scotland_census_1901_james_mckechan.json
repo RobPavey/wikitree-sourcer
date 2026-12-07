@@ -24,6 +24,9 @@
   "eventDate": "1901",
   "eventYear": "1901",
   "eventPlaceOriginal": "STEVENSTON, STEVENSTON, AYRSHIRE, SCOTLAND",
+  "eventPlaceOriginalAlternates": [
+    "Stevenston, Ayrshire, Scotland, United Kingdom"
+  ],
   "eventPlace": "Stevenston, Ayrshire, Scotland, United Kingdom",
   "eventPlaceL2": "AYRSHIRE",
   "eventPlaceL1": "SCOTLAND",

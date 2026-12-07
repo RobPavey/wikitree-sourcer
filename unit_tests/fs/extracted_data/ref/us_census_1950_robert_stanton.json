@@ -25,6 +25,9 @@
   "eventDate": "12 Apr 1950",
   "eventYear": "1950",
   "eventPlaceOriginal": "Swisshome, Lane, Oregon",
+  "eventPlaceOriginalAlternates": [
+    "Swisshome, Lane, Oregon, United States"
+  ],
   "eventPlace": "Swisshome, Lane, Oregon, United States",
   "eventPlaceL2": "Lane",
   "fullName": "Robert C Stanton",

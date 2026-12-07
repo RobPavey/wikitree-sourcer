@@ -19,6 +19,12 @@
     "dateString": "1926",
     "yearString": "1926"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Prince Albert No. 461, Saskatchewan, Canada",
+      "Saskatchewan, Canada"
+    ]
+  },
   "eventPlace": {
     "placeString": "Prince Albert No. 461, Saskatchewan, Canada"
   },

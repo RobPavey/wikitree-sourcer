@@ -20,6 +20,9 @@
   "eventDateOriginal": "1911",
   "eventDate": "1911",
   "eventPlaceOriginal": "Luxborough, Luxborough Washford, Somersetshire, England",
+  "eventPlaceOriginalAlternates": [
+    "Luxborough, Somerset, England, United Kingdom"
+  ],
   "eventPlace": "Luxborough, Somerset, England, United Kingdom",
   "registrationDistrict": "Williton",
   "eventPlaceL2": "Somersetshire",

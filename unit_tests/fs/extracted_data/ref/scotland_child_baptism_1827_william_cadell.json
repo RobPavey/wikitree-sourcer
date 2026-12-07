@@ -7,6 +7,9 @@
   "eventDate": "29 Sep 1827",
   "eventYear": "1827",
   "eventPlaceOriginal": "Tranent, East Lothian, Scotland",
+  "eventPlaceOriginalAlternates": [
+    "Tranent, Haddingtonshire, Scotland, United Kingdom"
+  ],
   "eventPlace": "Tranent, Haddingtonshire, Scotland, United Kingdom",
   "fullName": "William Cadell",
   "givenName": "William",

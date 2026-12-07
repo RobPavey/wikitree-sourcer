@@ -22,6 +22,9 @@
   "eventDateOriginal": "1911",
   "eventDate": "1911",
   "eventPlaceOriginal": "Staines, Staines, Middlesex, England",
+  "eventPlaceOriginalAlternates": [
+    "Staines, Middlesex, England, United Kingdom"
+  ],
   "eventPlace": "Staines, Middlesex, England, United Kingdom",
   "eventPlaceL2": "Middlesex",
   "eventPlaceL1": "England",

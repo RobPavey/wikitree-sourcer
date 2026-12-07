@@ -19,6 +19,12 @@
     "dateString": "1926",
     "yearString": "1926"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Calgary, Alberta, Canada",
+      "Alberta, Canada"
+    ]
+  },
   "eventPlace": {
     "placeString": "Calgary, Alberta, Canada"
   },

@@ -26,6 +26,9 @@
   "eventDateOriginal": "10 April 1950",
   "eventDate": "10 April 1950",
   "eventPlaceOriginal": "Houston, Harris, Texas",
+  "eventPlaceOriginalAlternates": [
+    "Houston, Harris, Texas, United States"
+  ],
   "eventPlace": "Houston, Harris, Texas, United States",
   "eventPlaceL2": "Harris",
   "fullName": "Ruth E Chambers",

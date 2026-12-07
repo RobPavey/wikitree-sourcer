@@ -9,10 +9,16 @@
   "eventDate": "2 October 1768",
   "eventYear": "1768",
   "eventPlaceOriginal": "Simsbury, Connecticut",
+  "eventPlaceOriginalAlternates": [
+    "Simsbury, Hartford, Connecticut Colony, British Colonial America"
+  ],
   "eventPlace": "Simsbury, Hartford, Connecticut Colony, British Colonial America",
   "birthDateOriginal": "2 Oct 1768",
   "birthDate": "2 Oct 1768",
   "birthYear": "1768",
+  "eventPlaceAlternates": [
+    "Simsbury Cemetery, Stamford, Fairfield, Connecticut, United States"
+  ],
   "father": {
     "fullName": "Joel Cornish",
     "givenName": "Joel",

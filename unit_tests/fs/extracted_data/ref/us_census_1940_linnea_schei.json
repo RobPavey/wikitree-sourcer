@@ -17,6 +17,9 @@
   "eventDateOriginal": "1940",
   "eventDate": "1940",
   "eventPlaceOriginal": "Michigan, Dickinson, Breitung Township, Kingsford",
+  "eventPlaceOriginalAlternates": [
+    "Kingsford, Dickinson, Michigan, United States"
+  ],
   "eventPlace": "Kingsford, Dickinson, Michigan, United States",
   "eventPlaceL2": "Dickinson",
   "eventPlaceL1": "United States",

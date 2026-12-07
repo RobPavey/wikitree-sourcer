@@ -18,6 +18,9 @@
   "eventDate": "19 Feb 1902",
   "eventYear": "1902",
   "eventPlaceOriginal": "Saint Catherine, Liverpool, Lancashire, England",
+  "eventPlaceOriginalAlternates": [
+    "Liverpool, Lancashire, England, United Kingdom"
+  ],
   "eventPlace": "Liverpool, Lancashire, England, United Kingdom",
   "factType": "Marriage",
   "spouseFullName": "Matthew Walling",

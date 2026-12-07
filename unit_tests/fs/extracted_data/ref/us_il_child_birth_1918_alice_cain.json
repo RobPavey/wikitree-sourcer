@@ -12,6 +12,9 @@
   "eventDate": "4 Jun 1918",
   "eventYear": "1918",
   "eventPlaceOriginal": "Chicago",
+  "eventPlaceOriginalAlternates": [
+    "Chicago, Cook, Illinois, United States"
+  ],
   "eventPlace": "Chicago, Cook, Illinois, United States",
   "eventPlaceL3": "Cook",
   "eventPlaceL2": "Illinois",

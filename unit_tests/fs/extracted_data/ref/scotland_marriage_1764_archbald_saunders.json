@@ -13,6 +13,9 @@
   "eventDate": "22 Apr 1764",
   "eventYear": "1764",
   "eventPlaceOriginal": "Applegarth, Dumfries, Scotland",
+  "eventPlaceOriginalAlternates": [
+    "Applegarth Town, Dumfriesshire, Scotland"
+  ],
   "eventPlace": "Applegarth Town, Dumfriesshire, Scotland",
   "factType": "Marriage",
   "spouseGender": "female",

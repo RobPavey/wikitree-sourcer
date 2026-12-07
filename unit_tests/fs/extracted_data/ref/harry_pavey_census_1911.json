@@ -23,6 +23,9 @@
   "eventDate": "1911",
   "eventYear": "1911",
   "eventPlaceOriginal": "Islington, Upper Holloway N, London, England",
+  "eventPlaceOriginalAlternates": [
+    "Islington, London, England, United Kingdom"
+  ],
   "eventPlace": "Islington, London, England, United Kingdom",
   "registrationDistrict": "Islington",
   "eventPlaceL2": "London",

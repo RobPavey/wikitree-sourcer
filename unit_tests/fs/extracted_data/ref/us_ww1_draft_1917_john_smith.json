@@ -18,6 +18,9 @@
   "eventDate": "1917-1918",
   "eventYear": "1917-1918",
   "eventPlaceOriginal": "United States, Virginia, Surrey County",
+  "eventPlaceOriginalAlternates": [
+    "Surry, Virginia, United States"
+  ],
   "eventPlace": "Surry, Virginia, United States",
   "eventPlaceL3": "Surrey County",
   "eventPlaceL2": "Virginia",

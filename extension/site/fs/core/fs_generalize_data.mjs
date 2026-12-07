@@ -646,6 +646,29 @@ function addFieldAlternateValue(result, fieldName, value) {
   }
 }
 
+function addFieldAlternateValuesByKey(result, fieldName, ed, edKey, cleanFunction) {
+  let value = ed[edKey];
+  if (value) {
+    if (cleanFunction) {
+      value = cleanFunction(value);
+    }
+    addFieldAlternateValue(result, fieldName, value);
+  }
+
+  let alternateValuesKey = edKey + "Alternates";
+  let alternateEdValues = ed[alternateValuesKey];
+  if (alternateEdValues) {
+    for (let alternateValue of alternateEdValues) {
+      if (alternateValue) {
+        if (cleanFunction) {
+          alternateValue = cleanFunction(alternateValue);
+        }
+        addFieldAlternateValue(result, fieldName, alternateValue);
+      }
+    }
+  }
+}
+
 function finalizeFieldAlternateValues(result) {
   if (result.alternateFieldValues) {
     for (let fieldName of Object.keys(result.alternateFieldValues)) {
@@ -744,8 +767,8 @@ function generalizeDataGivenRecordType(ed, result) {
       addFieldAlternateValue(result, "Event Place", cleanPlace(ed.documentRecordData["Event Place (Original)"]));
     }
 
-    addFieldAlternateValue(result, "Event Place", cleanPlace(ed.eventPlace));
-    addFieldAlternateValue(result, "Event Place", cleanPlace(ed.eventPlaceOriginal));
+    addFieldAlternateValuesByKey(result, "Event Place", ed, "eventPlace", cleanPlace);
+    addFieldAlternateValuesByKey(result, "Event Place", ed, "eventPlaceOriginal", cleanPlace);
 
     // sometimes the event place info is in other fields
     let constructedEventPlace = "";

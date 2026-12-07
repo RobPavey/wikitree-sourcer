@@ -18,6 +18,9 @@
   "eventDate": "1940",
   "eventYear": "1940",
   "eventPlaceOriginal": "Beat 2, Beat 2, East Jackson, Pearl, 61-8A, Rankin, Mississippi, United States",
+  "eventPlaceOriginalAlternates": [
+    "Pearl, Rankin, Mississippi, United States"
+  ],
   "eventPlace": "Pearl, Rankin, Mississippi, United States",
   "eventPlaceL2": "Rankin",
   "eventPlaceL1": "United States",

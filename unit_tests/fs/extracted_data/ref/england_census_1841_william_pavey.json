@@ -20,6 +20,9 @@
   "eventDateOriginal": "1841",
   "eventDate": "1841",
   "eventPlaceOriginal": "East Stonehouse, East Stonehouse, Devonport, East Stonehouse, Devon, England",
+  "eventPlaceOriginalAlternates": [
+    "East Stonehouse, Devon, England, United Kingdom"
+  ],
   "eventPlace": "East Stonehouse, Devon, England, United Kingdom",
   "registrationDistrict": "East Stonehouse",
   "eventPlaceL2": "Devon",
