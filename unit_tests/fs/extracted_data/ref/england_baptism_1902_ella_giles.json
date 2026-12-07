@@ -14,9 +14,14 @@
   "eventYear": "1902",
   "eventPlaceOriginal": "Blean, SS Cosmus & Damian, Kent",
   "eventPlaceOriginalAlternates": [
-    "St Damian-in-the-Blean, Kent, England, United Kingdom"
+    "St Damian-in-the-Blean, Kent, England, United Kingdom",
+    "Blean, SS Cosmus & Damian, Kent"
   ],
   "eventPlace": "Blean, Kent, England, United Kingdom",
+  "eventPlaceAlternates": [
+    "Blean, Kent, England, United Kingdom",
+    "St Damian-in-the-Blean, Kent, England, United Kingdom"
+  ],
   "eventPlaceL2": "Kent",
   "father": {
     "fullName": "Frank",

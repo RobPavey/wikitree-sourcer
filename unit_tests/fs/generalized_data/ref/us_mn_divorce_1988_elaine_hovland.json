@@ -16,6 +16,12 @@
     "dateString": "6 Oct 1988",
     "yearString": "1988"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Hennepin, Minnesota",
+      "Hennepin"
+    ]
+  },
   "eventPlace": {
     "placeString": "Hennepin, Minnesota"
   },

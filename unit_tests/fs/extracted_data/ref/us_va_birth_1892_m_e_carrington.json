@@ -16,9 +16,15 @@
   "eventYear": "1892",
   "eventPlaceOriginal": "Carrington",
   "eventPlaceOriginalAlternates": [
-    "Carrington, Charles, Maryland, United States"
+    "Carrington, Charles, Maryland, United States",
+    "Carrington"
   ],
   "eventPlace": "Smithville, Charlotte, Virginia, United States",
+  "eventPlaceAlternates": [
+    "Smithville, Charlotte, Virginia, United States",
+    "Carrington, Charles, Maryland, United States",
+    "Charlotte Court House, Charlotte, Virginia, United States"
+  ],
   "eventPlaceL2": "Carrington",
   "birthDateOriginal": "Mar 1892",
   "birthDate": "Mar 1892",

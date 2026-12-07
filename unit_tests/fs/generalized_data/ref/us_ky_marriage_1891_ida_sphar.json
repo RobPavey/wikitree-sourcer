@@ -15,6 +15,12 @@
     "dateString": "5 Jun 1891",
     "yearString": "1891"
   },
+  "alternateFieldValues": {
+    "Event Place": [
+      "Campbell, Kentucky, United States",
+      "Campbell"
+    ]
+  },
   "eventPlace": {
     "placeString": "Campbell, Kentucky, United States"
   },

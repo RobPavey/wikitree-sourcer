@@ -22,14 +22,20 @@
   "eventYear": "1950",
   "eventPlaceOriginal": "Cape Province, South Africa",
   "eventPlaceOriginalAlternates": [
-    "Paarl, Cape Province, South Africa"
+    "Paarl, Cape Province, South Africa",
+    "Paarl",
+    "Cape Province, South Africa"
   ],
-  "eventPlace": "Paarl, Cape Province, South Africa",
+  "eventPlace": "Cape Province, South Africa",
   "deathDateOriginal": "28 Jun 1950",
   "deathDate": "28 Jun 1950",
   "deathYear": "1950",
   "deathMonth": "Jun",
   "age": "63 years",
+  "eventPlaceAlternates": [
+    "Paarl, Cape Province, South Africa",
+    "Cape Province, South Africa"
+  ],
   "spouseFullName": "Rachel Elizabeth Marais Moller",
   "spouseSurname": "Marais Moller",
   "spouseGivenName": "Rachel Elizabeth",

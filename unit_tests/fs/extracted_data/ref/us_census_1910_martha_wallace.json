@@ -16,11 +16,16 @@
   "eventYear": "1910",
   "eventPlaceOriginal": "Howells Cove, , Alabama",
   "eventPlaceOriginalAlternates": [
-    "Howells Cove, Talladega, Alabama, United States"
+    "Howells Cove, Talladega, Alabama, United States",
+    "Howells Cove, , Alabama"
   ],
   "eventPlace": "Howells Cove, Talladega, Alabama, United States",
   "eventPlaceL3": "Talladega",
   "eventPlaceL2": "Alabama",
+  "eventPlaceL2Alternates": [
+    "Alabama",
+    "Talladega"
+  ],
   "eventPlaceL1": "United States",
   "fullName": "Martha Wallace",
   "givenName": "Martha",

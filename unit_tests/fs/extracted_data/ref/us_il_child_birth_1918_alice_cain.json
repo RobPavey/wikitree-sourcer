@@ -13,11 +13,16 @@
   "eventYear": "1918",
   "eventPlaceOriginal": "Chicago",
   "eventPlaceOriginalAlternates": [
-    "Chicago, Cook, Illinois, United States"
+    "Chicago, Cook, Illinois, United States",
+    "Chicago"
   ],
   "eventPlace": "Chicago, Cook, Illinois, United States",
   "eventPlaceL3": "Cook",
   "eventPlaceL2": "Illinois",
+  "eventPlaceL2Alternates": [
+    "Illinois",
+    "Cook"
+  ],
   "eventPlaceL1": "United States",
   "fullName": "Alice Cain",
   "givenName": "Alice",

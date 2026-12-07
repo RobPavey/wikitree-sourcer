@@ -27,8 +27,13 @@
   "eventDateOriginal": "1926",
   "eventDate": "1926",
   "eventYear": "1926",
+  "eventPlaceOriginalAlternates": [
+    "Alberta, Canada",
+    "Calgary, Alberta, Canada"
+  ],
   "eventPlaceAlternates": [
-    "Alberta, Canada"
+    "Alberta, Canada",
+    "Calgary, Alberta, Canada"
   ],
   "referenceData": {
     "sourcePageNbr": "10",

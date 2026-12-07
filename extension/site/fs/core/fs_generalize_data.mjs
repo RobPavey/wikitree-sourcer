@@ -764,7 +764,7 @@ function generalizeDataGivenRecordType(ed, result) {
   } else {
     if (ed.documentRecordData) {
       addFieldAlternateValue(result, "Event Place", cleanPlace(ed.documentRecordData["Event Place"]));
-      addFieldAlternateValue(result, "Event Place", cleanPlace(ed.documentRecordData["Event Place (Original)"]));
+      //addFieldAlternateValue(result, "Event Place", cleanPlace(ed.documentRecordData["Event Place (Original)"]));
     }
 
     addFieldAlternateValuesByKey(result, "Event Place", ed, "eventPlace", cleanPlace);

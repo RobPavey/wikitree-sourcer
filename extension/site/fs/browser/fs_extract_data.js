@@ -1530,23 +1530,38 @@ function choosePlaceValueFromList(values, place, result) {
 
   return values[values.length - 1].text;
 }
-function getPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, result) {
-  if (docHints) {
-    if (labelId == "EVENT_PLACE" && docHints.eventPlace) {
-      return docHints.eventPlace;
+function getPlaceValuesFromPlace(place, fieldTypeEnding, labelId, result) {
+  let values = [];
+
+  function addUniqueValue(value) {
+    if (!values.includes(value)) {
+      values.push(value);
     }
   }
+
+  let bestValue = "";
 
   if (place.values) {
     if (labelId) {
       for (let value of place.values) {
         if (value.labelId == labelId) {
-          return value.text;
+          let cleanValue = cleanPlaceString(value.text);
+          addUniqueValue(cleanValue);
+          if (!bestValue) {
+            bestValue = cleanValue;
+          }
         }
       }
     } else if (!fieldTypeEnding) {
-      if (values.length == 1) {
-        return values[0].text;
+      for (let value of place.values) {
+        if (value.labelId == labelId) {
+          let cleanValue = cleanPlaceString(value.text);
+
+          addUniqueValue(cleanValue);
+          if (!bestValue) {
+            bestValue = cleanValue;
+          }
+        }
       }
     }
   }
@@ -1559,15 +1574,20 @@ function getPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, resul
         let type = field.type;
         for (let value of field.values) {
           if (value.text) {
+            let cleanValue = cleanPlaceString(value.text);
+
             if (type && fieldTypeEnding && type.endsWith(fieldTypeEnding)) {
+              addUniqueValue(cleanValue);
               matchingTypeValues.push(value);
             }
 
             if (value.labelId == labelId) {
+              addUniqueValue(cleanValue);
               matchingLabelValues.push(value);
             }
 
             if (!fieldTypeEnding && !labelId) {
+              addUniqueValue(cleanValue);
               fallbackValues.push(value);
             }
           }
@@ -1581,24 +1601,33 @@ function getPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, resul
     // Qualifiers
     // Order in list
     // Matching other values like "EVENT_COUNTY"
-    if (matchingLabelValues.length > 0) {
-      if (labelId == "EVENT_PLACE") {
-        return choosePlaceValueFromList(matchingLabelValues, place, result);
+
+    if (values.length == 0) {
+      return undefined;
+    }
+
+    if (!bestValue) {
+      if (matchingLabelValues.length > 0) {
+        if (labelId == "EVENT_PLACE") {
+          bestValue = choosePlaceValueFromList(matchingLabelValues, place, result);
+        } else {
+          bestValue = matchingLabelValues[0].text;
+        }
+      } else if (matchingTypeValues.length > 0) {
+        bestValue = matchingTypeValues[0].text;
+      } else if (fallbackValues.length > 0) {
+        bestValue = fallbackValues[0].text;
       }
-      return matchingLabelValues[0].text;
-    }
-
-    if (matchingTypeValues.length > 0) {
-      return matchingTypeValues[0].text;
-      //return matchingTypeValues[matchingTypeValues.length - 1].text;
-    }
-
-    if (fallbackValues.length > 0) {
-      return fallbackValues[0].text;
     }
   }
 
-  return undefined;
+  if (!bestValue) {
+    return undefined;
+  }
+
+  bestValue = cleanPlaceString(bestValue);
+
+  return { bestValue: bestValue, values: values };
 }
 
 function cleanPlaceString(value) {
@@ -1617,36 +1646,46 @@ function cleanPlaceString(value) {
   return value;
 }
 
-function getCleanPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, result) {
-  let value = getPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, result);
+function updateFieldWithAlternates(result, resultFieldName, value, override) {
   if (value) {
-    value = cleanPlaceString(value);
-  }
-  return value;
-}
-
-function setFieldFromPlace(place, fieldTypeEnding, labelId, result, resultFieldName, docHints) {
-  let value = getCleanPlaceValueFromPlace(place, fieldTypeEnding, labelId, docHints, result);
-  if (value) {
+    // if there is more than one value then all value are put in the alternates
+    // rather that the alternate only containing the values different from the field
+    // It is easier to implement this way since we can override the field.
     let existingValue = result[resultFieldName];
     if (existingValue && existingValue != value) {
       const alternateValuesKey = resultFieldName + "Alternates";
       if (!result[alternateValuesKey]) {
         result[alternateValuesKey] = [];
-      }
-      if (!result[alternateValuesKey].includes(existingValue)) {
         result[alternateValuesKey].push(existingValue);
       }
+      if (!result[alternateValuesKey].includes(value)) {
+        result[alternateValuesKey].push(value);
+      }
+
+      if (override) {
+        result[resultFieldName] = value;
+      }
+    } else {
+      result[resultFieldName] = value;
     }
-    result[resultFieldName] = value;
+  }
+}
+
+function setFieldFromPlace(place, fieldTypeEnding, labelId, result, resultFieldName) {
+  let placeValues = getPlaceValuesFromPlace(place, fieldTypeEnding, labelId, result);
+  if (placeValues) {
+    updateFieldWithAlternates(result, resultFieldName, placeValues.bestValue, true);
+    for (let value of placeValues.values) {
+      updateFieldWithAlternates(result, resultFieldName, value, false);
+    }
   }
 }
 
 function setFieldFromPlaceWithLabels(place, labelIdList, result, resultFieldName) {
   for (let labelId of labelIdList) {
-    let value = getCleanPlaceValueFromPlace(place, "", labelId);
-    if (value) {
-      result[resultFieldName] = value;
+    let placeValues = getPlaceValuesFromPlace(place, "", labelId);
+    if (placeValues) {
+      result[resultFieldName] = placeValues.bestValue;
       return;
     }
   }
@@ -2596,7 +2635,7 @@ function getFactTypeFromRecordType(recordType) {
   return factType;
 }
 
-function setEventDateAndPlaceForFact(result, fact, docHints) {
+function setEventDateAndPlaceForFact(result, fact) {
   if (fact.date) {
     if (fact.date.original) {
       result.eventDateOriginal = fact.date.original;
@@ -2606,10 +2645,10 @@ function setEventDateAndPlaceForFact(result, fact, docHints) {
   }
   if (fact.place) {
     if (fact.place.original) {
-      result.eventPlaceOriginal = fact.place.original;
+      updateFieldWithAlternates(result, "eventPlaceOriginal", fact.place.original, true);
     }
-    setFieldFromPlace(fact.place, "", "EVENT_PLACE_ORIG", result, "eventPlaceOriginal", docHints);
-    setFieldFromPlace(fact.place, "", "EVENT_PLACE", result, "eventPlace", docHints);
+    setFieldFromPlace(fact.place, "", "EVENT_PLACE_ORIG", result, "eventPlaceOriginal");
+    setFieldFromPlace(fact.place, "", "EVENT_PLACE", result, "eventPlace");
     setFieldFromPlace(fact.place, "/RegistrationDistrict", "", result, "registrationDistrict");
     setFieldFromPlace(fact.place, "/DistrictReg", "", result, "registrationDistrict");
     setFieldFromPlace(fact.place, "", "EVENT_PLACE_LEVEL_3", result, "eventPlaceL3");
@@ -2639,8 +2678,11 @@ function setDateAndPlaceForAdditionalFact(result, fact) {
     }
   }
   if (fact.place) {
-    let place = getCleanPlaceValueFromPlace(fact.place, "", "EVENT_PLACE");
-    if (place) {
+    let placeValues = getPlaceValuesFromPlace(fact.place, "", "EVENT_PLACE");
+    let place = "";
+    if (placeValues) {
+      place = placeValues.bestValue;
+
       result.recordData[prefix + " Place"] = place;
       if (!result.eventPlace) {
         // sometimes the person facts do not have the event place
@@ -3705,33 +3747,6 @@ function setRelatedPersonInfoFromOtherPerson(
   }
 }
 
-function extractHintsFromRecordDocument(doc) {
-  if (!doc) {
-    return undefined;
-  }
-
-  let mainContentElement = doc.querySelector("#main");
-  if (!mainContentElement) {
-    return undefined;
-  }
-
-  let eventPlaceButton = mainContentElement.querySelector("button[data-testid='editExpander-EVENT_PLACE'");
-  if (!eventPlaceButton) {
-    return undefined;
-  }
-
-  let eventPlace = eventPlaceButton.textContent;
-  if (!eventPlace) {
-    return undefined;
-  }
-
-  let docHints = {
-    eventPlace: eventPlace,
-  };
-
-  return docHints;
-}
-
 function extractDataFromFetch(doc, url, dataObjects, fetchType, sessionId, options) {
   //console.log("extractDataFromFetch: sessionId = " + sessionId);
 
@@ -3756,12 +3771,6 @@ function extractDataFromFetch(doc, url, dataObjects, fetchType, sessionId, optio
   if (fetchType == "person") {
     return extractPersonDataFromFetch(result, doc, dataObj, options);
   }
-
-  // There seem to be some things that cannot be determined solely from the fact data,
-  // if we have the document as well we can try to use that to get the correct values from the
-  // fetch data.
-  // An example is the event place for https://www.familysearch.org/ark:/61903/1:1:KC67-F1Y
-  let docHints = extractHintsFromRecordDocument(doc);
 
   // there could be many people in this data, the description is one way to find out which
   // is the one that is being focused on
@@ -3822,7 +3831,7 @@ function extractDataFromFetch(doc, url, dataObjects, fetchType, sessionId, optio
             let factType = getFactType(fact);
 
             if (fact.primary) {
-              setEventDateAndPlaceForFact(result, fact, docHints);
+              setEventDateAndPlaceForFact(result, fact);
 
               if (person.principal) {
                 if (person.id == personId) {
@@ -3860,7 +3869,7 @@ function extractDataFromFetch(doc, url, dataObjects, fetchType, sessionId, optio
           if (fact.primary && fact.type && !result.factType) {
             let factType = getFactType(fact);
 
-            setEventDateAndPlaceForFact(result, fact, docHints);
+            setEventDateAndPlaceForFact(result, fact);
 
             // if one of the people in this fact is the selected person
             if (relationship.person1.resourceId == personId || relationship.person2.resourceId == personId) {
