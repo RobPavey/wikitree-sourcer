@@ -254,6 +254,12 @@ const buildAllCitationsOptionsGroup = {
         "If this is disabled please be careful to check the generated narratives for any incomplete ones as you will not be reminded automatically.",
     },
     {
+      optionName: "promptForAlternateFieldValues",
+      type: "checkbox",
+      label: "When a source is encountered that has alternate field values, prompt the user to choose",
+      defaultValue: true,
+    },
+    {
       optionName: "fetchSpeed",
       type: "select",
       label: "Fetch speed (faster has more risk of 429 errors)",

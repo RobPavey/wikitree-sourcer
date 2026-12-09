@@ -23,7 +23,11 @@ SOFTWARE.
 */
 
 import { displayBusyMessage } from "/base/browser/popup/popup_menu_building.mjs";
-import { getUserClassification, getUserProvidedVitals } from "/base/browser/popup/popup_build_all.mjs";
+import {
+  getUserClassification,
+  getUserProvidedVitals,
+  getUserChosenFieldValues,
+} from "/base/browser/popup/popup_build_all.mjs";
 
 import { doRequestsInParallel } from "/base/browser/popup/popup_parallel_requests.mjs";
 import { checkPermissionForSiteMatches } from "/base/browser/popup/popup_permissions.mjs";
@@ -270,6 +274,23 @@ async function getUserChoicesForLackingSources(result, runDate, type, options) {
   result.sources = userFilteredSources;
 }
 
+async function getUserChoicesForAlternateFieldValues(result, runDate, type, options) {
+  for (let source of result.sources) {
+    let gd = source.generalizedData;
+    if (gd) {
+      // if there are alternate values for some fields usk the user which to use
+      if (gd.alternateFieldValues) {
+        let changed = await getUserChosenFieldValues(source, gd);
+        if (changed) {
+          let ed = source.extractedData;
+          generalizeDataGivenRecordType(ed, gd);
+          buildSourcerCitationGivenGd(runDate, source, type, options);
+        }
+      }
+    }
+  }
+}
+
 async function getSourcerCitation(runDate, source, type, sessionId, tabId, options, updateStatusFunction) {
   logDebug("getSourcerCitation, source is:", source);
 
@@ -384,6 +405,10 @@ async function getSourcerCitations(runDate, result, type, sessionId, tabId, opti
 
   if (options.buildAll_fs_promptForSourceInfo) {
     await getUserChoicesForLackingSources(result, runDate, type, options);
+  }
+
+  if (options.buildAll_fs_promptForAlternateFieldValues) {
+    await getUserChoicesForAlternateFieldValues(result, runDate, type, options);
   }
 
   if (result.collectedCitations) {
