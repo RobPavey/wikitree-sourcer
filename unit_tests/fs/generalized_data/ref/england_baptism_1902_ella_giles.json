@@ -13,13 +13,13 @@
   },
   "alternateFieldValues": {
     "Event Place": [
-      "Blean, Kent, England, United Kingdom",
       "St Damian-in-the-Blean, Kent, England, United Kingdom",
+      "Blean, Kent, England, United Kingdom",
       "Blean, SS Cosmus & Damian, Kent"
     ]
   },
   "eventPlace": {
-    "placeString": "Blean, Kent, England, United Kingdom"
+    "placeString": "St Damian-in-the-Blean, Kent, England, United Kingdom"
   },
   "parents": {
     "father": {

@@ -25,6 +25,9 @@
   "eventPlace": {
     "placeString": "Fareham, Hampshire, England, United Kingdom"
   },
+  "residencePlace": {
+    "placeString": "Fareham"
+  },
   "ageAtEvent": "35",
   "spouses": [
     {

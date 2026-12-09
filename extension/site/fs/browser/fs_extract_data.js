@@ -1489,15 +1489,107 @@ function choosePlaceValueFromList(values, place, result) {
     return score;
   }
 
+  function getIsPreferred(value) {
+    let qualifiers = value.qualifiers;
+    if (qualifiers && qualifiers.length) {
+      for (let qualifier of qualifiers) {
+        const fieldValueRegex = /^https?\:\/\/familysearch\.org\/types\/qualifiers\/Preferred$/i;
+        if (fieldValueRegex.test(qualifier.name)) {
+          let qualifierValue = qualifier.value;
+          if (qualifierValue == "true") {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  function getLocalityEnrichment(value) {
+    // http://treatment/LocalityTreatment/ver/1
+    // http://familysearch.org/treatments/sls/Locality?version=1.4.1
+
+    const regex1 = /^http\:\/\/treatment\/LocalityTreatment\/ver\/(\d+)$/;
+    const regex2 = /^http\:\/\/familysearch\.org\/treatments\/sls\/Locality\?version\=(.+)$/;
+
+    let attribution = value.attribution;
+    if (attribution) {
+      let created = attribution.created;
+      let modified = attribution.modified;
+      timestamp = undefined;
+      let result = {};
+      if (created) {
+        if (modified && modified > created) {
+          result.timestamp = modified;
+        } else {
+          result.timestamp = created;
+        }
+      } else if (modified) {
+        result.timestamp = modified;
+      }
+      if (attribution.contributor) {
+        if (attribution.contributor.resource) {
+          let resource = attribution.contributor.resource;
+          if (regex1.test(resource)) {
+            let version = resource.replace(regex1, "$1");
+            result.type = "old";
+            result.version = version;
+            return result;
+          } else if (regex2.test(resource)) {
+            let version = resource.replace(regex2, "$1");
+            result.type = "sls";
+            result.version = version;
+            return result;
+          }
+        }
+      }
+    }
+    return undefined;
+  }
+
   let bestScore = 0;
   let bestValues = [];
+  let preferredValue = undefined;
+  let localityEnrichmentValue = undefined;
+  let bestLocalityEnrichment = undefined;
+  let bestScoringValue = undefined;
+
+  function addUniqueBestValue(value) {
+    if (!bestValues.includes(value)) {
+      bestValues.push(value);
+    }
+  }
   for (let value of values) {
+    let localityEnrichment = getLocalityEnrichment(value);
+    if (localityEnrichment) {
+      if (localityEnrichmentValue) {
+        // which one is best
+        if (localityEnrichment.timestamp > bestLocalityEnrichment.timestamp) {
+          addUniqueBestValue(value);
+          localityEnrichmentValue = value;
+          bestLocalityEnrichment = localityEnrichment;
+        }
+      } else {
+        addUniqueBestValue(value);
+        localityEnrichmentValue = value;
+        bestLocalityEnrichment = localityEnrichment;
+      }
+    }
+    let isPreferred = getIsPreferred(value);
+    if (isPreferred) {
+      if (preferredValue) {
+        console.log("multiple preferred values");
+      }
+      addUniqueBestValue(value);
+      preferredValue = value;
+    }
     let score = getConfidenceScore(value);
     if (score == bestScore) {
-      bestValues.push(value);
+      addUniqueBestValue(value);
     } else if (score > bestScore) {
-      bestValues = [value];
+      addUniqueBestValue(value);
       bestScore = score;
+      bestScoringValue = value;
     }
   }
 
@@ -1507,6 +1599,21 @@ function choosePlaceValueFromList(values, place, result) {
 
   if (bestValues.length > 1) {
     // there are several values with the same score
+
+    if (preferredValue) {
+      if (localityEnrichmentValue) {
+        if (localityEnrichmentValue == preferredValue) {
+          return preferredValue.text;
+        } else {
+          if (localityEnrichmentValue.text.endsWith(preferredValue.text)) {
+            return localityEnrichmentValue.text;
+          }
+        }
+      } else {
+        return preferredValue.text;
+      }
+    }
+
     if (place && place.original) {
       let placeOriginal = place.original;
 
@@ -1530,6 +1637,7 @@ function choosePlaceValueFromList(values, place, result) {
 
   return values[values.length - 1].text;
 }
+
 function getPlaceValuesFromPlace(place, fieldTypeEnding, labelId, result) {
   let values = [];
 

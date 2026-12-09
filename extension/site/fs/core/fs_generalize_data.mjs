@@ -833,8 +833,9 @@ function generalizeDataGivenRecordType(ed, result) {
     }
   }
 
-  if (residencePlace && result.eventPlace) {
+  if (residencePlace && result.eventPlace && result.recordType == RT.Census) {
     // at least in 1841 census this is the street address
+    // but for a marriage it is not
     result.eventPlace.streetAddress = cleanPlace(residencePlace);
   } else if (residencePlace) {
     result.setResidencePlace(cleanPlace(residencePlace));
