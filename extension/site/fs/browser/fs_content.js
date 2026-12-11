@@ -607,11 +607,6 @@ function promptFamilySearchSignInMessage({ timeoutMs = 15000 } = {}) {
 
       if (!isSignedOut()) return false;
 
-      // check if this is a search results page
-      //if (!document.URL.includes("/search/")) {
-      //  return false;
-      //}
-
       // check for the message saying no results were found
       const block = findNoResultsBlock();
       if (!block) return false;
