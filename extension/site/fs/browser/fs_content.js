@@ -423,4 +423,267 @@ function additionalMessageHandler(request, sender, sendResponse) {
   return { wasHandled: false };
 }
 
+const PENDING_SEARCH_STORAGE_KEY = "wikitreeSourcerPendingFamilySearch";
+const PENDING_SEARCH_TTL_MS = 10 * 60 * 1000; // 10 minutes
+const SIGNIN_CLICK_GRACE_MS = 5000; // 5 seconds after clicking Sign In
+const CLEAN_SIGNIN_URL = "https://www.familysearch.org/en/";
+
+function getExtensionStorageLocal() {
+  const api = globalThis.browser || globalThis.chrome;
+  return api?.storage?.local || null;
+}
+
+async function updatePendingSearchState(updater) {
+  const storage = getExtensionStorageLocal();
+  if (!storage) return null;
+
+  const result = await storage.get(PENDING_SEARCH_STORAGE_KEY);
+  const current = result?.[PENDING_SEARCH_STORAGE_KEY] || null;
+  const next = updater(current);
+
+  if (next === null) {
+    await storage.remove(PENDING_SEARCH_STORAGE_KEY);
+    return null;
+  }
+
+  await storage.set({ [PENDING_SEARCH_STORAGE_KEY]: next });
+  return next;
+}
+
+async function savePendingSearchUrl() {
+  if (!window.location.pathname.includes("/search/record/results")) return;
+
+  await updatePendingSearchState((current) => {
+    const isSameUrl = current?.url === window.location.href;
+    return {
+      url: window.location.href,
+      savedAt: isSameUrl && typeof current?.savedAt === "number" ? current.savedAt : Date.now(),
+      signInClickedAt: isSameUrl ? current?.signInClickedAt ?? null : null,
+    };
+  });
+}
+
+async function markSignInClicked() {
+  await updatePendingSearchState((current) => {
+    if (!current?.url) return current;
+    return {
+      ...current,
+      signInClickedAt: Date.now(),
+    };
+  });
+}
+
+async function readPendingSearchState() {
+  const storage = getExtensionStorageLocal();
+  if (!storage) return null;
+
+  const result = await storage.get(PENDING_SEARCH_STORAGE_KEY);
+  const parsed = result?.[PENDING_SEARCH_STORAGE_KEY];
+
+  if (!parsed || typeof parsed.url !== "string" || typeof parsed.savedAt !== "number") {
+    await storage.remove(PENDING_SEARCH_STORAGE_KEY);
+    return null;
+  }
+
+  if (Date.now() - parsed.savedAt > PENDING_SEARCH_TTL_MS) {
+    await storage.remove(PENDING_SEARCH_STORAGE_KEY);
+    return null;
+  }
+
+  return parsed;
+}
+
+async function clearPendingSearchUrl() {
+  const storage = getExtensionStorageLocal();
+  if (!storage) return;
+  await storage.remove(PENDING_SEARCH_STORAGE_KEY);
+}
+
+function hasSignedInIndicator() {
+  if (document.querySelector("#signInLink")) return false;
+
+  // Look for common signed-in account/profile triggers in the header/nav
+  const accountEl = document.querySelector(
+    'header [aria-label*="account" i], header [aria-label*="profile" i], header button[data-testid*="user" i], header button[data-testid*="account" i], #userMenu, [data-testid="user-menu"]'
+  );
+  return Boolean(accountEl);
+}
+
+async function resumePendingSearchIfSignedIn() {
+  // Never interrupt a search results page mid-click or while viewing results.
+  if (window.location.pathname.includes("/search/record/results")) {
+    return false;
+  }
+
+  if (Boolean(document.querySelector("#signInLink"))) {
+    return false;
+  }
+
+  const state = await readPendingSearchState();
+  if (!state?.url || state.url === window.location.href) {
+    return false;
+  }
+
+  // If the user just clicked Sign In, give the auth transition time to leave the page.
+  if (typeof state.signInClickedAt === "number" && Date.now() - state.signInClickedAt < SIGNIN_CLICK_GRACE_MS) {
+    return false;
+  }
+
+  // Prefer confirming a signed-in header indicator when available.
+  if (!hasSignedInIndicator()) {
+    return false;
+  }
+
+  await clearPendingSearchUrl();
+  window.location.assign(state.url);
+  return true;
+}
+
+function isBadRequestErrorPage() {
+  const bodyText = (document.body?.innerText || "").toLowerCase();
+  const titleText = (document.title || "").toLowerCase();
+  return bodyText.includes("http status 400") || bodyText.includes("bad request") || titleText.includes("bad request");
+}
+
+async function handleBadRequestRecovery() {
+  if (!isBadRequestErrorPage()) return false;
+
+  const state = await readPendingSearchState();
+  if (!state?.url) return false;
+
+  const isFamilySearchHost = window.location.hostname.endsWith("familysearch.org");
+  const alreadyOnCleanEntry =
+    window.location.href === CLEAN_SIGNIN_URL || window.location.href === "https://www.familysearch.org/";
+
+  if (isFamilySearchHost && !alreadyOnCleanEntry) {
+    window.location.replace(CLEAN_SIGNIN_URL);
+    return true;
+  }
+
+  return false;
+}
+
+function promptFamilySearchSignInMessage({ timeoutMs = 15000 } = {}) {
+  const BANNER_ATTR = "data-wikitree-sourcer-signin-notice";
+  const SIGNIN_MSG =
+    'Your FamilySearch session has expired. Click "SIGN IN" at the top of the page (or in the menu) to view your search results.';
+
+  const isSignedOut = () => Boolean(document.querySelector("#signInLink"));
+
+  const findNoResultsBlock = () => {
+    const headings = document.querySelectorAll("section[aria-label='Search Results'] h1");
+    for (const heading of headings) {
+      if ((heading.textContent || "").trim() !== "No Results Found") continue;
+
+      const parent = heading.parentElement;
+      if (!parent) continue;
+
+      const paragraphs = Array.from(parent.querySelectorAll("p"));
+      const subtextP = paragraphs.find((p) => (p.textContent || "").trim().startsWith("Sometimes in life"));
+
+      if (subtextP) {
+        return { heading, subtextP, parent };
+      }
+    }
+    return null;
+  };
+
+  let inFlight = false;
+
+  const updateNoResultsMessage = async () => {
+    if (inFlight) return false;
+    inFlight = true;
+
+    try {
+      // If user already signed in and we have a saved search URL, resume it.
+      if (await resumePendingSearchIfSignedIn()) {
+        return true;
+      }
+
+      // If FamilySearch rendered a 400/Bad Request page, recover via clean page.
+      if (await handleBadRequestRecovery()) {
+        return true;
+      }
+
+      if (!isSignedOut()) return false;
+
+      // check if this is a search results page
+      //if (!document.URL.includes("/search/")) {
+      //  return false;
+      //}
+
+      // check for the message saying no results were found
+      const block = findNoResultsBlock();
+      if (!block) return false;
+
+      // Save the search URL now in case signing in triggers a 400 error.
+      await savePendingSearchUrl();
+
+      const { heading, subtextP, parent } = block;
+      if (subtextP.getAttribute(BANNER_ATTR) === "true") return true;
+
+      heading.textContent = "Sign In Required to View Results";
+      subtextP.textContent = SIGNIN_MSG;
+      subtextP.setAttribute(BANNER_ATTR, "true");
+
+      const img = parent.querySelector('img[alt="No Results"]');
+      if (img) {
+        img.alt = "Sign In Required";
+      }
+
+      return true;
+    } finally {
+      inFlight = false;
+    }
+  };
+
+  const observer = new MutationObserver(() => {
+    updateNoResultsMessage().then((done) => {
+      if (done) {
+        cleanup();
+      }
+    });
+  });
+
+  const timeoutId = window.setTimeout(() => {
+    cleanup();
+  }, timeoutMs);
+
+  function cleanup() {
+    observer.disconnect();
+    window.clearTimeout(timeoutId);
+  }
+
+  const signInBtn = document.querySelector("#signInLink");
+  if (signInBtn && !signInBtn.dataset.sourcerClickTracked) {
+    signInBtn.dataset.sourcerClickTracked = "true";
+    signInBtn.addEventListener(
+      "click",
+      () => {
+        markSignInClicked();
+      },
+      { capture: true, once: true }
+    );
+  }
+
+  updateNoResultsMessage().then((done) => {
+    if (!done && document.documentElement) {
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+      });
+    }
+  });
+}
+
+// This is a workaround for a "400 - Bad Request" page that can come up after the
+// use signs in after a search - it only seems to happen after signing out and in a lot and
+// might not be needed for normal use cases.
+handleBadRequestRecovery();
+
 siteContentInit("fs", extractHandler, additionalMessageHandler);
+
+// Sinnce fall 2026 if we have opened a tab with the search URL but the
+// user is not signed in it says there are no search results. We want to change that message
+// to something more useful.
+promptFamilySearchSignInMessage();
