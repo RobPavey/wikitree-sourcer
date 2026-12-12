@@ -754,22 +754,27 @@ class WikiTreeSourcerPageModsHelper {
       if (addType == "ellipsis") {
         const container = iconPlaceElement.parentElement;
 
-        // Set container to flex so icon stays visible next to the span
-        container.style.display = "flex";
-        container.style.alignItems = "center";
-        container.style.flexDirection = "row";
-        container.style.width = "100%"; // Ensure it uses the full header width
+        if (container) {
+          // Set container to flex so icon stays visible next to the span
+          container.style.display = "flex";
+          container.style.alignItems = "center";
+          container.style.flexDirection = "row";
+          container.style.width = "100%"; // Ensure it uses the full header width
 
-        // Allow the name to shrink, but keep the icon fixed
-        iconPlaceElement.style.flexShrink = "1";
-        iconPlaceElement.style.minWidth = "0"; // Firefox requirement for flex-shrink on text
+          // Allow the name to shrink, but keep the icon fixed
+          iconPlaceElement.style.flexShrink = "1";
+          iconPlaceElement.style.minWidth = "0"; // Firefox requirement for flex-shrink on text
 
-        iconElementToAdd.style.flexShrink = "0";
-        iconElementToAdd.style.display = "flex";
-        iconElementToAdd.style.marginLeft = "8px";
+          iconElementToAdd.style.flexShrink = "0";
+          iconElementToAdd.style.display = "flex";
+          iconElementToAdd.style.marginLeft = "8px";
 
-        // Append to PARENT so it's not clipped by the span
-        container.appendChild(iconElementToAdd);
+          // Append to PARENT so it's not clipped by the span
+          container.appendChild(iconElementToAdd);
+        } else {
+          console.warn("iconAddRule is ellipsis but container not found", iconAddRule);
+          console.warn("iconPlaceElement is", iconPlaceElement);
+        }
       } else if (addType == "makeFlexAddChild") {
         // Set container to flex so icon stays visible next to the span
         iconPlaceElement.style.display = "flex";
