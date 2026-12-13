@@ -257,7 +257,7 @@ const buildAllCitationsOptionsGroup = {
       optionName: "promptForAlternateFieldValues",
       type: "checkbox",
       label: "When a source is encountered that has alternate field values, prompt the user to choose",
-      defaultValue: true,
+      defaultValue: false,
     },
     {
       optionName: "fetchSpeed",
