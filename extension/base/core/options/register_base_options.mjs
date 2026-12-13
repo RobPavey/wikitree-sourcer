@@ -282,6 +282,16 @@ const citationStyleOptionsGroup = {
       defaultValue: "bold",
     },
     {
+      optionName: "namedReferences",
+      type: "select",
+      label: "Add a name to references (inline citations)",
+      values: [
+        { value: "none", text: "None" },
+        { value: "siteLabelYearHash", text: "<site>_<label>_<year>_<hash>" },
+      ],
+      defaultValue: "none",
+    },
+    {
       optionName: "commaInsideQuotes",
       type: "checkbox",
       label: "Put commas inside quotation marks (old US typographical convention) [EE style]",
