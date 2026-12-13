@@ -289,6 +289,7 @@ const citationStyleOptionsGroup = {
         { value: "none", text: "None" },
         { value: "siteLabelYearHash", text: "<site>_<label>_<year>_<hash>" },
       ],
+      comment: "NOTE: It is not generally recommended to name references unless they are used more than once.",
       defaultValue: "none",
     },
     {
