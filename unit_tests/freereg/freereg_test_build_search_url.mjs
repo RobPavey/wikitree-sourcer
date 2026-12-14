@@ -50,6 +50,37 @@ const regressionData = [
     caseName: "handford-3_read",
     inputPath: "wikitree/generalized_data/ref/handford-3_read",
     typeOfSearch: "baptism",
+    optionVariants: [
+      {
+        variantName: "marriage",
+        typeOfSearch: "marriage",
+      },
+      {
+        variantName: "marriage_year_none",
+        typeOfSearch: "marriage",
+        optionOverrides: { search_freereg_yearRange: "none" },
+      },
+      {
+        variantName: "marriage_year_exact",
+        typeOfSearch: "marriage",
+        optionOverrides: { search_freereg_yearRange: "exact" },
+      },
+      {
+        variantName: "marriage_year_2",
+        typeOfSearch: "marriage",
+        optionOverrides: { search_freereg_yearRange: "2" },
+      },
+      {
+        variantName: "marriage_year_5",
+        typeOfSearch: "marriage",
+        optionOverrides: { search_freereg_yearRange: "5" },
+      },
+      {
+        variantName: "marriage_year_10",
+        typeOfSearch: "marriage",
+        optionOverrides: { search_freereg_yearRange: "10" },
+      },
+    ],
   },
   {
     caseName: "littlemore-13_read",
@@ -65,6 +96,16 @@ const regressionData = [
     caseName: "pavey-507_private",
     inputPath: "wikitree/generalized_data/ref/pavey-507_private",
     typeOfSearch: "baptism",
+  },
+  {
+    caseName: "mar_1894_ken_francis_smith_julia_loughrey",
+    inputPath: "freereg/generalized_data/ref/mar_1894_ken_francis_smith_julia_loughrey",
+    typeOfSearch: "marriage",
+  },
+  {
+    caseName: "parent_on_child_marriage",
+    inputPath: "freereg/search_url/input/parent_on_child_marriage",
+    typeOfSearch: "marriage",
   },
 ];
 

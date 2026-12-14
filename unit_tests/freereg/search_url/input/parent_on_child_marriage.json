@@ -1,0 +1,40 @@
+{
+  "sourceOfData": "ancestry",
+  "sourceType": "record",
+  "recordType": "Marriage",
+  "role": "Parent",
+  "name": {
+    "lastName": "Smith",
+    "forenames": "John"
+  },
+  "personGender": "male",
+  "birthDate": {
+    "dateString": "1840",
+    "qualifier": 0
+  },
+  "deathDate": {
+    "dateString": "1910",
+    "qualifier": 0
+  },
+  "birthPlace": {
+    "placeString": "Rochester, Kent, England"
+  },
+  "eventDate": {
+    "dateString": "01 Sep 1894"
+  },
+  "eventPlace": {
+    "placeString": "Rochester, Kent, England"
+  },
+  "spouses": [
+    {
+      "name": {
+        "lastName": "Loughrey",
+        "forenames": "Julia"
+      },
+      "marriageDate": {
+        "dateString": "01 Sep 1894"
+      }
+    }
+  ],
+  "hasValidData": true
+}

@@ -1,0 +1,14 @@
+{
+  "std": {
+    "fieldData": {
+      "utf8": true,
+      "start_year": 1891,
+      "end_year": 1897,
+      "ma": true,
+      "first_name": "Francis Patrick",
+      "last_name": "Smith",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "KEN"
+    }
+  }
+}

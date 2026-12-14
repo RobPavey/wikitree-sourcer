@@ -10,5 +10,75 @@
       "search_query_fuzzy": true,
       "search_query_chapman_codes": "DEV"
     }
+  },
+  "marriage": {
+    "fieldData": {
+      "utf8": true,
+      "start_year": 1858,
+      "end_year": 1870,
+      "ma": true,
+      "first_name": "William",
+      "last_name": "Handford",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "DEV"
+    }
+  },
+  "marriage_year_none": {
+    "fieldData": {
+      "utf8": true,
+      "ma": true,
+      "first_name": "William",
+      "last_name": "Handford",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "DEV"
+    }
+  },
+  "marriage_year_exact": {
+    "fieldData": {
+      "utf8": true,
+      "start_year": 1864,
+      "end_year": 1864,
+      "ma": true,
+      "first_name": "William",
+      "last_name": "Handford",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "DEV"
+    }
+  },
+  "marriage_year_2": {
+    "fieldData": {
+      "utf8": true,
+      "start_year": 1862,
+      "end_year": 1866,
+      "ma": true,
+      "first_name": "William",
+      "last_name": "Handford",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "DEV"
+    }
+  },
+  "marriage_year_5": {
+    "fieldData": {
+      "utf8": true,
+      "start_year": 1859,
+      "end_year": 1869,
+      "ma": true,
+      "first_name": "William",
+      "last_name": "Handford",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "DEV"
+    }
+  },
+  "marriage_year_10": {
+    "fieldData": {
+      "utf8": true,
+      "start_year": 1854,
+      "end_year": 1874,
+      "ma": true,
+      "first_name": "William",
+      "last_name": "Handford",
+      "search_query_fuzzy": true,
+      "search_query_chapman_codes": "DEV"
+    }
   }
 }
