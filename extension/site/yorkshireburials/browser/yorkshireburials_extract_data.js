@@ -357,7 +357,8 @@ function setStandardFields(result) {
 ////////////////////////////////////////////////////////////////////////////////
 
 function getResultsTable(document) {
-  return document.querySelector("table#resultsTable");
+  // The old site used table#resultsTable. The rebuilt site uses table.results-table.
+  return document.querySelector("table#resultsTable, table.results-table");
 }
 
 function getSelectedRow(resultsTable) {
@@ -394,7 +395,7 @@ function extractDataFromSearchResultRow(resultsTable, row, result) {
     const label = headings[index].textContent;
     addRecordDataValue(result, label, getCellText(cells[index], label));
 
-    const link = cells[index].querySelector("a[href*='view_record']");
+    const link = cells[index].querySelector("a[href*='view_record'], a[href*='/record']");
     if (link) {
       result.recordUrl = buildRecordUrl(link.getAttribute("href"), result.url);
     }
@@ -532,6 +533,42 @@ function extractLabelValuePairsFromBoldLabels(container, result) {
   }
 }
 
+// Other tables on a record page can hold real fields, such as "Cause of death"
+// under "Also recorded". Transcription bookkeeping (who transcribed the row)
+// is not a field we cite, so only known labels are kept.
+function extractKnownFieldsFromOtherTables(container, recordTable, result) {
+  for (let table of container.querySelectorAll("table")) {
+    if (table == recordTable) {
+      continue;
+    }
+    for (let row of getTableRows(table)) {
+      const cells = getRowCells(row);
+      // Only a single label/value row. A wider table is a list of other people,
+      // and pairing its cells would treat the next column heading as a value.
+      if (cells.length != 2) {
+        continue;
+      }
+      for (let cellIndex = 0; cellIndex < cells.length; cellIndex += 2) {
+        const label = cleanLabel(cells[cellIndex].textContent);
+        if (!label || ignoredLabels.includes(label.toLowerCase()) || !isKnownFieldLabel(label)) {
+          continue;
+        }
+        addRecordDataValue(result, label, getCellText(cells[cellIndex + 1], label));
+      }
+    }
+  }
+}
+
+function isKnownFieldLabel(label) {
+  const lcLabel = cleanLabel(label).toLowerCase();
+  for (let fieldName of Object.keys(fieldLabels)) {
+    if (fieldLabels[fieldName].includes(lcLabel)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // The notes are in the separate "Transcription Details" table
 function extractTranscriberNotes(container, recordTable, result) {
   for (let table of container.querySelectorAll("table")) {
@@ -560,6 +597,66 @@ function extractNameFromHeading(container) {
   return "";
 }
 
+// The rebuilt record page puts the cemetery in a side card, not in the field table.
+// e.g. a "Cemetery" heading, a link "Leeds Parish Church (St. Peter)", then the area.
+function extractCemeteryCard(container, result) {
+  if (getRecordDataValueForField(result.recordData, "cemetery")) {
+    return;
+  }
+
+  const headings = container.querySelectorAll("h2, h3, h4, .card-header");
+  for (let heading of headings) {
+    if (cleanLabel(heading.textContent).toLowerCase() != "cemetery") {
+      continue;
+    }
+
+    const card = heading.closest("section, .card, aside") || heading.parentElement;
+    if (!card) {
+      continue;
+    }
+
+    for (let link of card.querySelectorAll("a")) {
+      const linkText = cleanText(link.textContent);
+      const lcLinkText = linkText.toLowerCase();
+      if (!linkText || lcLinkText == "about this cemetery" || lcLinkText == "directions" || lcLinkText == "website") {
+        continue;
+      }
+      addRecordDataValue(result, "Cemetery", cleanCemeteryName(linkText));
+      break;
+    }
+
+    if (!getRecordDataValueForField(result.recordData, "parish")) {
+      const swatch = card.querySelector(".area-swatch");
+      if (swatch && swatch.parentElement) {
+        // e.g. "Leeds" or "Leeds · Church Ln, Adel, Leeds"
+        const area = cleanText(swatch.parentElement.textContent).split(/\s*[·•|]\s*/)[0];
+        if (area) {
+          addRecordDataValue(result, "Area", area);
+        }
+      }
+    }
+    break;
+  }
+}
+
+// e.g. the line under the name: "Burial, 15 February 1787 at Leeds Parish Church (St. Peter)"
+function extractEventTypeFromSubtitle(container, result) {
+  if (getRecordDataValueForField(result.recordData, "eventType")) {
+    return;
+  }
+
+  for (let heading of container.querySelectorAll("h1")) {
+    const sibling = heading.nextElementSibling;
+    const text = sibling ? cleanText(sibling.textContent) : "";
+    const match = text.match(/^(burial|cremation|ashes interment|ashes strewn|grave purchase)\b/i);
+    if (match) {
+      const eventType = match[1].charAt(0).toUpperCase() + match[1].slice(1).toLowerCase();
+      addRecordDataValue(result, "Event Type", eventType);
+      break;
+    }
+  }
+}
+
 function extractDataFromRecordPage(document, result) {
   let container = document.querySelector("main");
   if (!container) {
@@ -569,15 +666,22 @@ function extractDataFromRecordPage(document, result) {
     return;
   }
 
+  // Read the table with the most field labels first. Other tables (for example
+  // "Also recorded", which holds Cause of death) fill in anything still missing.
+  // The first value found for a label is kept.
   const recordTable = findRecordTable(container);
   if (recordTable) {
     extractLabelValuePairsFromTable(recordTable, result);
+    extractKnownFieldsFromOtherTables(container, recordTable, result);
     extractTranscriberNotes(container, recordTable, result);
   } else {
     extractLabelValuePairsFromTables(container, result);
     extractLabelValuePairsFromDefinitionLists(container, result);
     extractLabelValuePairsFromBoldLabels(container, result);
   }
+
+  extractCemeteryCard(container, result);
+  extractEventTypeFromSubtitle(container, result);
 
   if (!getRecordDataValueForField(result.recordData, "name")) {
     const name = extractNameFromHeading(container);
@@ -598,11 +702,12 @@ function isRecordPage(url) {
     return false;
   }
 
-  const recordPathRegex = /\/records\/view_record\.php$/i;
+  // The site was rebuilt: records moved from /records/view_record.php to /archive/record
+  const recordPathRegex = /\/(?:records\/view_record\.php|archive\/record)\/?$/i;
   try {
     return recordPathRegex.test(new URL(url).pathname);
   } catch (error) {
-    return /\/records\/view_record\.php(?:[?#]|$)/i.test(url);
+    return /\/(?:records\/view_record\.php|archive\/record)(?:[/?#]|$)/i.test(url);
   }
 }
 
