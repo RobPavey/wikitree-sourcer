@@ -26,7 +26,7 @@ import { StringUtils } from "../../../base/core/string_utils.mjs";
 
 class YorkshireburialsUriBuilder {
   constructor() {
-    this.uri = "https://yorkshireburials.uk/records/";
+    this.uri = "https://yorkshireburials.uk/archive/search";
     this.searchTermAdded = false;
   }
 

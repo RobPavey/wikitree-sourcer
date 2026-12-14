@@ -52,17 +52,18 @@ function unHighlightRow(selectedRow) {
 }
 
 function getClickedRow() {
-  const resultsTableBody = document.querySelector("table#resultsTable > tbody");
-  if (resultsTableBody) {
-    const selectedRow = resultsTableBody.querySelector("tr.sourcerSelected");
-    return selectedRow;
-  }
+  return document.querySelector(
+    "table#resultsTable > tbody > tr.sourcerSelected, table.results-table > tbody > tr.sourcerSelected"
+  );
 }
 
 function addClickedRowListener() {
-  const resultsTable = document.querySelector("table#resultsTable");
+  const resultsTables = document.querySelectorAll("table#resultsTable, table.results-table");
 
-  if (resultsTable && !resultsTable.hasAttribute("listenerOnClick")) {
+  for (let resultsTable of resultsTables) {
+    if (resultsTable.hasAttribute("listenerOnClick")) {
+      continue;
+    }
     resultsTable.setAttribute("listenerOnClick", "true");
     resultsTable.addEventListener("click", function (ev) {
       // clear existing selected row if any

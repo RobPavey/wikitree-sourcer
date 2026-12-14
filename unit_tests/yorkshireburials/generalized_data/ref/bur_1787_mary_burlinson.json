@@ -1,0 +1,27 @@
+{
+  "sourceOfData": "yorkshireburials",
+  "sourceType": "record",
+  "recordType": "Burial",
+  "name": {
+    "lastName": "Burlinson",
+    "forenames": "Mary"
+  },
+  "eventDate": {
+    "dateString": "15 February 1787"
+  },
+  "eventPlace": {
+    "placeString": "Leeds Parish Church (St. Peter), Leeds, Yorkshire, England",
+    "county": "Yorkshire",
+    "country": "England"
+  },
+  "lastNameAtDeath": "Burlinson",
+  "residencePlace": {
+    "placeString": "Headrow, Leeds, Yorkshire, England",
+    "streetAddress": "Headrow",
+    "county": "Yorkshire",
+    "country": "England"
+  },
+  "ageAtDeath": "55",
+  "occupation": "Wife of William BURLINSON",
+  "hasValidData": true
+}
