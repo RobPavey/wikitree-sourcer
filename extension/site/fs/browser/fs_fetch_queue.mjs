@@ -48,11 +48,20 @@ const slowQueueOptions = {
   additionalManyRecent429sWaitime: 1600,
 };
 
+const verySlowQueueOptions = {
+  maxConcurrency: 1,
+  initialWaitBetweenRequests: 200,
+  maxWaitime: 10000,
+  additionalRetryWaitime: 10000,
+  additionalManyRecent429sWaitime: 10000,
+};
+
 const queueOptionsByType = {
   sources: {
     fast: fastQueueOptions,
     medium: mediumQueueOptions,
     slow: slowQueueOptions,
+    verySlow: verySlowQueueOptions,
   },
 };
 

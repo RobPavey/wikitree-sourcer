@@ -267,6 +267,7 @@ const buildAllCitationsOptionsGroup = {
         { value: "fast", text: "Fast" },
         { value: "medium", text: "Medium" },
         { value: "slow", text: "Slow" },
+        { value: "verySlow", text: "Very slow" },
       ],
       defaultValue: "medium",
     },
