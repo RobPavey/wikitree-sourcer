@@ -1,0 +1,30 @@
+{
+  "url": "https://yorkshireburials.uk/archive/record?uuid=5e43728f-33dd-11f0-848c-02013c789f03",
+  "success": true,
+  "recordData": {
+    "Register": "Burials 1786-1794",
+    "Page": "6",
+    "Name": "Mary BURLINSON",
+    "Abode": "Headrow",
+    "Description": "Wife of William BURLINSON",
+    "When Buried": "15 February 1787",
+    "Age": "55 years",
+    "Cause of death": "decline",
+    "Cemetery": "Leeds Parish Church (St. Peter)",
+    "Area": "Leeds",
+    "Event Type": "Burial"
+  },
+  "pageType": "record",
+  "recordUrl": "https://yorkshireburials.uk/archive/record?uuid=5e43728f-33dd-11f0-848c-02013c789f03",
+  "name": "Mary BURLINSON",
+  "eventType": "Burial",
+  "burialDate": "15 February 1787",
+  "age": "55 years",
+  "cemetery": "Leeds Parish Church (St. Peter)",
+  "parish": "Leeds",
+  "disease": "decline",
+  "trade": "Wife of William BURLINSON",
+  "residence": "Headrow",
+  "county": "Yorkshire",
+  "registerReference": "Burials 1786-1794, Page 6"
+}
