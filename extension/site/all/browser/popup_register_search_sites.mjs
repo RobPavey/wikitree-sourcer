@@ -32,6 +32,12 @@ import { getSites } from "../../../base/browser/common/site_registry_storage.mjs
 
 async function importSearchPopups() {
   let sites = await getSites();
+  if (!sites) {
+    // This may happen if all local storage for the extension has been cleared
+    // (by the debug menu for example)
+    return;
+  }
+
   for (const siteName of Object.keys(sites)) {
     const pathName = "site/" + siteName + "/browser/" + siteName + "_popup_search.mjs";
     // Note: Using chrome.runtime.getURL is considered "sanitizing" the pathName
