@@ -2814,6 +2814,7 @@ function doesLabelOverride(labelId, usedLabelId) {
     PR_AGE_IN_YEARS_ORIG: ["NOTE_PR_AGE_ORIG"], // NOTE_PR_AGE_ORIG can be an invalid age like 0320000 (yyymmdd)
     PR_AGE_ORIG: ["NOTE_PR_AGE_ORIG"],
     PR_RELATIONSHIP_TO_HEAD: ["PR_RELATIONSHIP_TO_HEAD_ORIG"],
+    SP_AGE: ["SP_AGE_ORIG", "SP_AGE_IN_YEARS_ORIG"],
   };
 
   if (!labelId) {
