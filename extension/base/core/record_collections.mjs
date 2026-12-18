@@ -430,6 +430,7 @@ const RecordCollectionData = [
       "employer",
     ],
     sites: {
+      fs: { id: "5000564", title: "England and Wales Census, 1921" },
       fmp: {
         id: "1921 Census Of England & Wales",
         title: "1921 Census Of England & Wales",
