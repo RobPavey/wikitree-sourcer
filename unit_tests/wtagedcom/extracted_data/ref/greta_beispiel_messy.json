@@ -1,0 +1,24 @@
+{
+  "url": "https://apps.wikitree.com/apps/robinson27225/gedcom-desk/#person=I7",
+  "success": true,
+  "gedcomId": "@I7@",
+  "givenNames": "Greta",
+  "lastNameAtBirth": "Beispiel",
+  "currentLastName": "Beispiel",
+  "otherLastNames": [],
+  "gender": "female",
+  "birth": {
+    "date": "1850",
+    "place": "Lübeck"
+  },
+  "death": {
+    "date": "",
+    "place": ""
+  },
+  "spouses": [],
+  "familySearchId": "",
+  "sources": [
+    "Kirchenbuch Lübeck, Taufen 1850",
+    "Adressbuch Lübeck 1880"
+  ]
+}

@@ -109,6 +109,7 @@ const siteNames = [
   "wikipedia",
   "wikitree",
   "wol",
+  "wtagedcom",
   "wtahdstn",
   "yadvashem",
   "yorkshireburials",

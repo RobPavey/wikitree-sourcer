@@ -1024,6 +1024,11 @@ function getProfileLinkForAddMerge(personEd, personGd) {
       // Ideally the extract would work on pages like this too:
       // https://www.findmypast.co.uk/search-family-tree/transcript?id=1518223580&ref=30EB72DD-C6FD-4B08-90BF-94A6335344D2
       linkString = "[" + url + "FindMyPast profile]";
+    } else if (personGd.sourceOfData == "wtagedcom") {
+      // GEDCOM Desk pages show a person from a file in the browser, so link the FamilySearch ID if the GEDCOM has one
+      if (personEd.familySearchId) {
+        linkString = "{{FamilySearch|" + personEd.familySearchId + "}}";
+      }
     }
   }
   return linkString;
@@ -2165,6 +2170,7 @@ function getPersonDataExplanationText(ed, gd, otherSiteData) {
   if (otherSiteData) {
     externalSiteName = otherSiteData.repositoryName;
   }
+
   text = addToExplanationText(text, " from " + externalSiteName);
 
   if (gd.personRepoRef) {

@@ -1,0 +1,60 @@
+{
+  "sourceOfData": "wtagedcom",
+  "sourceType": "profile",
+  "recordType": "Unclassified",
+  "name": {
+    "lastName": "Schulz",
+    "forenames": "Anna Maria",
+    "otherLastNames": "Meyer"
+  },
+  "personGender": "female",
+  "lastNameAtBirth": "Schulz",
+  "lastNameAtDeath": "Wolff",
+  "birthDate": {
+    "qualifier": 3,
+    "dateString": "3 Mar 1861"
+  },
+  "birthPlace": {
+    "placeString": "Rostock, Mecklenburg-Schwerin, Deutschland"
+  },
+  "deathDate": {
+    "dateString": "Jun 1930"
+  },
+  "deathPlace": {
+    "placeString": "Chicago, Cook, Illinois, United States"
+  },
+  "spouses": [
+    {
+      "name": {
+        "lastName": "Meyer",
+        "forenames": "Johann"
+      },
+      "marriageDate": {
+        "dateString": "12 May 1882"
+      },
+      "marriagePlace": {
+        "placeString": "Rostock, Mecklenburg-Schwerin, Deutschland"
+      }
+    },
+    {
+      "name": {
+        "lastName": "Wolff",
+        "forenames": "Karl"
+      },
+      "marriageDate": {
+        "qualifier": 2,
+        "dateString": "1895"
+      }
+    }
+  ],
+  "parents": {
+    "father": {
+      "name": {
+        "lastName": "Schulz",
+        "forenames": "Heinrich"
+      }
+    }
+  },
+  "hasValidData": true,
+  "personRepoRef": "#I20"
+}

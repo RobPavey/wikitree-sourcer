@@ -1,0 +1,31 @@
+{
+  "url": "https://apps.wikitree.com/apps/robinson27225/gedcom-desk/#person=I3",
+  "success": true,
+  "gedcomId": "@I3@",
+  "givenNames": "Hans",
+  "lastNameAtBirth": "Mustermann",
+  "currentLastName": "Mustermann",
+  "otherLastNames": [],
+  "gender": "male",
+  "birth": {
+    "date": "about 1912",
+    "place": "Hamburg, Deutschland"
+  },
+  "death": {
+    "date": "1980",
+    "place": ""
+  },
+  "father": {
+    "given": "Ernst",
+    "surname": "Mustermann"
+  },
+  "mother": {
+    "given": "Elise",
+    "surname": "Beispiel"
+  },
+  "spouses": [],
+  "familySearchId": "ZZZZ-ZZZ",
+  "sources": [
+    "Staatsarchiv Hamburg, Standesamt Hamburg, Geburtsregister 1912, Nr. 123/1912"
+  ]
+}

@@ -239,7 +239,7 @@ async function setupSimplePopupMenu(input) {
   }
 
   if (generalizedData.sourceType == "profile") {
-    addSavePersonDataMenuItem(menu, data);
+    addSavePersonDataMenuItem(menu, data, input.getAllCitationsForSavePersonDataFunction);
   } else {
     if (input.buildCitationFunction) {
       await addBuildCitationMenuItems(
