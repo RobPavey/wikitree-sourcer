@@ -1,0 +1,20 @@
+{
+  "sourceOfData": "wtagedcom",
+  "sourceType": "profile",
+  "recordType": "Unclassified",
+  "name": {
+    "lastName": "Beispiel",
+    "forenames": "Greta"
+  },
+  "personGender": "female",
+  "lastNameAtBirth": "Beispiel",
+  "lastNameAtDeath": "Beispiel",
+  "birthDate": {
+    "dateString": "1850"
+  },
+  "birthPlace": {
+    "placeString": "Lübeck"
+  },
+  "hasValidData": true,
+  "personRepoRef": "#I7"
+}

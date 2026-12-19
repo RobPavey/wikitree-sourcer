@@ -1,0 +1,44 @@
+{
+  "url": "https://apps.wikitree.com/apps/robinson27225/gedcom-desk/#person=I20",
+  "success": true,
+  "gedcomId": "@I20@",
+  "givenNames": "Anna Maria",
+  "lastNameAtBirth": "Schulz",
+  "currentLastName": "Wolff",
+  "otherLastNames": [
+    "Meyer",
+    "Wolff"
+  ],
+  "gender": "female",
+  "birth": {
+    "date": "before 3 Mar 1861",
+    "place": "Rostock, Mecklenburg-Schwerin, Deutschland"
+  },
+  "death": {
+    "date": "Jun 1930",
+    "place": "Chicago, Cook, Illinois, United States"
+  },
+  "father": {
+    "given": "Heinrich",
+    "surname": "Schulz"
+  },
+  "spouses": [
+    {
+      "given": "Johann",
+      "surname": "Meyer",
+      "marriageDate": "12 May 1882",
+      "marriagePlace": "Rostock, Mecklenburg-Schwerin, Deutschland"
+    },
+    {
+      "given": "Karl",
+      "surname": "Wolff",
+      "marriageDate": "about 1895",
+      "marriagePlace": ""
+    }
+  ],
+  "familySearchId": "",
+  "sources": [
+    "Standesamt Rostock, Heiratsregister 1882, Nr. 141",
+    "Kirchenbuch Rostock St. Marien, Taufen 1861, S. 23"
+  ]
+}

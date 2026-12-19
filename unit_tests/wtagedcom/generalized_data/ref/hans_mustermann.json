@@ -1,0 +1,38 @@
+{
+  "sourceOfData": "wtagedcom",
+  "sourceType": "profile",
+  "recordType": "Unclassified",
+  "name": {
+    "lastName": "Mustermann",
+    "forenames": "Hans"
+  },
+  "personGender": "male",
+  "lastNameAtBirth": "Mustermann",
+  "lastNameAtDeath": "Mustermann",
+  "birthDate": {
+    "qualifier": 2,
+    "dateString": "1912"
+  },
+  "birthPlace": {
+    "placeString": "Hamburg, Deutschland"
+  },
+  "deathDate": {
+    "dateString": "1980"
+  },
+  "parents": {
+    "father": {
+      "name": {
+        "lastName": "Mustermann",
+        "forenames": "Ernst"
+      }
+    },
+    "mother": {
+      "name": {
+        "lastName": "Beispiel",
+        "forenames": "Elise"
+      }
+    }
+  },
+  "hasValidData": true,
+  "personRepoRef": "#I3"
+}
