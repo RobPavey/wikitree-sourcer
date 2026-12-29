@@ -451,6 +451,24 @@ function cleanName(name) {
   return name;
 }
 
+function cleanAge(text) {
+  let age = "";
+  if (text != "999") {
+    age = text.replace(/^0*(\d)/, "$1"); // remove leading zeroes (but not a single zero on its own)
+    // occasionally the age has extra text. e.g. "7 years"
+    if (age && age.length > 1) {
+      if (age.search(/[^\d]/) != -1) {
+        if (age == "0 days") {
+          // FS uses this for any age less than 1 year
+          age = "infant";
+        } else {
+          age = age.replace(/\s*years\s*$/i, "");
+        }
+      }
+    }
+  }
+  return age;
+}
 function cleanOccupation(text) {
   let newText = text;
   if (text && /^[^a-z]+$/.test(text)) {
@@ -874,19 +892,8 @@ function generalizeDataGivenRecordType(ed, result) {
   }
 
   if (ed.age) {
-    if (ed.age != "999") {
-      let age = ed.age.replace(/^0*(\d)/, "$1"); // remove leading zeroes (but not a single zero on its own)
-      // occasionally the age has extra text. e.g. "7 years"
-      if (age && age.length > 1) {
-        if (age.search(/[^\d]/) != -1) {
-          if (age == "0 days") {
-            // FS uses this for any age less than 1 year
-            age = "infant";
-          } else {
-            age = age.replace(/\s*years\s*$/i, "");
-          }
-        }
-      }
+    let age = cleanAge(ed.age);
+    if (age) {
       if (result.recordType == RT.DeathRegistration || result.recordType == RT.Death) {
         result.ageAtDeath = age;
       } else {
@@ -953,7 +960,10 @@ function generalizeDataGivenRecordType(ed, result) {
           resultSpouse.name.setSuffix(ed.spouseSuffix);
         }
         if (ed.spouseAge) {
-          resultSpouse.age = ed.spouseAge;
+          let age = cleanAge(ed.spouseAge);
+          if (age) {
+            resultSpouse.age = age;
+          }
         }
         result.spouses.push(resultSpouse);
       }
@@ -992,7 +1002,10 @@ function generalizeDataGivenRecordType(ed, result) {
         resultSpouse.name.setSuffix(ed.spouseSuffix);
       }
       if (ed.spouseAge) {
-        resultSpouse.age = ed.spouseAge;
+        let age = cleanAge(ed.spouseAge);
+        if (age) {
+          resultSpouse.age = age;
+        }
       }
       if (ed.spouseGender) {
         resultSpouse.personGender = ed.spouseGender;
@@ -1148,7 +1161,10 @@ function generalizeDataGivenRecordType(ed, result) {
         resultSpouse.name.setSuffix(ed.spouseSuffix);
       }
       if (ed.spouseAge) {
-        resultSpouse.age = ed.spouseAge;
+        let age = cleanAge(ed.spouseAge);
+        if (age) {
+          resultSpouse.age = age;
+        }
       }
     } else if (ed.relatedPersonSpouseFullName || ed.relatedPersonSpouseSurname || ed.relatedPersonSpouseGivenName) {
       resultSpouse.name = new NameObj();
