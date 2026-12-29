@@ -26,7 +26,7 @@ import { getExtractedDataFromRecordUrl } from "./ancestry_url_to_ed.mjs";
 import { getQueueOptions } from "./ancestry_fetch_queue.mjs";
 
 import { doRequestsInParallel } from "/base/browser/popup/popup_parallel_requests.mjs";
-import { getCachedAsyncResult, registerAsyncCacheTag } from "../../../base/core/async_result_cache.mjs";
+import { getCachedAsyncResult, registerAsyncCacheTag } from "../../../base/browser/common/async_result_cache.mjs";
 import { checkPermissionForSiteFromUrl } from "/base/browser/popup/popup_permissions.mjs";
 
 import { markHouseholdMembersToIncludeInTable } from "/base/core/table_builder.mjs";

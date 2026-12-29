@@ -28,7 +28,7 @@ import { getLatestPersonData } from "./popup_person_data.mjs";
 import { getLatestCitation } from "./popup_citation.mjs";
 import { loadDataCache, cachedDataCache } from "../common/data_cache.mjs";
 
-import { clearAsyncResultCache } from "../../core/async_result_cache.mjs";
+import { clearAsyncResultCache } from "../common/async_result_cache.mjs";
 import { isSafari } from "../common/browser_check.mjs";
 import { openOrShowOptionsPage } from "../common/browser_compat.mjs";
 
@@ -1867,6 +1867,7 @@ async function displayDataCache(data, backFunction) {
 async function clearCachedFetchData() {
   clearAsyncResultCache("AncestryFetchRecord");
   clearAsyncResultCache("AncestryFetchSharingObj");
+  clearAsyncResultCache("FsFetchRecordJson");
 }
 
 async function clearLocalStorage() {

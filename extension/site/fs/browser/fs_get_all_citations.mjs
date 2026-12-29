@@ -412,7 +412,7 @@ async function getSourcerCitation(runDate, source, type, sessionId, tabId, optio
     return result;
   }
 
-  return { success: true };
+  return { success: true, wasInCache: fetchResult.wasInCache };
 }
 
 async function getSourcerCitations(runDate, result, type, sessionId, tabId, options) {

@@ -22,6 +22,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
+import {
+  registerAsyncCacheTag,
+  getCachedAsyncResult,
+  addCachedAsyncResult,
+} from "../../../base/browser/common/async_result_cache.mjs";
+
 async function fetchFsSourcesJson(sourceIdList, sessionId) {
   //console.log("fetchFsSourcesJson, sessionId is: " + sessionId);
 
@@ -142,7 +148,17 @@ async function fetchRecordJson(fetchUrl, sessionId, tabId) {
     return { success: false };
   }
 
+  const cacheTag = "FsFetchRecordJson";
+  registerAsyncCacheTag(cacheTag, 50);
+
   fetchUrl = fetchUrl.replace(/\/familysearch.org/, "/www.familysearch.org");
+
+  let cachedResult = await getCachedAsyncResult(cacheTag, fetchUrl);
+  if (cachedResult) {
+    //console.log("fetchAncestrySharingDataObj, found in cache");
+    cachedResult.wasInCache = true;
+    return cachedResult;
+  }
 
   //console.log("doFetch, fetchUrl is: " + fetchUrl);
 
@@ -236,6 +252,9 @@ async function fetchRecordJson(fetchUrl, sessionId, tabId) {
     let result = {};
     result.dataObjects = dataObjects;
     result.success = true;
+
+    addCachedAsyncResult(cacheTag, fetchUrl, result);
+
     return result;
   } catch (error) {
     console.log("fetch failed, error is:");

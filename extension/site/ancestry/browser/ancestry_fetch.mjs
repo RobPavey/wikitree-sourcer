@@ -26,7 +26,7 @@ import {
   registerAsyncCacheTag,
   getCachedAsyncResult,
   addCachedAsyncResult,
-} from "../../../base/core/async_result_cache.mjs";
+} from "../../../base/browser/common/async_result_cache.mjs";
 
 async function fetchAncestrySharingDataObjGivenIds(imageDbId, imageRecordId, recordId, url) {
   let mode = "cors";

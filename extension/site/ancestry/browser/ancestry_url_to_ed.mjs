@@ -27,7 +27,7 @@ import {
   registerAsyncCacheTag,
   getCachedAsyncResult,
   addCachedAsyncResult,
-} from "../../../base/core/async_result_cache.mjs";
+} from "../../../base/browser/common/async_result_cache.mjs";
 
 function extractDataFromHtml(htmlText, url) {
   //console.log("extractDataFromHtml, url is: " + url);
