@@ -31,7 +31,7 @@ import {
 } from "/base/browser/popup/popup_build_all.mjs";
 
 import { doRequestsInParallel } from "/base/browser/popup/popup_parallel_requests.mjs";
-import { checkPermissionForSiteMatches } from "/base/browser/popup/popup_permissions.mjs";
+import { checkPermissionForSites } from "/base/browser/popup/popup_permissions.mjs";
 import { addCitationToCollectedCitations } from "/base/browser/common/collected_citations.mjs";
 
 import { fetchFsSourcesJson, fetchRecordJson, fetchRecordHtml } from "./fs_fetch.mjs";
@@ -501,7 +501,7 @@ async function fsGetAllCitations(input) {
     reason: "Sourcer needs to request the list of sources from FamilySearch.",
     needsPopupDisplayed: true,
   };
-  if (!(await checkPermissionForSiteMatches("fs", checkPermissionsOptions))) {
+  if (!(await checkPermissionForSites(["*://www.familysearch.org/*"], checkPermissionsOptions))) {
     return result;
   }
 

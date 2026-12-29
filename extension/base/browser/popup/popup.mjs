@@ -269,6 +269,9 @@ async function checkPermissionsForMatchedContentScript(activeTab, contentScript,
 
   let originsToRequest = [match];
   let siteData = await getSiteDataForSite(siteName);
+  if (siteData && siteData.popupOriginsToRequest) {
+    originsToRequest = siteData.popupOriginsToRequest;
+  }
   if (siteData && siteData.requiredAdditionalOrigins) {
     originsToRequest = [...originsToRequest, ...siteData.requiredAdditionalOrigins];
   }
