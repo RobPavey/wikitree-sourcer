@@ -43,10 +43,29 @@ function addDivWithLabel(menu, text) {
   label.appendChild(document.createTextNode(text));
 
   let div = document.createElement("div");
-  div.className = "menuRowDiv";
+  div.className = "messageLabelInDiv";
   div.appendChild(label);
 
   menu.list.appendChild(div);
+}
+
+function addMessageDivWithLabel(menu, message) {
+  let fragment = document.createDocumentFragment();
+
+  let rowDiv = document.createElement("div");
+  rowDiv.className = "messageRowDiv";
+  fragment.appendChild(rowDiv);
+
+  let labelDiv = document.createElement("div");
+  labelDiv.className = "messageColumnDiv messageLabelDiv";
+  rowDiv.appendChild(labelDiv);
+
+  let label = document.createElement("label");
+  label.className = "messageLabelInDiv";
+  label.innerText = message;
+  labelDiv.appendChild(label);
+
+  menu.list.appendChild(fragment);
 }
 
 function addSourceKeyValuePair(parentElement, key, value, doTruncate) {
@@ -174,6 +193,14 @@ function addContinueButton(menu, clickFunction) {
   let button = document.createElement("button");
   button.className = "dialogButton";
   button.innerText = "Continue";
+  button.onclick = clickFunction;
+  menu.list.appendChild(button);
+}
+
+function addCancelButton(menu, clickFunction) {
+  let button = document.createElement("button");
+  button.className = "dialogButton";
+  button.innerText = "Cancel";
   button.onclick = clickFunction;
   menu.list.appendChild(button);
 }
@@ -446,4 +473,30 @@ function getUserChosenFieldValues(source, gd) {
   });
 }
 
-export { getUserClassification, getUserProvidedVitals, getUserChosenFieldValues };
+function getUserContinueConfirmation(message1, message2, message3) {
+  return new Promise((resolve, reject) => {
+    let menu = beginMainMenu();
+
+    addMessageDivWithLabel(menu, message1);
+
+    if (message2) {
+      addMessageDivWithLabel(menu, message2);
+    }
+
+    if (message3) {
+      addMessageDivWithLabel(menu, message3);
+    }
+
+    addContinueButton(menu, function (element) {
+      resolve(true);
+    });
+
+    addCancelButton(menu, function (element) {
+      resolve(false);
+    });
+
+    endMainMenu(menu);
+  });
+}
+
+export { getUserClassification, getUserProvidedVitals, getUserChosenFieldValues, getUserContinueConfirmation };

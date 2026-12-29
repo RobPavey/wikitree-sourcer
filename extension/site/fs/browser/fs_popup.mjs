@@ -389,7 +389,10 @@ async function fsBuildAllCitationsAction(data, citationType) {
           writeToClipboard(response.citationsString, message, false, message2, iconType, errorMessage);
         }
       } else {
-        const message = "All sources were excluded due to option settings.";
+        let message = "All sources were excluded due to option settings.";
+        if (response.wasAborted) {
+          message = "The action was terminated due to errors or by the user and no citations were built.";
+        }
 
         displayMessageWithIcon("warning", message, excludedSourcesMessage);
       }

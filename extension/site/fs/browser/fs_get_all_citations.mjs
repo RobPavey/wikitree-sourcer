@@ -27,6 +27,7 @@ import {
   getUserClassification,
   getUserProvidedVitals,
   getUserChosenFieldValues,
+  getUserContinueConfirmation,
 } from "/base/browser/popup/popup_build_all.mjs";
 
 import { doRequestsInParallel } from "/base/browser/popup/popup_parallel_requests.mjs";
@@ -48,6 +49,15 @@ import { getQueueOptions } from "./fs_fetch_queue.mjs";
 
 import { RT } from "/base/core/record_type.mjs";
 import { logDebug } from "/base/core/log_debug.mjs";
+
+import { isSafari } from "/base/browser/common/browser_check.mjs";
+
+// these can now have a language code like "en" in them
+const personDetailsRegex = /^https\:\/\/www.familysearch.org\/(?:\w\w\/)?tree\/person\/details\/(.*)$/i;
+const personSourcesRegex = /^https\:\/\/www.familysearch.org\/(?:\w\w\/)?tree\/person\/sources\/(.*$)/i;
+const personVitalsRegex = /^https\:\/\/www.familysearch.org\/(?:\w\w\/)?tree\/person\/vitals\/(.*$)/i;
+const imageWithSidebarUrlRegEx =
+  /^https:\/\/www\.familysearch\.org\/ark\:\/\d+\/3\:\d\:\w\w\w\w\-\w\w\w\w(?:\-\w\w?\w?\w?)?.*personArk=%2Fark%3A%2F(\d+)%2F1%3A1%3A(\w\w\w\w\-\w\w\w\w?).*$/;
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -93,7 +103,7 @@ function shouldUseJsonFetch(uri) {
   return useFetch;
 }
 
-async function fetchRecordJsonAfterAdjustingUrl(uri, sessionId) {
+async function fetchRecordJsonAfterAdjustingUrl(uri, sessionId, tabId) {
   //console.log("doFetch, document.location is: " + document.location);
 
   let fetchType = "record";
@@ -139,10 +149,33 @@ async function fetchRecordJsonAfterAdjustingUrl(uri, sessionId) {
     fetchUrl = fetchUrl.replace("www.familysearch.org/search/ark:/", "www.familysearch.org/ark:/");
   }
 
-  return await fetchRecordJson(fetchUrl, sessionId);
+  return await fetchRecordJson(fetchUrl, sessionId, tabId);
 }
 
-async function getUserChoicesForLackingSources(result, runDate, type, options) {
+async function askUserWhetherToContinue(result, options, requestsResult) {
+  let message1 = "Fetching data from FamilySearch failed.";
+  let message2 = "";
+  let message3 = "";
+  if (requestsResult.wafErrors) {
+    message2 = "Rate limiting by the FamilySearch servers denied the requests.";
+
+    if (options.buildAll_fs_fetchSpeed != "verySlow") {
+      message2 += "\n\nTry setting fetch speed to very slow.";
+    }
+
+    if (isSafari) {
+      message2 +=
+        "\n\nIf still not working, temporarily turn off Hide IP address in Safari → Settings → Privacy (or turn off Private Relay in System Settings → [Your Name] → iCloud → Private Relay), then reload the FamilySearch page and try again.";
+    }
+
+    message2 += "\n\nIf still not working try signing out of FamilySearch and back in.";
+    message2 += "\n\nIf still not working try again in a few hours.";
+  }
+
+  return await getUserContinueConfirmation(message1, message2, message3);
+}
+
+async function getUserChoicesForLackingSources(result, runDate, type, options, wasAborted) {
   let isRefTitleNeeded = false;
   let isRecordTypeNeeded = false;
   let isNameNeeded = false;
@@ -243,6 +276,13 @@ async function getUserChoicesForLackingSources(result, runDate, type, options) {
         if (fsImageRegex.test(source.uri)) {
           message = "Source is a FamilySearch image";
         } else {
+          console.log("Source references unknown FamilySearch", source);
+          console.log("Result is", result);
+          if (wasAborted) {
+            // the parallel requests were aborted either due to the user skipping
+            // or an error like 404. Do not prompt user for sources that could not be requested
+            break;
+          }
           message = "Source references unknown FamilySearch page";
         }
       }
@@ -307,7 +347,7 @@ async function getSourcerCitation(runDate, source, type, sessionId, tabId, optio
     let useJsonFetch = shouldUseJsonFetch(uri);
 
     if (useJsonFetch) {
-      fetchResult = await fetchRecordJsonAfterAdjustingUrl(uri, sessionId);
+      fetchResult = await fetchRecordJsonAfterAdjustingUrl(uri, sessionId, tabId);
     } else {
       fetchResult = await fetchRecordHtml(uri, sessionId, tabId);
     }
@@ -317,7 +357,7 @@ async function getSourcerCitation(runDate, source, type, sessionId, tabId, optio
       updateStatusFunction("retry " + retryCount);
       await sleep(20);
       if (useJsonFetch) {
-        fetchResult = await fetchRecordJsonAfterAdjustingUrl(uri, sessionId);
+        fetchResult = await fetchRecordJsonAfterAdjustingUrl(uri, sessionId, tabId);
       } else {
         fetchResult = await fetchRecordHtml(uri, sessionId, tabId);
       }
@@ -366,6 +406,8 @@ async function getSourcerCitation(runDate, source, type, sessionId, tabId, optio
     };
     if (fetchResult.status) {
       source.fetchStatus.statusCode = fetchResult.status;
+      result.statusCode = fetchResult.status;
+      result.errorCode = fetchResult.errorCode;
     }
     return result;
   }
@@ -401,10 +443,20 @@ async function getSourcerCitations(runDate, result, type, sessionId, tabId, opti
 
   result.failureCount = requestsResult.failureCount;
 
+  if (requestsResult.aborted) {
+    result.wasAborted = true;
+    let continueOn = await askUserWhetherToContinue(result, options, requestsResult);
+    if (!continueOn) {
+      result.success = false;
+      result.errorMessage = "Fetching the data from FamilySearch failed.";
+      return;
+    }
+  }
+
   pruneSources(result, options);
 
   if (options.buildAll_fs_promptForSourceInfo) {
-    await getUserChoicesForLackingSources(result, runDate, type, options);
+    await getUserChoicesForLackingSources(result, runDate, type, options, requestsResult.aborted);
   }
 
   if (options.buildAll_fs_promptForAlternateFieldValues) {

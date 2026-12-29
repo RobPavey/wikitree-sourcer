@@ -104,6 +104,7 @@ function resetQueueResponseTracker() {
   queueResponseTracker = {
     totalSuccess: 0,
     total429: 0,
+    totalWaf: 0,
     totalOtherError: 0,
     num429SinceSuccess: 0,
     waitBetweenRequests: 200,
@@ -154,6 +155,10 @@ function updateQueueTimingForResponse(response) {
       }
 
       queueResponseTracker.maxConcurrency = 1;
+    } else if (response.statusCode == 403 && response.errorCode == "10") {
+      console.log("updateQueueTimingForResponse: WAF error");
+      queueResponseTracker.abortRequests = true;
+      queueResponseTracker.totalWaf++;
     } else {
       queueResponseTracker.totalOtherError++;
     }
@@ -241,13 +246,22 @@ async function monitorRequestQueue(doRequest, resolve, requestedQueueOptions) {
         }
       }
 
-      doRequest(nextRequest);
+      if (!queueResponseTracker.abortRequests) {
+        doRequest(nextRequest);
+      }
     }
 
     await sleepMonitor.monitoredSleep(1); // just to allow other tasks to run
     if (queueResponseTracker.abortRequests) {
+      console.log("monitorRequestQueue, breaking");
       break;
     }
+  }
+
+  if (queueResponseTracker.abortRequests) {
+    // we are aborting but there may be requests that have not been processed.
+    // We can't update the result oobjects though since those are caller specific
+    // It might be better if, when we aborted we still called the process function but with a flag
   }
 }
 
@@ -344,6 +358,12 @@ async function terminateParallelRequests(resolve) {
 
   // if there were any failures then remember that for caller
   let callbackInput = { failureCount: requestsTracker.failureCount, responses: [] };
+  if (queueResponseTracker.abortRequests) {
+    callbackInput.aborted = true;
+    if (queueResponseTracker.totalWaf > 0) {
+      callbackInput.wafErrors = true;
+    }
+  }
   for (let requestState of requestsTracker.requestStates) {
     callbackInput.responses.push(requestState.response);
   }
@@ -352,10 +372,10 @@ async function terminateParallelRequests(resolve) {
   displayBusyMessage("Finished fetch requests", "Processing results");
 
   // We wait for any timeouts that are outstanding since they can mess things up due
-  // to some weir conflict between timeouts and promises.
+  // to some weird conflict between timeouts and promises.
   // We do not currently wait for any fetches that are outstanding. They are handled via the
   // requestsTracker.parallelRequestsId. It is posible there could be a race condition when a
-  // fetch responded after we call reolve but before control returns to the caller but we haven't
+  // fetch responded after we call resolve but before control returns to the caller but we haven't
   // seen that. If it happens we should wait for all outstanding fetches here.
   await sleepMonitor.waitForAnyMonitoredSleepsToComplete();
 

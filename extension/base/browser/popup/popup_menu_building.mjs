@@ -381,7 +381,7 @@ async function displayMessageWithIconAndWaitForContinue(iconType, message1, mess
 
   document.getElementById("menu").appendChild(fragment);
 
-  // sometime if there is a really long messgae (like for paralell requests)
+  // sometime if there is a really long message (like for paralell requests)
   // the popup can be scolled down when this message is displayed.
   imageDiv.scrollIntoView(true);
 

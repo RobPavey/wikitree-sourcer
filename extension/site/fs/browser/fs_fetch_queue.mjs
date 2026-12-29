@@ -23,37 +23,39 @@ SOFTWARE.
 */
 
 const fastQueueOptions = {
-  maxConcurrency: 20,
-  initialWaitBetweenRequests: 1,
-  maxWaitime: 1600,
-  additionalRetryWaitime: 1600,
-  additionalManyRecent429sWaitime: 1600,
-  maxJitter: 10,
-};
-
-const mediumQueueOptions = {
-  maxConcurrency: 8,
-  initialWaitBetweenRequests: 1,
+  maxConcurrency: 5,
+  initialWaitBetweenRequests: 100,
   maxWaitime: 1600,
   additionalRetryWaitime: 1600,
   additionalManyRecent429sWaitime: 1600,
   maxJitter: 100,
 };
 
-const slowQueueOptions = {
+const mediumQueueOptions = {
   maxConcurrency: 2,
-  initialWaitBetweenRequests: 1,
+  initialWaitBetweenRequests: 200,
   maxWaitime: 1600,
   additionalRetryWaitime: 1600,
   additionalManyRecent429sWaitime: 1600,
+  maxJitter: 200,
+};
+
+const slowQueueOptions = {
+  maxConcurrency: 1,
+  initialWaitBetweenRequests: 600,
+  maxWaitime: 1600,
+  additionalRetryWaitime: 1600,
+  additionalManyRecent429sWaitime: 1600,
+  maxJitter: 800,
 };
 
 const verySlowQueueOptions = {
   maxConcurrency: 1,
-  initialWaitBetweenRequests: 200,
+  initialWaitBetweenRequests: 1500,
   maxWaitime: 10000,
   additionalRetryWaitime: 10000,
   additionalManyRecent429sWaitime: 10000,
+  maxJitter: 1500,
 };
 
 const queueOptionsByType = {

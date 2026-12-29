@@ -114,7 +114,27 @@ async function fetchFsSourcesJson(sourceIdList, sessionId) {
   return { success: false };
 }
 
-async function fetchRecordJson(fetchUrl, sessionId) {
+async function getErrorInfoFromResponse(response) {
+  const contentType = response.headers.get("content-type") || "";
+  const text = await response.text().catch(() => "");
+
+  if (!text || (!contentType.includes("json") && !text.trimStart().startsWith("{"))) {
+    return { errorCode: null, incidentId: null, rawText: text };
+  }
+
+  try {
+    const data = JSON.parse(text);
+    return {
+      errorCode: data?.errorCode != null ? String(data.errorCode) : null,
+      incidentId: data?.incidentId ?? null,
+      rawText: text,
+    };
+  } catch {
+    return { errorCode: null, incidentId: null, rawText: text };
+  }
+}
+
+async function fetchRecordJson(fetchUrl, sessionId, tabId) {
   //console.log("fetchRecordJson, fetchUrl is: " + fetchUrl);
   //console.log("fetchRecordJson, sessionId is: " + sessionId);
 
@@ -133,39 +153,66 @@ async function fetchRecordJson(fetchUrl, sessionId) {
     "sec-fetch-dest": "empty",
     "sec-fetch-mode": "cors",
     "sec-fetch-site": "same-origin",
-    authorization: "Bearer " + sessionId,
   };
 
+  if (sessionId) {
+    fetchOptionsHeaders.authorization = "Bearer " + sessionId;
+  }
+
   let fetchOptions = {
+    method: "GET",
     headers: fetchOptionsHeaders,
+    credentials: "include",
     referrerPolicy: "strict-origin-when-cross-origin",
     body: null,
-    method: "GET",
     mode: "cors",
-    credentials: "include",
   };
 
   try {
-    let response = await fetch(fetchUrl, fetchOptions);
+    let response = undefined;
+    let responseText = "";
+    let errorInfo = undefined;
+
+    if (tabId) {
+      response = await chrome.tabs.sendMessage(tabId, { type: "doFetch", url: fetchUrl, options: fetchOptions });
+      if (response && response.status == 200) {
+        responseText = response.text;
+      } else {
+        errorInfo = await getErrorInfoFromResponse(response);
+      }
+    } else {
+      response = await fetch(fetchUrl, fetchOptions);
+      responseText = await response.text();
+    }
 
     //console.log("doFetch, response.status is: " + response.status);
 
     if (response.status !== 200) {
+      console.log(errorInfo);
       console.log("fetchRecordJson: Looks like there was a problem. Status Code: " + response.status);
+      console.log("fetchRecordJson:", fetchUrl);
+      console.log("fetchRecordJson:", response);
       let result = {
         success: false,
         errorCondition: "FetchError",
         status: response.status,
         allowRetry: true,
       };
+      if (errorInfo) {
+        result.errorCode = errorInfo.errorCode;
+      }
       if (response.status == 410) {
         // this means the record has been permanently deleted
+        result.allowRetry = false;
+      } else if (response.status == 403) {
+        // this is "Bad Request" and can happen due to too many requests
+        // immediate retries will just make it worse
         result.allowRetry = false;
       }
       return result;
     }
 
-    let jsonData = await response.text();
+    let jsonData = responseText;
 
     //console.log("doFetch: response text is:");
     //console.log(jsonData);
@@ -259,7 +306,7 @@ async function fetchRecordHtml(fetchUrl, sessionId, tabId) {
     //console.log("doFetch, response.status is: " + response.status);
 
     if (response.status !== 200) {
-      console.log("fetchRecordJson: Looks like there was a problem. Status Code: " + response.status);
+      console.log("fetchRecordHtml: Looks like there was a problem. Status Code: " + response.status);
       let result = {
         success: false,
         errorCondition: "FetchError",
