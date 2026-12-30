@@ -782,6 +782,19 @@ async function setupFsPopupMenu(extractedData, tabId) {
   //console.log("setupFsPopupMenu: extractedData is:");
   //console.log(extractedData);
 
+  if (typeof extractDataFromFetch !== "function") {
+    // this function should be defined because fs_extract_data.js is included as a script
+    // is fs_popup.html. However, it is possible to get here when the extension popup uses the generic
+    // popup.html. In this case we should prompt the user to reload the page in the browser.
+    let message = "WikiTree Sourcer is not properly initialized for this page.";
+    message += "\n\nIt looks like a FamilySearch page but the extension may have updated after this page";
+    message += " was loaded.";
+    message += "\n\nTry reloading the current page in the browser.";
+    let data = { extractedData: extractedData };
+    buildMinimalMenuWithMessage(message, data, backFunction);
+    return;
+  }
+
   if (
     !extractedData ||
     (extractedData.pageType != "record" &&

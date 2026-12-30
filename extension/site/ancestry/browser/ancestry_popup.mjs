@@ -1738,15 +1738,28 @@ async function setupAncestryPopupMenu(extractedData, tabId) {
   //console.log("setupAncestryPopupMenu: extractedData is:");
   //console.log(extractedData);
 
+  let backFunction = function () {
+    setupAncestryPopupMenu(extractedData, tabId);
+  };
+
+  if (typeof extractRecord !== "function") {
+    // this function should be defined because ancestry_extract_data.js is included as a script
+    // is ancestry_popup.html. However, it is possible to get here when the extension popup uses the generic
+    // popup.html. In this case we should prompt the user to reload the page in the browser.
+    let message = "WikiTree Sourcer is not properly initialized for this page.";
+    message += "\n\nIt looks like an Ancestry page but the extension may have updated after this page";
+    message += " was loaded.";
+    message += "\n\nTry reloading the current page in the browser.";
+    let data = { extractedData: extractedData };
+    buildMinimalMenuWithMessage(message, data, backFunction);
+    return;
+  }
+
   if (extractedData && extractedData.pageType == "personSourceCitation") {
     // we want to go to the record URL and do an extract there
     extractRecordFromUrlFromPersonSourceCitation(extractedData.recordUrl, extractedData);
     return; // the above call will asyncronously call setupAncestryPopupMenu again
   }
-
-  let backFunction = function () {
-    setupAncestryPopupMenu(extractedData, tabId);
-  };
 
   if (!extractedData || !extractedData.pageType || extractedData.pageType == "unknown") {
     let message = "WikiTree Sourcer doesn't know how to extract data from this page.";

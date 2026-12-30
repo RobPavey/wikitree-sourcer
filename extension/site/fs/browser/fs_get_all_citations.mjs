@@ -52,13 +52,6 @@ import { logDebug } from "/base/core/log_debug.mjs";
 
 import { isSafari } from "/base/browser/common/browser_check.mjs";
 
-// these can now have a language code like "en" in them
-const personDetailsRegex = /^https\:\/\/www.familysearch.org\/(?:\w\w\/)?tree\/person\/details\/(.*)$/i;
-const personSourcesRegex = /^https\:\/\/www.familysearch.org\/(?:\w\w\/)?tree\/person\/sources\/(.*$)/i;
-const personVitalsRegex = /^https\:\/\/www.familysearch.org\/(?:\w\w\/)?tree\/person\/vitals\/(.*$)/i;
-const imageWithSidebarUrlRegEx =
-  /^https:\/\/www\.familysearch\.org\/ark\:\/\d+\/3\:\d\:\w\w\w\w\-\w\w\w\w(?:\-\w\w?\w?\w?)?.*personArk=%2Fark%3A%2F(\d+)%2F1%3A1%3A(\w\w\w\w\-\w\w\w\w?).*$/;
-
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
