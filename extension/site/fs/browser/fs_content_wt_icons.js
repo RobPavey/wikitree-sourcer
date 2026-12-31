@@ -143,7 +143,7 @@ if (runningExtensionId === currentExtensionId) {
     }
 
     if (wikiId.includes(" ")) {
-      wikiId = wikiId.replace(" ", "_");
+      wikiId = wikiId.replace(/\s+/g, "_");
     }
 
     return wikiId;
