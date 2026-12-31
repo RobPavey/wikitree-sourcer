@@ -62,22 +62,22 @@ if (runningExtensionId === currentExtensionId) {
   // https://www.findagrave.com/memorial/96562587/john_luther-bond
   // but on the photos tab looks like:
   // https://www.findagrave.com/memorial/96562587/john_luther-bond/photo
-  // and the flowers tabe looks like:
+  // and the flowers tab looks like:
   // https://www.findagrave.com/memorial/96562587/john_luther-bond/flower
   // https://www.findagrave.com/memorial/96562587/john-luther-bond#source
-  const memorialRegex = /^\/memorial\/(\d+)\/.*$/;
+  const memorialRegex = /^\/memorial\/(?<id>\d+)\/.*$/;
 
   // A virtual cemetery page should look like one of these:
   // https://www.findagrave.com/virtual-cemetery/427392?page=1#sr-55216107
   // but can be:
   // https://www.findagrave.com/virtual-cemetery/427392
-  const virtualCemeteryRegex = /^\/virtual-cemetery\/(\d+).*$/;
+  const virtualCemeteryRegex = /^\/virtual-cemetery\/(?<id>\d+).*$/;
 
   // A cemetery page should look like one of these:
   // https://www.findagrave.com/cemetery/8074/inglewood-park-cemetery
   // But when coming from a category link can be:
   // https://www.findagrave.com/cemetery/8074
-  const cemeteryRegex = /^\/cemetery\/(\d+).*$/;
+  const cemeteryRegex = /^\/cemetery\/(?<id>\d+).*$/;
 
   // A cemetery search page looks like:
   // https://www.findagrave.com/cemetery/search?cemetery-name=Evergreen&cemetery-loc=New+York%2C+USA&only-with-cemeteries=cemOnly&locationId=state_36
@@ -85,7 +85,7 @@ if (runningExtensionId === currentExtensionId) {
 
   // A cemetery search within page looks like:
   // https://www.findagrave.com/cemetery/8074/memorial-search?fulltext=&firstname=&middlename=&lastname=Bond&cemeteryName=Inglewood+Park+Cemetery&birthyear=&birthyearfilter=&deathyear=&deathyearfilter=&bio=&linkedToName=&plot=&memorialid=&mcid=&datefilter=&orderby=r
-  const cemeterySearchWithinRegex = /^\/cemetery\/(\d+)\/memorial-search.*/;
+  const cemeterySearchWithinRegex = /^\/cemetery\/(?<id>\d+)\/memorial-search.*/;
 
   // A general search liike like:
   // https://www.findagrave.com/memorial/search?firstname=John&middlename=Luther&lastname=Bond&includeMaidenName=true&birthyear=1853&birthyearfilter=exact&deathyear=1931&deathyearfilter=exact
@@ -957,22 +957,33 @@ if (runningExtensionId === currentExtensionId) {
   }
 
   async function checkOptionsAndInitWtIconInjection() {
-    chrome.runtime.sendMessage(
-      {
-        type: "getOptions",
-      },
-      function (response) {
-        // We get a response with the loaded options
-        if (response && response.success) {
-          const options = response.options;
-          if (options) {
-            if (options.ui_pageMods_allowPageMods) {
-              initWtIconInjection(options);
+    // send message to background script to get options
+    // This can fail with the error:
+    //  Uncaught (in promise) Error: Extension context invalidated.
+    // if the extension has been updated. So we do a try/catch
+    try {
+      chrome.runtime.sendMessage(
+        {
+          type: "getOptions",
+        },
+        function (response) {
+          // We get a response with the loaded options
+          if (response && response.success) {
+            const options = response.options;
+            if (options) {
+              if (options.ui_pageMods_allowPageMods) {
+                initWtIconInjection(options);
+              }
             }
           }
         }
-      }
-    );
+      );
+    } catch (error) {
+      // possibly there is no background script loaded, this should never happen
+      // Could also be that the extension was just reloaded/updated
+      console.log("fs: No response from background script, error is:");
+      console.log(error);
+    }
   }
 
   // we could wait for the document.readyState to be "complete" or listen for

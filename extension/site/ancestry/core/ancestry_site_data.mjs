@@ -54,6 +54,7 @@ const siteData = {
     "*://*.ancestryheritagequest.com/*",
     "*://www-ancestryinstitution-com.wikipedialibrary.idm.oclc.org/*",
   ],
+  additionalContentJsFiles: ["base/browser/content/wt_icons_common", "ancestry_content_wt_icons"],
   repositoryName: "Ancestry",
   usPhoneNumber: "",
   email: "",

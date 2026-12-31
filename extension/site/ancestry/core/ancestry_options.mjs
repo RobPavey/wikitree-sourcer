@@ -225,6 +225,63 @@ const uiOptionsPageModEditCitationGroup = {
   ],
 };
 
+const uiOptionsPageModBehaviourGroup = {
+  category: "ui",
+  subcategory: "ancestry",
+  tab: "ui",
+  subsection: "ancestry",
+  subheading: "wtIconPageModBehaviour",
+
+  options: [
+    {
+      optionName: "showProcessingIcon",
+      type: "checkbox",
+      label: "Show a processing icon while determining if a WikiTree usage icon should be shown",
+      defaultValue: true,
+    },
+    {
+      optionName: "animateProcessingIcon",
+      type: "checkbox",
+      label: "Animate the processing icon",
+      defaultValue: true,
+    },
+    {
+      optionName: "rightClickCopy",
+      type: "checkbox",
+      label: "Override right-click on icons to copy the wikiID or other relevant text",
+      defaultValue: true,
+    },
+  ],
+};
+
+const uiOptionsPageModRecordPageLocationsGroup = {
+  category: "ui",
+  subcategory: "ancestry",
+  tab: "ui",
+  subsection: "ancestry",
+  subheading: "wtIconPageModRecordPageLocations",
+  options: [
+    {
+      optionName: "recordShowWtIconH1",
+      type: "checkbox",
+      label: "Show icon next to top-level heading",
+      defaultValue: true,
+    },
+    {
+      optionName: "recordShowWtIconOtherPeople",
+      type: "checkbox",
+      label: "Show icon next to other people in record",
+      defaultValue: true,
+    },
+    {
+      optionName: "recordShowWtIconSuggestedRecords",
+      type: "checkbox",
+      label: "Show icon next to suggested records",
+      defaultValue: true,
+    },
+  ],
+};
+
 registerSubsectionForOptions("search", "ancestry", "Ancestry");
 registerSiteSearchPopupOptionsGroup("ancestry");
 registerSubheadingForOptions("search", "ancestry", "parameters", "Search Parameters");
@@ -242,5 +299,22 @@ registerSubsectionForOptions(
 registerOptionsGroup(buildAllCitationsOptionsGroup);
 
 registerSubsectionForOptions("ui", "ancestry", "Ancestry");
+
 registerSubheadingForOptions("ui", "ancestry", "wtIconPageModEditCitation", "Page Modifications for Editing Citation");
 registerOptionsGroup(uiOptionsPageModEditCitationGroup);
+
+registerSubheadingForOptions(
+  "ui",
+  "ancestry",
+  "wtIconPageModBehaviour",
+  "Page Modifications for WikiTree usage icons (behaviour)"
+);
+registerOptionsGroup(uiOptionsPageModBehaviourGroup);
+
+registerSubheadingForOptions(
+  "ui",
+  "ancestry",
+  "wtIconPageModRecordPageLocations",
+  "Page Modifications for WikiTree usage icons (Record page locations)"
+);
+registerOptionsGroup(uiOptionsPageModRecordPageLocationsGroup);
