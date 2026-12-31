@@ -957,22 +957,33 @@ if (runningExtensionId === currentExtensionId) {
   }
 
   async function checkOptionsAndInitWtIconInjection() {
-    chrome.runtime.sendMessage(
-      {
-        type: "getOptions",
-      },
-      function (response) {
-        // We get a response with the loaded options
-        if (response && response.success) {
-          const options = response.options;
-          if (options) {
-            if (options.ui_pageMods_allowPageMods) {
-              initWtIconInjection(options);
+    // send message to background script to get options
+    // This can fail with the error:
+    //  Uncaught (in promise) Error: Extension context invalidated.
+    // if the extension has been updated. So we do a try/catch
+    try {
+      chrome.runtime.sendMessage(
+        {
+          type: "getOptions",
+        },
+        function (response) {
+          // We get a response with the loaded options
+          if (response && response.success) {
+            const options = response.options;
+            if (options) {
+              if (options.ui_pageMods_allowPageMods) {
+                initWtIconInjection(options);
+              }
             }
           }
         }
-      }
-    );
+      );
+    } catch (error) {
+      // possibly there is no background script loaded, this should never happen
+      // Could also be that the extension was just reloaded/updated
+      console.log("fs: No response from background script, error is:");
+      console.log(error);
+    }
   }
 
   // we could wait for the document.readyState to be "complete" or listen for
