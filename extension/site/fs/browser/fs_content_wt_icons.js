@@ -112,17 +112,16 @@ if (runningExtensionId === currentExtensionId) {
   // https://www.familysearch.org/en/tree/person/sources/L62P-39Y
   // But an href can be:
   // /en/tree/person/L62P-39Y
-  const personRegex = /^.*\/tree\/person\/(?:[^\/]+\/)?([A-Z0-9\-]+).*$/;
-  const personDetailsRegex = /^.*\/tree\/person\/(?:details\/)?([A-Z0-9\-]+).*$/;
-  const personSourcesRegex = /^.*\/tree\/person\/sources\/([A-Z0-9\-]+).*$/;
-  const personAboutRegex = /^.*\/tree\/person\/about\/([A-Z0-9\-]+).*$/;
+  const personDetailsRegex = /^.*\/tree\/person\/(?:details\/)?(?<id>[A-Z0-9\-]+).*$/;
+  const personSourcesRegex = /^.*\/tree\/person\/sources\/(?<id>[A-Z0-9\-]+).*$/;
+  const personAboutRegex = /^.*\/tree\/person\/about\/(?<id>[A-Z0-9\-]+).*$/;
   // A record URL  should look like one of these:
   // https://www.familysearch.org/ark:/61903/1:1:XLX7-TL7?lang=en
-  const recordRegex = /^\/ark\:\/61903\/1\:\d\:([A-Z0-9]{4,5}\-[A-Z0-9]{3,4}).*$/;
+  const recordRegex = /^\/ark\:\/61903\/1\:\d\:(?<id>[A-Z0-9]{4,5}\-[A-Z0-9]{3,4}).*$/;
   // An image URL  should look like one of these:
   // https://familysearch.org/ark:/61903/3:1:939N-8GSP-KW?lang=en&view=index&groupId=M9C5-PB5
   // https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS7M-83GB-Y?lang=en&i=540
-  const imageRegex = /^\/ark\:\/\d+\/\d\:\d\:([A-Z0-9]{4,5}\-[A-Z0-9]{3,4}\-[A-Z0-9]{2,4}(?:\-[A-Z0-9]{1,4})?).*$/;
+  const imageRegex = /^\/ark\:\/\d+\/\d\:\d\:(?<id>[A-Z0-9]{4,5}\-[A-Z0-9]{3,4}\-[A-Z0-9]{2,4}(?:\-[A-Z0-9]{1,4})?).*$/;
   // A search results URL URL  should look like one of these:
   // https://www.familysearch.org/en/search/record/results?count=20&treeref=G443-GML&q.givenName=Etienne&q.surname=Smit&q.birthLikeDate.from=1926&q.birthLikeDate.to=1930&q.deathLikeDate.from=2005&q.deathLikeDate.to=2009&q.marriageLikePlace=Paarl%2C%20Cape%20Province%2C%20South%20Africa&q.marriageLikeDate.from=1949&q.marriageLikeDate.to=1957&q.spouseGivenName=Anna%20Jacoba&q.spouseSurname=de%20Villiers&q.marriageLikePlace.1=Wynberg%2C%20Cape%20Province%2C%20South%20Africa&q.marriageLikeDate.from.1=1959&q.marriageLikeDate.to.1=1967&q.spouseGivenName.1=Helena&q.spouseSurname.1=Theron&q.recordCountry=South%20Africa
   const searchRegex = /^\/(?:[^\/]+\/)?search\/.*$/;
@@ -143,7 +142,7 @@ if (runningExtensionId === currentExtensionId) {
     }
 
     if (wikiId.includes(" ")) {
-      wikiId = wikiId.replace(" ", "_");
+      wikiId = wikiId.replace(/\s+/g, "_");
     }
 
     return wikiId;

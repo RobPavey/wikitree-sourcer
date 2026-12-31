@@ -1282,7 +1282,15 @@ class WikiTreeSourcerPageModsHelper {
     for (let profile of this.pageProfiles) {
       let regex = profile.matchRegex;
       if (regex.test(url)) {
-        let id = url.replace(regex, "$1");
+        const match = regex.exec(url);
+        let id = match?.groups?.id ?? "";
+        let id2 = match?.groups?.id2 ?? "";
+
+        // For ancestry the id comes from two parts of the URL. e.g. the dbId and recordId
+        if (id2) {
+          id += "_" + id2;
+        }
+
         //logDebug(`getIdDataFromUrl: profile is ${profile.pageType} id is: ${id}`);
 
         let idType = profile.pageIdType;
