@@ -147,50 +147,6 @@ function getImageRefTitle(titleCollection, imageBrowsePath) {
   return "Unclassified";
 }
 
-function getSharingPageRefTitle(titleCollection) {
-  const titleCollectionMatches = [
-    { title: "Death", matches: ["Death Records"] },
-    { title: "Probate", matches: ["Probate Records"] },
-    { title: "Census", matches: ["Census"] },
-    { title: "School Records", matches: ["School"] },
-    { title: "Workhouse Records", matches: ["Workhouse"] },
-    { title: "Birth or Baptism", matches: ["Births and Baptisms"] },
-    { title: "Birth", matches: ["Births"] },
-    { title: "Baptism", matches: ["Baptisms"] },
-    { title: "Birth", matches: ["Birth"] },
-    { title: "Baptism", matches: ["Baptism"] },
-  ];
-
-  function lookup(title, table) {
-    for (let obj of table) {
-      if (obj.matches) {
-        for (let match of obj.matches) {
-          if (title && title.includes(match)) {
-            return obj.title;
-          }
-        }
-      }
-    }
-  }
-
-  if (titleCollection) {
-    let refTitle = lookup(titleCollection, titleCollectionMatches);
-    if (refTitle) {
-      if (titleCollection.search(/\d\d\d\d /) == 0) {
-        refTitle = titleCollection.substring(0, 4) + " " + refTitle;
-      }
-      return refTitle;
-    }
-  }
-
-  // no matches
-  if (titleCollection) {
-    return titleCollection;
-  }
-
-  return "Unclassified";
-}
-
 function modifyValueForUrl(builder, value) {
   let target = builder.getOptions().citation_general_target;
 
@@ -604,12 +560,6 @@ function buildAncestrySharingTemplateFromSharingDataObj(options, dataObj) {
   }
 }
 
-function buildPlainAncestrySharingLinkFromSharingDataObj(dataObj) {
-  if (dataObj.v2 && dataObj.v2.share_url) {
-    return dataObj.v2.share_url;
-  }
-}
-
 function cleanOriginalData(text) {
   text = text.replace(/^Crown copyright images reproduced [^.]*\./, "");
   text = text.trim();
@@ -693,9 +643,7 @@ function buildSourceReference(ed, builder) {
   cleanSourceReference(builder);
 }
 
-function buildCoreCitation(ed, gd, options, sharingDataObj, builder) {
-  //console.log("buildCoreCitation, sharingDataObj is");
-  //console.log(sharingDataObj);
+function buildCoreCitation(ed, gd, options, builder) {
   //console.log("buildCoreCitation, ed is");
   //console.log(ed);
 
@@ -703,16 +651,8 @@ function buildCoreCitation(ed, gd, options, sharingDataObj, builder) {
   buildSourceReference(ed, builder);
   addReferenceDataToSourceReference(ed, gd, builder, options);
 
-  if (sharingDataObj && options.citation_ancestry_includeSharingTemplate) {
-    let template = buildAncestrySharingTemplateFromSharingDataObj(options, sharingDataObj);
-    builder.sharingLinkOrTemplate = template;
-    builder.databaseHasImages = true;
-
-    builder.plainSharingLink = buildPlainAncestrySharingLinkFromSharingDataObj(sharingDataObj);
-  } else {
-    if (ed.imageRecordId) {
-      builder.sharingLinkOrTemplate = "Ancestry " + buildAncestryImageTemplate(ed, options);
-    }
+  if (ed.imageRecordId) {
+    builder.imageLink = "Ancestry " + buildAncestryImageTemplate(ed, options);
   }
 
   builder.recordLinkOrTemplate = buildAncestryRecordTemplate(ed, options);
@@ -723,7 +663,7 @@ function buildCoreCitation(ed, gd, options, sharingDataObj, builder) {
   }
 }
 
-function buildImageCitation(ed, options, sharingDataObj, builder) {
+function buildImageCitation(ed, options, builder) {
   builder.sourceTitle = ed.titleCollection;
   builder.databaseHasImages = true;
 
@@ -741,11 +681,6 @@ function buildImageCitation(ed, options, sharingDataObj, builder) {
     builder.sourceReference = sourceReference;
   }
 
-  if (sharingDataObj && options.citation_ancestry_includeSharingTemplate) {
-    let template = buildAncestrySharingTemplateFromSharingDataObj(options, sharingDataObj);
-    builder.sharingLinkOrTemplate = template;
-  }
-
   // builder.recordLinkOrTemplate = "Ancestry " + buildAncestryImageTemplate(ed, options) + " " + ed.dbId + " " + ed.recordId;
   builder.recordLinkOrTemplate = "Ancestry " + buildAncestryImageTemplate(ed, options);
 
@@ -754,45 +689,10 @@ function buildImageCitation(ed, options, sharingDataObj, builder) {
   builder.meaningfulTitle = getImageRefTitle(ed.titleCollection, ed.imageBrowsePath);
 }
 
-function buildSharingPageCitation(ed, options, builder) {
-  builder.sourceTitle = ed.titleCollection;
-  builder.databaseHasImages = true;
-
-  // no source reference
-
-  if (ed.ancestryTemplate) {
-    builder.sharingLinkOrTemplate = ed.ancestryTemplate;
-  }
-
-  if (ed.dbId && ed.recordId) {
-    // determine if the ed.recordId is actually an image ID
-    let isImageId = false;
-    if (ed.sharingType == "v1") {
-      isImageId = true;
-    } else {
-      let dashIndex = ed.recordId.indexOf("-");
-      if (dashIndex != -1) {
-        isImageId = true;
-      }
-    }
-
-    if (isImageId) {
-      builder.recordLinkOrTemplate = "Ancestry " + buildAncestryImageTemplate(ed, options);
-    } else {
-      builder.recordLinkOrTemplate = buildAncestryRecordTemplate(ed, options);
-    }
-  }
-
-  builder.dataString = ed.personNarrative;
-
-  builder.meaningfulTitle = getSharingPageRefTitle(ed.titleCollection, ed.personNarrative);
-}
-
 function buildCitation(input) {
   const ed = input.extractedData;
   const gd = input.generalizedData;
   const runDate = input.runDate;
-  const sharingDataObj = input.sharingDataObj;
   const options = input.options;
   const type = input.type; // "inline", "narrative" or "source"
 
@@ -801,7 +701,7 @@ function buildCitation(input) {
   builder.includeSubscriptionRequired = options.citation_ancestry_subscriptionRequired;
 
   if (ed.pageType == "record") {
-    buildCoreCitation(ed, gd, options, sharingDataObj, builder);
+    buildCoreCitation(ed, gd, options, builder);
 
     var refTitle = getRefTitle(ed, gd);
     builder.meaningfulTitle = refTitle;
@@ -810,9 +710,7 @@ function buildCitation(input) {
       builder.addNarrative(gd, input.dataCache, options);
     }
   } else if (ed.pageType == "image") {
-    buildImageCitation(ed, options, sharingDataObj, builder);
-  } else if (ed.pageType == "sharingImageOrRecord") {
-    buildSharingPageCitation(ed, options, builder);
+    buildImageCitation(ed, options, builder);
   }
 
   // now the builder is setup use it to build the citation object

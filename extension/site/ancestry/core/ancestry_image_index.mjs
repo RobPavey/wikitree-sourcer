@@ -25,7 +25,7 @@ SOFTWARE.
 import { buildCustomTable } from "/base/core/table_builder.mjs";
 import { CD } from "/base/core/country_data.mjs";
 
-function buildTableObject(data, dataObj, fieldNames, objectArray, options) {
+function buildTableObject(data, fieldNames, objectArray, options) {
   console.log("buildTableObject");
 
   console.log("objectArray is");
@@ -39,22 +39,12 @@ function buildTableObject(data, dataObj, fieldNames, objectArray, options) {
     options: options,
   };
 
+  let dbId = data.extractedData.dbId;
+  let recordId = data.extractedData.recordId;
+
   // attempt to add the sharing link for the image as a caption
-  if (dataObj) {
-    // V1 versions
-    // https://www.ancestry.com/sharing/24274440?h=95cf5c
-    let num1 = dataObj.id;
-    let num2 = dataObj.hmac_id;
-
-    // V2 versions
-    if (dataObj.v2 && dataObj.v2.share_id && dataObj.v2.share_token) {
-      num1 = dataObj.v2.share_id;
-      num2 = dataObj.v2.share_token;
-    }
-
-    if (num1 && num2) {
-      input.captionString = "{{Ancestry Sharing|" + num1 + "|" + num2 + "}}";
-    }
+  if (dbId && recordId) {
+    input.captionString = "Ancestry {{Ancestry Image|" + dbId + "|" + recordId + "}}";
   }
 
   const tableObject = buildCustomTable(input);
@@ -62,7 +52,7 @@ function buildTableObject(data, dataObj, fieldNames, objectArray, options) {
   return tableObject;
 }
 
-function buildCensusPageTable(data, dataObj, options) {
+function buildCensusPageTable(data, options) {
   //console.log("ancestryBuildCensusPageTable");
 
   let ed = data.extractedData;
@@ -648,10 +638,10 @@ function buildCensusPageTable(data, dataObj, options) {
     }
   }
 
-  return buildTableObject(data, dataObj, usedFieldsNames, objectArray, options);
+  return buildTableObject(data, usedFieldsNames, objectArray, options);
 }
 
-function buildImageIndexTable(data, dataObj, options) {
+function buildImageIndexTable(data, options) {
   let ed = data.extractedData;
 
   if (!(ed.indexHeadings && ed.indexRows)) {
@@ -659,7 +649,7 @@ function buildImageIndexTable(data, dataObj, options) {
   }
 
   if (ed.titleCollection.includes("Census")) {
-    let tableObject = buildCensusPageTable(data, dataObj, options);
+    let tableObject = buildCensusPageTable(data, options);
     if (tableObject) {
       return tableObject;
     }
@@ -693,7 +683,7 @@ function buildImageIndexTable(data, dataObj, options) {
     }
   }
 
-  return buildTableObject(data, dataObj, usedFieldsNames, objectArray, options);
+  return buildTableObject(data, usedFieldsNames, objectArray, options);
 }
 
 export { buildImageIndexTable };

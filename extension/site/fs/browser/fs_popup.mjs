@@ -150,7 +150,7 @@ async function fsBuildHouseholdTable(data) {
 
   // There is an option to put an inline citation at the end of the table caption
   // If this is set then generate the citation string.
-  let citationObject = buildCitationObjectForTable(data.extractedData, data.generalizedData, undefined, buildCitation);
+  let citationObject = buildCitationObjectForTable(data.extractedData, data.generalizedData, buildCitation);
 
   doAsyncActionWithCatch("Building Table", data, async function () {
     const input = {
@@ -349,7 +349,7 @@ async function fsBuildAllCitationsAction(data, citationType) {
 
         let iconType = "check";
         let errorMessage = "";
-        if (response.failureCount || response.linkedRecordFailureCount || response.sharingLinksFailureCount) {
+        if (response.failureCount || response.linkedRecordFailureCount) {
           iconType = "warning";
           errorMessage = getIncompleteCitationsString(response);
         }
@@ -485,10 +485,6 @@ async function setCreateSourceFieldsFromPersonData(data, personData, tabId, cita
       fieldData.webPageUrl = citationObject.url;
       fieldData.citation = citationObject.sourceReference;
       fieldData.notes = citationObject.standardDataString;
-
-      if (citationObject.plainSharingLink) {
-        fieldData.notes += "\n\nSharing link:\n" + citationObject.plainSharingLink;
-      }
     }
 
     if (gd.name) {

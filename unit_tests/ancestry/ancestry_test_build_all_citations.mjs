@@ -180,7 +180,6 @@ async function testGetSourcerCitation(runDate, savedData, gd, source, type, opti
   let uri = source.recordUrl;
 
   source.htmlText = savedData.recordHtml[uri];
-  source.sharingDataObj = savedData.recordSharingObj[uri];
 
   source.extractedData = extractDataFromHtml(source.htmlText, uri);
   if (!source.extractedData) {

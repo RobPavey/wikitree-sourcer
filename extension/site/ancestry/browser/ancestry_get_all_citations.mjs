@@ -34,7 +34,6 @@ import { doesCitationWantHouseholdTable } from "/base/browser/popup/popup_citati
 
 import { addCitationToCollectedCitations } from "/base/browser/common/collected_citations.mjs";
 
-import { fetchAncestrySharingDataObj } from "./ancestry_fetch.mjs";
 import { getExtractedDataFromRecordUrl } from "./ancestry_url_to_ed.mjs";
 import { getQueueOptions } from "./ancestry_fetch_queue.mjs";
 
@@ -48,31 +47,6 @@ import {
 import { generalizeData, regeneralizeDataWithLinkedRecords } from "../core/ancestry_generalize_data.mjs";
 
 import { getDataForLinkedHouseholdRecords, processWithFetchedLinkData } from "./ancestry_popup_linked_records.mjs";
-
-async function getSharingDataObj(source) {
-  let response = { success: false };
-  try {
-    if (source.extractedData) {
-      response = await fetchAncestrySharingDataObj(source.extractedData);
-
-      if (response.success) {
-        source.sharingDataObj = response.dataObj;
-      } else {
-        // It can fail even if there is an image URL, for example findagrave images:
-        // https://www.ancestry.com/discoveryui-content/view/2221897:60527
-        // This is not considered an error there just will be no sharing link
-      }
-    } else {
-      console.log("getSharingDataObj, no extractedData. source is:");
-      console.log(source);
-    }
-  } catch (e) {
-    console.log("getAncestrySharingDataObj caught exception on fetchAncestrySharingDataObj:");
-    console.log(e);
-  }
-
-  return response;
-}
 
 async function updateWithLinkData(data) {
   return new Promise((resolve, reject) => {
@@ -252,7 +226,6 @@ async function getSourcerCitations(runDate, result, type, options) {
 
   result.failureCount = requestsResult.failureCount;
   result.linkedRecordFailureCount = 0;
-  result.sharingLinksFailureCount = 0;
 
   // Now that we have the generalizedData for each source go through and add a link to the personData
   if (result.personGeneralizedData) {
@@ -262,35 +235,6 @@ async function getSourcerCitations(runDate, result, type, options) {
       }
     }
   }
-
-  let sharingRequests = [];
-  for (let source of result.sources) {
-    if (source.extractedData) {
-      let request = {
-        name: source.title,
-        input: source,
-      };
-      sharingRequests.push(request);
-    }
-  }
-  async function getSharingObjRequestFunction(input, updateStatusFunction) {
-    updateStatusFunction("getting sharing link...");
-    let response = await getSharingDataObj(input);
-    return response;
-  }
-  const sharingMessage = "WikiTree Sourcer fetching sharing link for each source";
-  const sharingQueueOptions = getQueueOptions(options, "sharing");
-  let sharingRequestsResult = await doRequestsInParallel(
-    sharingRequests,
-    getSharingObjRequestFunction,
-    sharingQueueOptions,
-    sharingMessage
-  );
-  if (sharingRequestsResult.failureCount > 0) {
-    // some of the source records could not be retrieved.
-    await parallelRequestsDisplayErrorsMessage("getting sharing links");
-  }
-  result.sharingLinksFailureCount += sharingRequestsResult.failureCount;
 
   // we now have the directly referenced source records extracted and generalized.
   // For some records we need to get linked records.

@@ -214,7 +214,7 @@ function buildHouseholdTableString(extractedData, generalizedData, citationType,
   return householdTableString;
 }
 
-function buildCitationObjectForTable(extractedData, generalizedData, sharingDataObj, buildCitation) {
+function buildCitationObjectForTable(extractedData, generalizedData, buildCitation) {
   // There is an option to put an inline citation at the end of the table caption
   // If this is set then generate the citation string.
   let citationObject = undefined;
@@ -226,7 +226,6 @@ function buildCitationObjectForTable(extractedData, generalizedData, sharingData
         extractedData: extractedData,
         generalizedData: generalizedData,
         runDate: new Date(),
-        sharingDataObj: sharingDataObj,
         type: "inline",
         options: options,
       };

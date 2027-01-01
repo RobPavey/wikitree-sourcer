@@ -178,7 +178,7 @@ function ancestryDependencyListener() {
     );
   }
 
-  if (isCachedDataCacheReady && ancestryPrefetch.isPrefetchedSharingDataObjReady) {
+  if (isCachedDataCacheReady) {
     ancestryPrefetch.areBuildCitationDependenciesReady = true;
   }
 
@@ -272,7 +272,6 @@ async function ancestryBuildCitationWithLinkData(data) {
       extractedData: data.extractedData,
       generalizedData: data.generalizedData,
       runDate: new Date(),
-      sharingDataObj: ancestryPrefetch.prefetchedSharingDataObj,
       type: data.type,
       options: options,
       householdTableString: householdTableString,
@@ -308,58 +307,6 @@ async function ancestryBuildCitation(data) {
   }
 }
 
-async function ancestryBuildSharingTemplate(extractedData) {
-  clearClipboard();
-
-  if (!ancestryPrefetch.areBuildSharingDependenciesReady) {
-    // dependencies not ready, wait a few milliseconds and try again
-    console.log("ancestryBuildSharingTemplate, waiting another 10ms");
-    if (ancestryPrefetch.timeoutCount < prefetchTimeoutMax) {
-      setTimeout(function () {
-        ancestryBuildSharingTemplate(extractedData);
-      }, prefetchTimeoutDelay);
-      ancestryPrefetch.timeoutCount++;
-      displayPrefetchWaitingMessage("Building sharing template", true);
-    } else {
-      displayPrefetchErrorForSharingData();
-    }
-    return;
-  }
-
-  doAsyncActionWithCatch("Building Sharing Template", extractedData, async function () {
-    if (extractedData.pageType == "sharingUrl") {
-      // we already have the sharing template in the extractedData so we just need to store it.
-      var template = extractedData.ancestryTemplate;
-      writeToClipboard(template, "Sharing template");
-    } else {
-      // this is a record or image page
-      let dataObj = ancestryPrefetch.prefetchedSharingDataObj;
-      if (dataObj) {
-        // V1 versions
-        // https://www.ancestry.com/sharing/24274440?h=95cf5c
-        let num1 = dataObj.id;
-        let num2 = dataObj.hmac_id;
-
-        // V2 versions
-        if (dataObj.v2 && dataObj.v2.share_id && dataObj.v2.share_token) {
-          num1 = dataObj.v2.share_id;
-          num2 = dataObj.v2.share_token;
-        }
-
-        if (num1 && num2) {
-          let template = "{{Ancestry Sharing|" + num1 + "|" + num2 + "}}";
-
-          writeToClipboard(template, "Sharing template");
-        } else {
-          displayMessageWithIcon("warning", "Error building sharing template.");
-        }
-      } else {
-        displayMessageWithIcon("warning", "Error building sharing template.");
-      }
-    }
-  });
-}
-
 async function ancestryBuildSharingUrl(extractedData) {
   clearClipboard();
 
@@ -392,7 +339,8 @@ async function ancestryBuildSharingUrl(extractedData) {
           url = dataObj.v2.share_url;
         }
         if (url) {
-          writeToClipboard(url, "Sharing URL");
+          const message2 = "This link will expire after 30 days so do not put it on a WikiTree profile.";
+          writeToClipboard(url, "Sharing URL", false, message2);
         } else {
           displayMessageWithIcon("warning", "Error building sharing URL.");
         }
@@ -421,12 +369,7 @@ async function ancestryBuildHouseholdTableWithLinkedRecords(data) {
 
   // There is an option to put an inline citation at the end of the table caption
   // If this is set then generate the citation string.
-  let citationObject = buildCitationObjectForTable(
-    data.extractedData,
-    data.generalizedData,
-    ancestryPrefetch.prefetchedSharingDataObj,
-    buildCitation
-  );
+  let citationObject = buildCitationObjectForTable(data.extractedData, data.generalizedData, buildCitation);
 
   doAsyncActionWithCatch("Building Household Table", data, async function () {
     const input = {
@@ -466,24 +409,7 @@ async function ancestryBuildImageIndexTable(data) {
 
   clearClipboard();
 
-  if (!ancestryPrefetch.areBuildSharingDependenciesReady) {
-    // dependencies not ready, wait a few milliseconds and try again
-    console.log("ancestryBuildSharingTemplate, waiting another 10ms");
-    if (ancestryPrefetch.timeoutCount < prefetchTimeoutMax) {
-      setTimeout(function () {
-        ancestryBuildImageIndexTable(data);
-      }, prefetchTimeoutDelay);
-      ancestryPrefetch.timeoutCount++;
-      displayPrefetchWaitingMessage("Building Image Index Table", true);
-    } else {
-      displayPrefetchErrorForSharingData();
-    }
-    return;
-  }
-
-  let dataObj = ancestryPrefetch.prefetchedSharingDataObj;
-
-  let tableObject = buildImageIndexTable(data, dataObj, options);
+  let tableObject = buildImageIndexTable(data, options);
 
   if (tableObject) {
     writeToClipboard(tableObject.tableString, "Image Index Table");
@@ -700,9 +626,6 @@ async function ancestrySaveUnitTestDataForAllCitations(input, response) {
     if (source.recordUrl && source.htmlText) {
       recordHtml[source.recordUrl] = source.htmlText;
     }
-    if (source.recordUrl && source.sharingDataObj) {
-      recordSharingObj[source.recordUrl] = source.sharingDataObj;
-    }
 
     if (source.linkedRecords) {
       for (let linkedRecord of source.linkedRecords) {
@@ -764,13 +687,6 @@ function getIncompleteCitationsString(response) {
       message += "\n\nThere was " + response.linkedRecordFailureCount + " failure getting linked records";
     } else {
       message += "\n\nThere were " + response.linkedRecordFailureCount + " failures getting linked records";
-    }
-  }
-  if (response.sharingLinksFailureCount) {
-    if (response.sharingLinksFailureCount == 1) {
-      message += "\n\nThere was " + response.sharingLinksFailureCount + " failure getting sharing links";
-    } else {
-      message += "\n\nThere were " + response.sharingLinksFailureCount + " failures getting sharing links";
     }
   }
 
@@ -847,7 +763,7 @@ async function ancestryBuildAllCitationsAction(data, citationType) {
 
         let iconType = "check";
         let errorMessage = "";
-        if (response.failureCount || response.linkedRecordFailureCount || response.sharingLinksFailureCount) {
+        if (response.failureCount || response.linkedRecordFailureCount) {
           iconType = "warning";
           errorMessage = getIncompleteCitationsString(response);
         }
@@ -879,7 +795,7 @@ async function ancestryBuildAllCitationsAction(data, citationType) {
 
           let iconType = "check";
           let errorMessage = "";
-          if (response.failureCount || response.linkedRecordFailureCount || response.sharingLinksFailureCount) {
+          if (response.failureCount || response.linkedRecordFailureCount) {
             iconType = "warning";
             errorMessage = getIncompleteCitationsString(response);
           }
@@ -955,7 +871,7 @@ async function ancestryGetAllCitationsForSavePersonData(data) {
       data.allCitationsString = response.citationsString;
       data.allCitationsType = response.citationsStringType;
       data.allCitationsNoteMessage = getExcludedSourcesString(response, data);
-      if (response.failureCount || response.linkedRecordFailureCount || response.sharingLinksFailureCount) {
+      if (response.failureCount || response.linkedRecordFailureCount) {
         data.allCitationsErrorMessage = getIncompleteCitationsString(response);
       }
       return { success: true };
@@ -1233,127 +1149,9 @@ async function setFieldsFromPersonDataOrCitation(data, personData, tabId, citati
   }
 }
 
-async function setCommentFromPersonDataOrCitation(data, personData, tabId, citationObject, backFunction) {
-  displayBusyMessage("Setting fields ...");
-
-  let fieldData = {};
-  let ed = undefined;
-  let gd = undefined;
-
-  if (personData) {
-    ed = personData.extractedData;
-    gd = personData.generalizedData;
-  } else if (citationObject) {
-    gd = citationObject.generalizedData;
-  }
-
-  if (gd) {
-    if (personData) {
-      if (ed && gd.sourceOfData == "wikitree") {
-        if (ed.wikiId) {
-          fieldData.sourceTitle = ed.wikiId + " on WikiTree";
-          fieldData.webPageUrl = "https://www.wikitree.com/wiki/" + ed.wikiId;
-        }
-
-        if (ed.citation) {
-          fieldData.citation = ed.citation;
-        }
-      }
-    } else if (citationObject) {
-      if (gd.eventDate) {
-        fieldData.eventDate = gd.eventDate.getDateString();
-      }
-      fieldData.sourceTitle = citationObject.sourceTitle;
-      fieldData.webPageUrl = citationObject.url;
-      fieldData.citation = citationObject.sourceReference;
-      fieldData.notes = citationObject.standardDataString;
-
-      if (citationObject.plainSharingLink) {
-        fieldData.notes += "\n\nSharing link:\n" + citationObject.plainSharingLink;
-      }
-    }
-
-    if (gd.name) {
-      fieldData.hasNameEvent = true;
-    }
-    if (gd.personGender) {
-      fieldData.hasSexEvent = true;
-    }
-    if (gd.birthDate) {
-      fieldData.hasBirthEvent = true;
-    } else if (gd.recordType == RT.Birth || gd.recordType == RT.BirthRegistration) {
-      fieldData.hasBirthEvent = true;
-    }
-
-    if (gd.recordType == RT.Baptism) {
-      fieldData.hasBaptismEvent = true;
-    }
-
-    if (gd.deathDate) {
-      fieldData.hasDeathEvent = true;
-    } else if (gd.recordType == RT.Death || gd.recordType == RT.DeathRegistration) {
-      fieldData.hasDeathEvent = true;
-    }
-
-    if (gd.recordType == RT.Burial) {
-      fieldData.hasBurialEvent = true;
-    }
-  }
-
-  // send a message to content script
-  try {
-    //console.log("setCreateSourceFieldsFromPersonData");
-    //console.log(tabId);
-    //console.log(fieldData);
-
-    chrome.tabs.sendMessage(tabId, { type: "setFields", fieldData: fieldData }, function (response) {
-      displayBusyMessage("Setting fields ...");
-
-      //console.log("setCreateSourceFieldsFromPersonData, chrome.runtime.lastError is:");
-      //console.log(chrome.runtime.lastError);
-      //console.log("setCreateSourceFieldsFromPersonData, response is:");
-      //console.log(response);
-
-      // NOTE: must check lastError first in the if below so it doesn't report an unchecked error
-      if (chrome.runtime.lastError || !response) {
-        // possibly there is no content script loaded, this could be an error that should be reported
-        // By testing edge cases I have found the if you reload the page and immediately click the
-        // extension button sometimes this will happen. Presumably because the content script
-        // just got unloaded prior to the reload but we got here because the popup had not been reset.
-        // In this case we are seeing the response being undefined.
-        // What to do in this case? Don't want to leave the "Initializing menu..." up.
-        let message = "setCreateSourceFieldsFromPersonData failed";
-        if (chrome.runtime.lastError && chrome.runtime.lastError.message) {
-          message += ": " + chrome.runtime.lastError.message;
-        }
-        displayMessageWithIcon("warning", message);
-      } else if (response.success) {
-        // Used to display a message on success but that meant an extra click to close popup
-        //displayMessageWithIconThenClosePopup("check", "Fields updated");
-        closePopup();
-      } else {
-        let message = response.errorMessage;
-        console.log(message);
-      }
-    });
-  } catch (error) {
-    console.log(error);
-  }
-}
-
 //////////////////////////////////////////////////////////////////////////////////////////
 // Menu items
 //////////////////////////////////////////////////////////////////////////////////////////
-
-function addAncestryBuildSharingTemplateMenuItem(menu, data) {
-  if (data.extractedData.pageType == "record") {
-    return;
-  }
-  addMenuItem(menu, "Build Sharing Template", function (element) {
-    displayBusyMessage("Building sharing template...");
-    ancestryBuildSharingTemplate(data.extractedData);
-  });
-}
 
 function addAncestryBuildSharingUrlMenuItem(menu, data) {
   if (data.extractedData.pageType == "record") {
@@ -1456,29 +1254,6 @@ function addAncestryImageBuildCitationMenuItems(menu, data) {
       ancestryBuildCitation(data);
     },
     "It is recommended to Build Source Citation on the Record Page instead if one exists."
-  );
-}
-
-function addAncestrySharingPageBuildCitationMenuItems(menu, data) {
-  addMenuItemWithSubtitle(
-    menu,
-    "Build Inline Citation",
-    function (element) {
-      displayBusyMessage("Building citation...");
-      data.type = "inline";
-      ancestryBuildCitationWithLinkData(data); // avoid prefetch
-    },
-    "It is recommended to Build Inline Citation on the Record Page instead if one exists and you have access."
-  );
-  addMenuItemWithSubtitle(
-    menu,
-    "Build Source Citation",
-    function (element) {
-      displayBusyMessage("Building citation...");
-      data.type = "source";
-      ancestryBuildCitationWithLinkData(data); // avoid prefetch
-    },
-    "It is recommended to Build Source Citation on the Record Page instead if one exists and you have access."
   );
 }
 
@@ -1698,7 +1473,6 @@ async function setupAncestryPopupMenuWithLinkData(data, tabId) {
     }
 
     addAncestryImageBuildCitationMenuItems(menu, data);
-    addAncestryBuildSharingTemplateMenuItem(menu, data);
     addAncestryBuildSharingUrlMenuItem(menu, data);
     addAncestryGoToRecordMenuItem(menu, data);
 
@@ -1706,7 +1480,6 @@ async function setupAncestryPopupMenuWithLinkData(data, tabId) {
       addAncestryBuildImageIndexTable(menu, data);
     }
   } else if (extractedData.pageType == "sharingImageOrRecord") {
-    addAncestrySharingPageBuildCitationMenuItems(menu, data);
     addAncestryGoToFullImageMenuItem(menu, data);
   } else if (extractedData.pageType == "treeMedia") {
     addBuildAncestryTreeMediaTemplateMenuItem(menu, data);
@@ -1791,7 +1564,9 @@ async function setupAncestryPopupMenu(extractedData, tabId) {
   // do async prefetches
   loadDataCache(ancestryDependencyListener);
 
-  if (extractedData.pageType == "record" || extractedData.pageType == "image") {
+  // We now only do this for image pages since they are the only ones that have a menu item to build
+  // the sharing template or URL
+  if (extractedData.pageType == "image") {
     // will get an error if we try to do this for pageType == "sharingImageOrRecord" for example
     getAncestrySharingDataObj(data, ancestryDependencyListener);
   }

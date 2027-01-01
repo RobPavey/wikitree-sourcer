@@ -45,7 +45,6 @@ class CitationBuilder {
     this.meaningfulTitle = "";
     this.sourceTitle = "";
     this.sourceReference = "";
-    this.sharingLinkOrTemplate = "";
     this.recordLinkOrTemplate = "";
     this.externalSiteLink = "";
     this.dataString = "";
@@ -575,17 +574,7 @@ class CitationBuilder {
       citation = this.addBreakNewlineOrAlternatives(citation);
     }
 
-    if (this.sharingLinkOrTemplate) {
-      citation += this.sharingLinkOrTemplate;
-      if (this.recordLinkOrTemplate) {
-        if (subReqString) {
-          citation += " (free access)";
-          citation = this.addBreakNewlineOrAlternatives(citation);
-        } else {
-          citation += " - "; // separate the two links with a hyphen for space
-        }
-      }
-    } else if (this.imageLink) {
+    if (this.imageLink) {
       citation += this.imageLink;
       if (this.recordLinkOrTemplate && !this.putRecordLinkInTitle) {
         citation += " - "; // separate the two links with a hyphen for space
@@ -742,7 +731,6 @@ class CitationBuilder {
       referenceWithinRepository: this.referenceWithinRepository,
       standardDataString: standardDataString,
       url: url,
-      plainSharingLink: this.plainSharingLink,
     };
 
     return citationObject;

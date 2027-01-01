@@ -114,7 +114,7 @@ async function fmpBuildHouseholdTable(data) {
 
   // There is an option to put an inline citation at the end of the table caption
   // If this is set then generate the citation string.
-  let citationObject = buildCitationObjectForTable(data.extractedData, data.generalizedData, undefined, buildCitation);
+  let citationObject = buildCitationObjectForTable(data.extractedData, data.generalizedData, buildCitation);
 
   doAsyncActionWithCatch("Building table", data, async function () {
     const input = {

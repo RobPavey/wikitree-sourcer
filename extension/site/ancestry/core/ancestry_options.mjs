@@ -156,12 +156,6 @@ const citationOptionsGroup = {
       ],
       defaultValue: "none",
     },
-    {
-      optionName: "includeSharingTemplate",
-      type: "checkbox",
-      label: "Include a sharing template to the original image if available",
-      defaultValue: true,
-    },
   ],
 };
 

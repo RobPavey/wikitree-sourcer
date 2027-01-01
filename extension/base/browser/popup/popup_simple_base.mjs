@@ -126,7 +126,6 @@ async function simplePopupBuildHouseholdTable(data) {
   let citationObject = buildCitationObjectForTable(
     data.extractedData,
     data.generalizedData,
-    undefined,
     simplePopupFunctions.buildCitationFunction
   );
 

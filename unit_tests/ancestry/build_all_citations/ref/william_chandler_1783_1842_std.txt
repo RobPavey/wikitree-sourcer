@@ -24,7 +24,7 @@ William married Sarah Hoath. The banns were read on 15 July 1804 in East Grinste
 '''Marriage Banns''':
 "West Sussex, England, Church of England Marriages and Banns, 1754-1936"<br/>
 West Sussex Record Office; Brighton, England; Sussex Parish Registers; Reference: Par 348/1/1/5<br/>
-{{Ancestry Sharing|10447575|7b22746f6b656e223a226267574b42756f672b5432304242375237683557476656775a794953732b6254704950502b5931595335733d222c22746f6b656e5f76657273696f6e223a225632227d}} - {{Ancestry Record|62131|1437707}} (accessed 20 July 2023)<br/>
+Ancestry {{Ancestry Image|62131|62121_328054000057_2896-00061}} - {{Ancestry Record|62131|1437707}} (accessed 20 July 2023)<br/>
 William Chantter marriage to Sarah Hoath. Banns read on 15 Jul 1804 in East Grinstead, Sussex, England.
 </ref>
 
@@ -32,7 +32,7 @@ William married Sarah Heath. The banns were read on 22 July 1804 in Lewes St Tho
 '''Marriage Banns''':
 "East Sussex, England, Church of England Marriages and Banns, 1754-1936"<br/>
 East Sussex Record Office; Brighton, England; Sussex Parish Registers; Reference: PAR 415/1/1/7<br/>
-{{Ancestry Sharing|10447574|7b22746f6b656e223a2241532b6e345772585a4f334b312f6f35464b7a52694c3152656e346a393266446f47446e664454696f38513d222c22746f6b656e5f76657273696f6e223a225632227d}} - {{Ancestry Record|62126|3838606}} (accessed 20 July 2023)<br/>
+Ancestry {{Ancestry Image|62126|62049_62021000438_0876-00048}} - {{Ancestry Record|62126|3838606}} (accessed 20 July 2023)<br/>
 William Chandler marriage to Sarah Heath. Banns read on 22 Jul 1804 in Lewes St Thomas at Cliffe, Sussex, England.
 </ref>
 
@@ -40,7 +40,7 @@ In the 1841 census Wm (age 55) was in St Thomas in The Cliffe, Sussex, England.<
 '''1841 Census''':
 "1841 England Census"<br/>
 Class: HO107; Piece: 1120; Book: 8; Civil Parish: St Thomas in The Cliffe; County: Sussex; Enumeration District: 9; Folio: 11; Page: 14; Line: 19; GSU roll: 464164<br/>
-{{Ancestry Sharing|10447577|7b22746f6b656e223a22722f702f6b4552502b63317879464f506c412b576d4c596e5836785636585a416e48656336524b345453733d222c22746f6b656e5f76657273696f6e223a225632227d}} - {{Ancestry Record|8978|10712492}} (accessed 20 July 2023)<br/>
+Ancestry {{Ancestry Image|8978|SSXHO107_1120_1120-0202}} - {{Ancestry Record|8978|10712492}} (accessed 20 July 2023)<br/>
 Wm Chandler (55) in St Thomas in The Cliffe in Lewes registration district in Sussex, England. Born in Sussex, England.
 </ref>
 {| border="1" cellpadding="4" width="100%"
@@ -76,7 +76,7 @@ William Chandler burial (died in about 1842) on 13 Nov 1842 in St. Thomas', Lewe
 '''Burial''':
 "East Sussex, England, Church of England Deaths and Burials, 1813-1995"<br/>
 East Sussex and Brighton and Hove Record Office; Brighton, England, UK; Sussex Parish Registers; Reference Number: Par 415/1/5/1<br/>
-{{Ancestry Sharing|10447578|7b22746f6b656e223a224131533448436e6a7375546842494342444a7a6a345334572f6c63574d686c77495a6c582f6251656c6e593d222c22746f6b656e5f76657273696f6e223a225632227d}} - {{Ancestry Record|62128|1303974}} (accessed 20 July 2023)<br/>
+Ancestry {{Ancestry Image|62128|par_415-1-5-1_048}} - {{Ancestry Record|62128|1303974}} (accessed 20 July 2023)<br/>
 William Chandler burial (died in about 1842) on 13 Nov 1842 in Lewes, St Thomas A Becket At Cliffe, Sussex, England. Born in about 1783.
 </ref>
 
@@ -84,7 +84,7 @@ William's death was registered in the Oct-Nov-Dec quarter of 1842 in the Lewes d
 '''Death Registration''':
 "England & Wales, Civil Registration Death Index, 1837-1915"<br/>
 Original data: England and Wales Civil Registration Indexes. London, England: General Register Office; Volume: 7; Page: 281<br/>
-{{Ancestry Sharing|10447579|7b22746f6b656e223a223467514f437a506e6e34565a4e696a415677472b586c464f67757276762b387457782b4c70554a517352413d222c22746f6b656e5f76657273696f6e223a225632227d}} - {{Ancestry Record|8914|5970593}} (accessed 20 July 2023)<br/>
+Ancestry {{Ancestry Image|8914|ONS_D18424AZ-0118}} - {{Ancestry Record|8914|5970593}} (accessed 20 July 2023)<br/>
 William Chandler death registered Oct-Nov-Dec 1842 in Lewes.
 </ref>
 
@@ -92,6 +92,6 @@ William's child George Chandler was in a record.<ref>
 '''Baptism''':
 "West Sussex, England, Church of England Baptisms, Marriages and Burials, 1538-1812"<br/>
 West Sussex Record Office; Brighton, England, UK; Sussex Parish Registers; Reference: Par 160/1/1/6<br/>
-{{Ancestry Sharing|10447576|7b22746f6b656e223a22765653373050553134774d586c4634586d4e4d356a345a3055744a2f4f396d3672412f4d79696b2b5a57383d222c22746f6b656e5f76657273696f6e223a225632227d}} - {{Ancestry Record|62121|1064006}} (accessed 20 July 2023)<br/>
+Ancestry {{Ancestry Image|62121|62121_328054000057_2416-00032}} - {{Ancestry Record|62121|1064006}} (accessed 20 July 2023)<br/>
 Name: George Chandler; Gender: Male; Event Type: Baptism; Baptism Date: 26 Sep 1808; Baptism Place: Rudgwick, Sussex, England; Father: William Chandler; Mother: Sarah Chandler.
 </ref>
