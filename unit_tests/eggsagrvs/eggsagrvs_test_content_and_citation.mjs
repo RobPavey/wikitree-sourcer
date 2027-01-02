@@ -204,6 +204,12 @@ const regressionData = [
     caseName: "purdon_kenneth_sylvia_dorothy",
     url: "https://graveseastcape.eggsa.org/BATHURST-Urban/Bathurst-Weslyan/PURDON/IMG_1241.JPG",
   },
+  // SHCUTTE Paul Jacobus 1852-1936 & Susara Margareta OPPERMAN 1858-1888
+  // The description below the H2 is a free text note without dates, not a list of more people
+  {
+    caseName: "schutte_paul_and_susara_with_note",
+    url: "https://www.gravesgauteng.eggsa.org/merafong_rural/adf/101_1066.jpg",
+  },
   // SLEATH Walter 1870-1947 & Lizzie Florence 1864-1909 & Eleanor 1872-1925 & Elizabeth 1870-1941
   // & separator, 4 people, only first with last name, pick 2nd person
   {

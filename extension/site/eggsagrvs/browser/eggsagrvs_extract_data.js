@@ -54,7 +54,7 @@ function extractData(document, url, siteSpecificInput) {
   const objDesc = document.querySelector("#object-desc");
   if (objDesc) {
     const text = objDesc.textContent;
-    if (/[\d?]{0,4}[- ][\d?]{0,4}/.test(text)) {
+    if (/\d[\d?]{3}-|-\d[\d?]{3}|\d[\d?]{3} \d[\d?]{3}/.test(text)) {
       result.morePeopleStr = text;
     }
   }
