@@ -1,0 +1,29 @@
+{
+  "sourceOfData": "eggsagrvs",
+  "sourceType": "record",
+  "recordType": "Death",
+  "name": {
+    "lastName": "Shcutte",
+    "forenames": "Paul Jacobus"
+  },
+  "eventDate": {
+    "yearString": "1936"
+  },
+  "eventPlace": {
+    "placeString": "Merafong District, Gauteng, South Africa"
+  },
+  "lastNameAtDeath": "Shcutte",
+  "birthDate": {
+    "yearString": "1852"
+  },
+  "deathDate": {
+    "yearString": "1936"
+  },
+  "ageAtEvent": 84,
+  "ageAtDeath": 84,
+  "primaryPersonOptions": [
+    "Paul Jacobus Shcutte",
+    "Susara Margareta Opperman"
+  ],
+  "hasValidData": true
+}
